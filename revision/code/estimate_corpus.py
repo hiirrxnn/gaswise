@@ -18,7 +18,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estimator import Estimator, calibrated_version  # noqa: E402
-from gaswise_core import PATTERN_NAMES, PATTERN_SAVINGS, DISPLAY_NAMES  # noqa: E402
+from gaswise_core import (PATTERN_NAMES, PATTERN_SAVINGS, DISPLAY_NAMES,  # noqa: E402
+                          INFORMATIONAL_PATTERNS)
 
 csv.field_size_limit(10 ** 8)
 
@@ -68,7 +69,8 @@ def main():
             if sub and len(sub) != len(allp):
                 groups.append((p, app, sub))
     for p, app, xs in groups:
-        label = DISPLAY_NAMES[p] + ("" if app == "all" else " - %s only" % app)
+        label = DISPLAY_NAMES[p] + (" (informational)" if p in INFORMATIONAL_PATTERNS else "") + \
+            ("" if app == "all" else " - %s only" % app)
         key = p if app == "all" else "%s:%s" % (p, app)
         if not xs:
             summary[key] = {"instances": 0}
@@ -92,6 +94,34 @@ def main():
             label, len(xs), "; ".join(units), PATTERN_SAVINGS[p], s["median_off"],
             s["median_on"], lo, hi, 100.0 * s["positive_off"] / len(xs),
             100.0 * s["positive_on"] / len(xs)))
+    # Totals over all detections, as one execution of each (the paper's aggregate-impact view).
+    # Informational patterns are shown separately and are not part of the potential saving.
+    tot = {}
+    for name, keep in (("potential", lambda p: p not in INFORMATIONAL_PATTERNS),
+                       ("informational", lambda p: p in INFORMATIONAL_PATTERNS)):
+        xs = [r for r in out if keep(r["pattern"])]
+        tot[name] = {"fixed": sum(PATTERN_SAVINGS[r["pattern"]] for r in xs),
+                     "off": sum(float(r["est_off"]) for r in xs),
+                     "on": sum(float(r["est_on"]) for r in xs)}
+    md += ["", "| Pattern | Share of potential saving: fixed constants | context-aware, off | "
+           "context-aware, on |", "|---|---|---|---|"]
+    for p in PATTERN_NAMES:
+        if p in INFORMATIONAL_PATTERNS:
+            continue
+        xs = [r for r in out if r["pattern"] == p]
+        f = sum(PATTERN_SAVINGS[p] for _ in xs)
+        o = sum(float(r["est_off"]) for r in xs)
+        n = sum(float(r["est_on"]) for r in xs)
+        tp = tot["potential"]
+        md.append("| %s | %.2f%% | %.2f%% | %.2f%% |" % (
+            DISPLAY_NAMES[p], 100 * f / tp["fixed"] if tp["fixed"] else 0,
+            100 * o / tp["off"] if tp["off"] else 0, 100 * n / tp["on"] if tp["on"] else 0))
+    md.append("| **Total potential saving (gas)** | %.0f | %.0f | %.0f |" % (
+        tot["potential"]["fixed"], tot["potential"]["off"], tot["potential"]["on"]))
+    md.append("| Informational, not counted: %s | %.0f | %.0f | %.0f |" % (
+        ", ".join(DISPLAY_NAMES[p] for p in sorted(INFORMATIONAL_PATTERNS)),
+        tot["informational"]["fixed"], tot["informational"]["off"], tot["informational"]["on"]))
+    summary["_totals"] = tot
     summary["_context"] = {"fork": a.fork, "loop_iterations": a.loop_iterations,
                            "calldata_words": a.calldata_words}
     json.dump(summary, open(os.path.join(a.run, "estimates_summary.json"), "w"), indent=2)

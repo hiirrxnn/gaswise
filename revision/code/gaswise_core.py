@@ -61,6 +61,16 @@ PATTERN_SAVINGS = {
     "inefficient_storage_slots": 20000,      # one avoided cold SSTORE per packed slot
 }
 
+# R1: patterns reported for information only, never credited as a potential saving.
+# Pattern 5 matches EXISTING `x = 0` / `delete x` statements: code that already clears the slot
+# and already earns whatever refund EIP-3529 allows. Counting those refunds as savings still to
+# be made counted realised savings as opportunities (the submitted version did; it made Storage
+# Reset 50.8% of all estimated savings). Measured on anvil, such a clear is worth +1,887 gas
+# when the slot was already accessed in the transaction and -214 when it was not (Cancun), so
+# the count is kept as a "refund-earning clear" statistic, and the estimator still reports its
+# measured value, but it is excluded from gas_savings and from every savings total.
+INFORMATIONAL_PATTERNS = {"gas_refund"}
+
 PATTERN_NAMES = [
     "non_payable_constructor",
     "inefficient_memory_usage",
@@ -187,7 +197,8 @@ class GasWise:
             self.rejected.append(entry)
             return
         self.pattern_occurrences[pattern] += 1
-        self.gas_savings += PATTERN_SAVINGS[pattern]
+        if pattern not in INFORMATIONAL_PATTERNS:
+            self.gas_savings += PATTERN_SAVINGS[pattern]
         self.detections.append(entry)
 
     @staticmethod
@@ -1046,7 +1057,8 @@ class GasWise:
         result["pragma_min"] = "%d.%d.%d" % lo if lo else ""
         for p in PATTERN_NAMES:
             result["%s_count" % p] = self.pattern_occurrences[p]
-            result["%s_savings" % p] = self.pattern_occurrences[p] * PATTERN_SAVINGS[p]
+            result["%s_savings" % p] = (0 if p in INFORMATIONAL_PATTERNS
+                                        else self.pattern_occurrences[p] * PATTERN_SAVINGS[p])
             result["%s_conditional" % p] = sum(1 for d in self.detections
                                                if d["pattern"] == p
                                                and d["applicability"] == sem.CONDITIONAL)

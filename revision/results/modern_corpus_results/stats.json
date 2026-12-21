@@ -1,0 +1,48 @@
+{
+  "contracts": 2831,
+  "hard_failures": 0,
+  "clean_parse": 2589,
+  "with_pattern": 2700,
+  "instances": 22196,
+  "per_pattern": {
+    "non_payable_constructor": {
+      "contracts": 2486,
+      "instances": 2741,
+      "conditional": 0,
+      "rejected": 4360
+    },
+    "inefficient_memory_usage": {
+      "contracts": 1406,
+      "instances": 4535,
+      "conditional": 2504,
+      "rejected": 27
+    },
+    "post_increment": {
+      "contracts": 1653,
+      "instances": 7259,
+      "conditional": 0,
+      "rejected": 0
+    },
+    "potential_bitshift_optimization": {
+      "contracts": 1134,
+      "instances": 2596,
+      "conditional": 1988,
+      "rejected": 36
+    },
+    "gas_refund": {
+      "contracts": 1229,
+      "instances": 3751,
+      "conditional": 59,
+      "rejected": 0
+    },
+    "inefficient_storage_slots": {
+      "contracts": 835,
+      "instances": 1314,
+      "conditional": 64,
+      "rejected": 0
+    }
+  },
+  "savings_over_1000": 1171,
+  "savings_over_5000": 849,
+  "savings_over_10000": 837
+}

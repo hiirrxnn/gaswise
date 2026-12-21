@@ -522,6 +522,24 @@ CASES.append((
 ))
 
 
+def check_informational():
+    """R1: Storage Reset is counted but never credited as a potential saving."""
+    from gaswise_core import INFORMATIONAL_PATTERNS
+    src = """pragma solidity ^0.8.0;
+    contract A { uint256 v; function f() external { v = 0; } }"""
+    with tempfile.NamedTemporaryFile("w", suffix=".sol", delete=False) as fh:
+        fh.write(src)
+        path = fh.name
+    try:
+        res = GasWise().analyze_file(path)
+    finally:
+        os.unlink(path)
+    ok = ("gas_refund" in INFORMATIONAL_PATTERNS and res["gas_refund_count"] == 1
+          and res["gas_refund_savings"] == 0 and res["gas_savings"] == 0)
+    return [] if ok else ["informational Storage Reset: count %d, savings %d, total %d" % (
+        res["gas_refund_count"], res["gas_refund_savings"], res["gas_savings"])]
+
+
 def run():
     gw = GasWise()
     failures = []
@@ -542,6 +560,7 @@ def run():
 
     total_assertions = sum(len(e) for _, _, e, _ in CASES)
     print("%d cases, %d assertions" % (len(CASES), total_assertions))
+    failures += check_informational()
     if failures:
         print("\nFAILURES:")
         for f in failures:
