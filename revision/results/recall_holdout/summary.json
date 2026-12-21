@@ -1,0 +1,58 @@
+{
+  "non_payable_constructor": {
+    "oracle": 268,
+    "gaswise": 268,
+    "tp": 268,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0
+  },
+  "inefficient_memory_usage": {
+    "oracle": 236,
+    "gaswise": 345,
+    "tp": 236,
+    "fn": 0,
+    "fp": 109,
+    "recall": 1.0,
+    "agreement_precision": 0.6841
+  },
+  "post_increment": {
+    "oracle": 658,
+    "gaswise": 658,
+    "tp": 658,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0
+  },
+  "potential_bitshift_optimization": {
+    "oracle": 258,
+    "gaswise": 251,
+    "tp": 250,
+    "fn": 8,
+    "fp": 1,
+    "recall": 0.969,
+    "agreement_precision": 0.996
+  },
+  "gas_refund": {
+    "oracle": 458,
+    "gaswise": 455,
+    "tp": 455,
+    "fn": 3,
+    "fp": 0,
+    "recall": 0.9934,
+    "agreement_precision": 1.0
+  },
+  "inefficient_storage_slots": {
+    "oracle": 220,
+    "gaswise": 220,
+    "tp": 220,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0
+  },
+  "_files": 300,
+  "_skipped": 277
+}

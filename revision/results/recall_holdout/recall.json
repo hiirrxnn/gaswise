@@ -1,0 +1,128 @@
+{
+  "non_payable_constructor": {
+    "oracle": 268,
+    "gaswise": 268,
+    "tp": 268,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0,
+    "safe_agree": 268,
+    "safe_n": 268,
+    "conditional_agree": 0,
+    "conditional_n": 0,
+    "recall_ci": [
+      0.9858687527020173,
+      1.0
+    ],
+    "agreement_ci": [
+      0.9858687527020173,
+      1.0
+    ]
+  },
+  "inefficient_memory_usage": {
+    "oracle": 236,
+    "gaswise": 345,
+    "tp": 236,
+    "fn": 0,
+    "fp": 109,
+    "recall": 1.0,
+    "agreement_precision": 0.6841,
+    "safe_agree": 194,
+    "safe_n": 194,
+    "conditional_agree": 42,
+    "conditional_n": 151,
+    "recall_ci": [
+      0.9839833409152283,
+      1.0
+    ],
+    "agreement_ci": [
+      0.6332042658258785,
+      0.7308579657886718
+    ]
+  },
+  "post_increment": {
+    "oracle": 658,
+    "gaswise": 658,
+    "tp": 658,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0,
+    "safe_agree": 658,
+    "safe_n": 658,
+    "conditional_agree": 0,
+    "conditional_n": 0,
+    "recall_ci": [
+      0.9941958019858878,
+      1.0
+    ],
+    "agreement_ci": [
+      0.9941958019858878,
+      1.0
+    ]
+  },
+  "potential_bitshift_optimization": {
+    "oracle": 258,
+    "gaswise": 251,
+    "tp": 250,
+    "fn": 8,
+    "fp": 1,
+    "recall": 0.969,
+    "agreement_precision": 0.996,
+    "safe_agree": 77,
+    "safe_n": 77,
+    "conditional_agree": 173,
+    "conditional_n": 174,
+    "recall_ci": [
+      0.9400176014020334,
+      0.9842057856579547
+    ],
+    "agreement_ci": [
+      0.9777816984686384,
+      0.9992963683932495
+    ]
+  },
+  "gas_refund": {
+    "oracle": 458,
+    "gaswise": 455,
+    "tp": 455,
+    "fn": 3,
+    "fp": 0,
+    "recall": 0.9934,
+    "agreement_precision": 1.0,
+    "safe_agree": 448,
+    "safe_n": 448,
+    "conditional_agree": 7,
+    "conditional_n": 7,
+    "recall_ci": [
+      0.980920943210772,
+      0.9977698852282022
+    ],
+    "agreement_ci": [
+      0.9916279167739944,
+      0.9999999999999999
+    ]
+  },
+  "inefficient_storage_slots": {
+    "oracle": 220,
+    "gaswise": 220,
+    "tp": 220,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "agreement_precision": 1.0,
+    "safe_agree": 0,
+    "safe_n": 0,
+    "conditional_agree": 0,
+    "conditional_n": 0,
+    "recall_ci": [
+      0.9828384835387749,
+      1.0
+    ],
+    "agreement_ci": [
+      0.9828384835387749,
+      1.0
+    ]
+  }
+}

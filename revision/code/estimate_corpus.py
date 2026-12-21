@@ -1,0 +1,103 @@
+"""
+Context-aware re-estimation of a corpus run.
+
+Reads detections.csv written by run_corpus.py and, for every detection, looks up the measured
+saving for its own context (estimator.py), under optimizer off and on. Writes
+estimates.csv (one row per detection) and estimates_summary.json / .md (per pattern).
+
+    python3 estimate_corpus.py --run OUTDIR [--fork CANCUN] [--loop-iterations 1]
+                               [--calldata-words 1]
+"""
+
+import argparse
+import csv
+import json
+import os
+import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from estimator import Estimator, calibrated_version  # noqa: E402
+from gaswise_core import PATTERN_NAMES, PATTERN_SAVINGS, DISPLAY_NAMES  # noqa: E402
+
+csv.field_size_limit(10 ** 8)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", required=True)
+    ap.add_argument("--fork", default="CANCUN")
+    ap.add_argument("--loop-iterations", type=int, default=1)
+    ap.add_argument("--calldata-words", type=int, default=1)
+    a = ap.parse_args()
+    est = Estimator()
+    rows = list(csv.DictReader(open(os.path.join(a.run, "detections.csv"))))
+    out = []
+    for r in rows:
+        vr = json.loads(r.get("version_range") or "[null, null]")
+        vr = (tuple(vr[0]) if vr[0] else None, tuple(vr[1]) if vr[1] else None)
+        det = {"pattern": r["pattern"], "features": json.loads(r.get("features") or "{}")}
+        row = {"file": r["file"], "line": r["line"], "pattern": r["pattern"],
+               "applicability": r.get("applicability", ""),
+               "solc_calibrated": calibrated_version(vr),
+               "contract": r.get("contract", "")}
+        for opt in (False, True):
+            e = est.estimate(det, vr, optimizer=opt, fork=a.fork,
+                             loop_iterations=a.loop_iterations,
+                             calldata_words=a.calldata_words)
+            tag = "on" if opt else "off"
+            row.update({"est_%s" % tag: e["value"], "low_%s" % tag: e["low"],
+                        "high_%s" % tag: e["high"], "scenario_%s" % tag: e["scenario"],
+                        "unit": e["unit"]})
+        out.append(row)
+    with open(os.path.join(a.run, "estimates.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out[0].keys()) if out else ["file"])
+        w.writeheader()
+        w.writerows(out)
+
+    summary = {}
+    md = ["| Pattern | Instances | Unit | Fixed constant (submitted) | Context-aware median, "
+          "optimizer off | ... on | Range (min..max) | Instances with saving > 0 (off / on) |",
+          "|---|---|---|---|---|---|---|---|"]
+    groups = []
+    for p in PATTERN_NAMES:
+        allp = [r for r in out if r["pattern"] == p]
+        groups.append((p, "all", allp))
+        for app in ("safe", "conditional"):
+            sub = [r for r in allp if r["applicability"] == app]
+            if sub and len(sub) != len(allp):
+                groups.append((p, app, sub))
+    for p, app, xs in groups:
+        label = DISPLAY_NAMES[p] + ("" if app == "all" else " - %s only" % app)
+        key = p if app == "all" else "%s:%s" % (p, app)
+        if not xs:
+            summary[key] = {"instances": 0}
+            md.append("| %s | 0 | | %d | | | | |" % (label, PATTERN_SAVINGS[p]))
+            continue
+        off = [float(r["est_off"]) for r in xs]
+        on = [float(r["est_on"]) for r in xs]
+        lo = min(min(float(r["low_off"]), float(r["low_on"])) for r in xs)
+        hi = max(max(float(r["high_off"]), float(r["high_on"])) for r in xs)
+        units = sorted({r["unit"].split(" (")[0] for r in xs})
+        s = {"instances": len(xs), "unit": units, "fixed_constant": PATTERN_SAVINGS[p],
+             "median_off": statistics.median(off), "median_on": statistics.median(on),
+             "sum_off": sum(off), "sum_on": sum(on), "min": lo, "max": hi,
+             "positive_off": sum(1 for x in off if x > 0),
+             "positive_on": sum(1 for x in on if x > 0),
+             "scenarios_off": {}}
+        for r in xs:
+            s["scenarios_off"][r["scenario_off"]] = s["scenarios_off"].get(r["scenario_off"], 0) + 1
+        summary[key] = s
+        md.append("| %s | %d | %s | %d | %g | %g | %g .. %g | %.1f%% / %.1f%% |" % (
+            label, len(xs), "; ".join(units), PATTERN_SAVINGS[p], s["median_off"],
+            s["median_on"], lo, hi, 100.0 * s["positive_off"] / len(xs),
+            100.0 * s["positive_on"] / len(xs)))
+    summary["_context"] = {"fork": a.fork, "loop_iterations": a.loop_iterations,
+                           "calldata_words": a.calldata_words}
+    json.dump(summary, open(os.path.join(a.run, "estimates_summary.json"), "w"), indent=2)
+    open(os.path.join(a.run, "estimates_summary.md"), "w").write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()
