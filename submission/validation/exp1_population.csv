@@ -1,0 +1,7 @@
+pattern,detections_in_100_contracts
+non_payable_constructor,71
+inefficient_memory_usage,0
+post_increment,282
+potential_bitshift_optimization,76
+gas_refund,165
+inefficient_storage_slots,45

@@ -1,0 +1,28 @@
+# Datasets: kept locally, not in the repo
+Dataset.zip
+gaswise_official_dataset/
+modern_corpus/
+Smart-Contract-Dataset/
+MTP smart contracts/
+huge_dataset_real/
+__MACOSX/
+# Archives, documents, images
+*.zip
+*.pdf
+*.docx
+*.png
+*.jpg
+*.jpeg
+# Environments and caches
+venv/
+.venv/
+runenv/
+pdfvenv/
+__pycache__/
+*.pyc
+.DS_Store
+# Secrets
+.env
+.env.*
+*.pem
+*.key

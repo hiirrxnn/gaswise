@@ -1,0 +1,9 @@
+{
+  "dataset_root": "Dataset",
+  "sol_files_found": 4294,
+  "hand_optimised_variants_excluded": 9,
+  "sol_files_after_exclusions": 4285,
+  "empty_files_skipped": 0,
+  "unique_contracts_by_sha256": 2503,
+  "duplicate_copies_removed": 1782
+}

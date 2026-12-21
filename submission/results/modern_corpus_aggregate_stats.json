@@ -1,0 +1,61 @@
+{
+  "unique_contracts_analysed": 2831,
+  "hard_failures": 0,
+  "contracts_parsed_without_syntax_errors": 2589,
+  "contracts_with_at_least_one_pattern": 2742,
+  "pct_with_at_least_one_pattern": 96.86,
+  "total_pattern_instances": 23474,
+  "analysis_wall_seconds": 894.84,
+  "per_pattern": {
+    "non_payable_constructor": {
+      "display_name": "Non-Payable Constructor",
+      "contracts_affected": 2613,
+      "pct_contracts_affected": 92.3,
+      "total_occurrences": 7101
+    },
+    "inefficient_memory_usage": {
+      "display_name": "Memory to Calldata",
+      "contracts_affected": 620,
+      "pct_contracts_affected": 21.9,
+      "total_occurrences": 1812
+    },
+    "post_increment": {
+      "display_name": "Post Increment",
+      "contracts_affected": 1652,
+      "pct_contracts_affected": 58.35,
+      "total_occurrences": 7245
+    },
+    "potential_bitshift_optimization": {
+      "display_name": "Bit Shifting",
+      "contracts_affected": 1145,
+      "pct_contracts_affected": 40.45,
+      "total_occurrences": 2648
+    },
+    "gas_refund": {
+      "display_name": "Storage Reset (Gas Refund)",
+      "contracts_affected": 1201,
+      "pct_contracts_affected": 42.42,
+      "total_occurrences": 3530
+    },
+    "inefficient_storage_slots": {
+      "display_name": "Storage Slot Packing",
+      "contracts_affected": 685,
+      "pct_contracts_affected": 24.2,
+      "total_occurrences": 1138
+    }
+  },
+  "gas_savings_constants": {
+    "non_payable_constructor": 200,
+    "inefficient_memory_usage": 320,
+    "post_increment": 17,
+    "potential_bitshift_optimization": 2,
+    "gas_refund": 4800,
+    "inefficient_storage_slots": 20000
+  },
+  "contracts_with_estimated_savings_over_1000": 1662,
+  "pct_with_estimated_savings_over_1000": 58.71,
+  "contracts_with_estimated_savings_over_5000": 1480,
+  "pct_with_estimated_savings_over_5000": 52.28,
+  "contracts_with_estimated_savings_over_10000": 1275,
+  "pct_with_estimated_savings_over_10000": 45.04
+}

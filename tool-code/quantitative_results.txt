@@ -1,0 +1,54 @@
+Reading data from huge_dataset_report.csv...
+
+--- Overall Statistics ---
+Total Smart Contracts Analyzed: 1354
+Contracts with at least one gas-expensive pattern: 1285 (94.90%)
+Contracts with significantly high gas consumption (>$5000 savings): 1049 (77.47%)
+Total gas-expensive operations detected: 42182
+
+--- Data for Figure 10: Number of Contracts Detected per Pattern ---
+| Pattern Name | Number of Contracts Affected | Percentage |
+|--------------|-----------------------------|------------|
+| gas_refund | 862 | 63.66% |
+| inefficient_memory_usage | 12 | 0.89% |
+| inefficient_storage_slots | 509 | 37.59% |
+| non_payable_constructor | 594 | 43.87% |
+| post_increment | 602 | 44.46% |
+| potential_bitshift_optimization | 1093 | 80.72% |
+
+--- Data for Figure 9: Number of Occurrences per Pattern ---
+| Pattern Name | Total Occurrences |
+|--------------|-------------------|
+| gas_refund | 3252 |
+| inefficient_memory_usage | 24 |
+| inefficient_storage_slots | 757 |
+| non_payable_constructor | 1146 |
+| post_increment | 3754 |
+| potential_bitshift_optimization | 33249 |
+
+--- Representative Contracts per Pattern (For Table II & Table III) ---
+file_name	estimated_gas	gas_savings	estimated_gas_after_optimization	bytecode_size	bytecode_size_reduction
+
+>> Pattern: gas_refund
+31565.sol	1055124.0	180139.0	874985.0	2255.5	120.0
+32139.sol	3859061.0	140261.0	3718800.0	8717.5	111.0
+
+>> Pattern: inefficient_memory_usage
+6534.sol	2763664.0	36400.0	2727264.0	6338.5	81.0
+6811.sol	2850742.0	36400.0	2814342.0	6489.5	81.0
+
+>> Pattern: inefficient_storage_slots
+1654.sol	2516928.0	125114.0	2391814.0	5681.5	60.0
+1155.sol	4550032.0	120465.0	4429567.0	10334.5	129.0
+
+>> Pattern: non_payable_constructor
+587.sol	358735.0	100420.0	258315.0	744.5	54.0
+9994.sol	5105295.0	91348.0	5013947.0	11428.0	78.0
+
+>> Pattern: post_increment
+571.sol	3274080.0	120231.0	3153849.0	7377.5	75.0
+33501.sol	3631415.0	115262.0	3516153.0	8225.0	99.0
+
+>> Pattern: potential_bitshift_optimization
+1263.sol	2153725.0	95138.0	2058587.0	4683.0	180.0
+1679.sol	583321.0	91278.0	492043.0	1271.5	63.0

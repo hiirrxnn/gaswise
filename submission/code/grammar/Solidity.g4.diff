@@ -1,0 +1,156 @@
+7c7,10
+<   : (pragmaDirective | importDirective | contractDefinition)* EOF ;
+---
+>   : (pragmaDirective | importDirective | contractDefinition
+>     | functionDefinition | structDefinition | enumDefinition
+>     | errorDefinition | userDefinedValueTypeDefinition
+>     | stateVariableDeclaration | usingForDeclaration)* EOF ;
+25c28
+<   : versionOperator? VersionLiteral ;
+---
+>   : versionOperator? ( VersionLiteral | DecimalNumber ) ;
+36c39
+<   : ('///' .*? [\r\n]) + ;
+---
+>   : ('///' .*? [\r\n]) + -> channel(HIDDEN) ;
+39c42
+<   : '/**' .*? '*/' ;
+---
+>   : '/**' .*? '*/' -> channel(HIDDEN) ;
+41,43d43
+< natSpec
+<   : NatSpecSingleLine
+<   | NatSpecMultiLine ;
+46c46
+<   : natSpec? ( 'contract' | 'interface' | 'library' ) identifier
+---
+>   : AbstractKeyword? ( 'contract' | 'interface' | 'library' ) identifier
+54c54,58
+<   : stateVariableDeclaration
+---
+>   : receiveDefinition
+>   | fallbackDefinition
+>   | errorDefinition
+>   | userDefinedValueTypeDefinition
+>   | stateVariableDeclaration
+65c69,70
+<     ( PublicKeyword | InternalKeyword | PrivateKeyword | ConstantKeyword )*
+---
+>     ( PublicKeyword | InternalKeyword | PrivateKeyword | ConstantKeyword
+>     | ImmutableKeyword | overrideSpecifier )*
+69c74,75
+<   : 'using' identifier 'for' ('*' | typeName) ';' ;
+---
+>   : 'using' ( identifier | '{' identifier (',' identifier)* '}' )
+>     'for' ('*' | typeName) 'global'? ';' ;
+74a81,92
+> receiveDefinition
+>   : ReceiveKeyword parameterList modifierList block ;
+> 
+> fallbackDefinition
+>   : FallbackKeyword parameterList modifierList returnParameters? block ;
+> 
+> errorDefinition
+>   : ErrorKeyword identifier eventParameterList ';' ;
+> 
+> userDefinedValueTypeDefinition
+>   : TypeKeyword identifier 'is' elementaryTypeName ';' ;
+> 
+79c97
+<   : 'modifier' identifier parameterList? block ;
+---
+>   : 'modifier' identifier parameterList? ( VirtualKeyword | overrideSpecifier )* block ;
+85c103
+<   : natSpec? 'function' identifier? parameterList modifierList returnParameters? ( ';' | block ) ;
+---
+>   : 'function' identifier? parameterList modifierList returnParameters? ( ';' | block ) ;
+89a108,110
+> overrideSpecifier
+>   : OverrideKeyword ( '(' userDefinedTypeName (',' userDefinedTypeName)* ')' )? ;
+> 
+91a113
+>     | VirtualKeyword | overrideSpecifier
+95c117
+<   : natSpec? 'event' identifier eventParameterList AnonymousKeyword? ';' ;
+---
+>   : 'event' identifier eventParameterList AnonymousKeyword? ';' ;
+136c158
+<   : 'mapping' '(' elementaryTypeName '=>' typeName ')' ;
+---
+>   : 'mapping' '(' ( elementaryTypeName | userDefinedTypeName ) '=>' typeName ')' ;
+153c175,178
+<   : ifStatement
+---
+>   : uncheckedBlock
+>   | tryStatement
+>   | revertStatement
+>   | ifStatement
+165a191,202
+> uncheckedBlock
+>   : UncheckedKeyword block ;
+> 
+> tryStatement
+>   : TryKeyword expression returnParameters? block catchClause+ ;
+> 
+> catchClause
+>   : CatchKeyword ( identifier? parameterList )? block ;
+> 
+> revertStatement
+>   : RevertKeyword userDefinedTypeName '(' functionCallArguments ')' ';' ;
+> 
+232a270
+>   | expression '{' nameValueList '}' ( '(' functionCallArguments ')' )?
+257c295,296
+<   : BooleanLiteral
+---
+>   : PayableKeyword
+>   | BooleanLiteral
+306a346,348
+> assemblyMember
+>   : identifier ( '.' identifier )* ;
+> 
+308c350
+<   : ( 'return' | 'address' | 'byte' | identifier ) ( '(' assemblyExpression? ( ',' assemblyExpression )* ')' )? ;
+---
+>   : ( 'return' | 'address' | 'byte' | assemblyMember ) ( '(' assemblyExpression? ( ',' assemblyExpression )* ')' )? ;
+317c359
+<   : identifier | '(' assemblyIdentifierList ')' ;
+---
+>   : assemblyMember | '(' assemblyIdentifierList ')' ;
+320c362
+<   : identifier ( ',' identifier )* ;
+---
+>   : assemblyMember ( ',' assemblyMember )* ;
+367c409,412
+<   : ('from' | 'calldata' | Identifier) ;
+---
+>   : ('from' | 'calldata' | AbstractKeyword | CatchKeyword | ErrorKeyword
+>     | FallbackKeyword | ImmutableKeyword | OverrideKeyword | ReceiveKeyword
+>     | RevertKeyword | TryKeyword | UncheckedKeyword | VirtualKeyword
+>     | Identifier) ;
+390c435
+<   : 'wei' | 'szabo' | 'finney' | 'ether'
+---
+>   : 'wei' | 'gwei' | 'szabo' | 'finney' | 'ether'
+404,405c449
+<   : 'abstract'
+<   | 'after'
+---
+>   : 'after'
+407d450
+<   | 'catch'
+419d461
+<   | 'try'
+421a464
+> AbstractKeyword : 'abstract' ;
+422a466,475
+> CatchKeyword : 'catch' ;
+> ErrorKeyword : 'error' ;
+> FallbackKeyword : 'fallback' ;
+> ImmutableKeyword : 'immutable' ;
+> OverrideKeyword : 'override' ;
+> ReceiveKeyword : 'receive' ;
+> RevertKeyword : 'revert' ;
+> TryKeyword : 'try' ;
+> UncheckedKeyword : 'unchecked' ;
+> VirtualKeyword : 'virtual' ;

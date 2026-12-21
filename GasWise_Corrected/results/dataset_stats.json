@@ -1,0 +1,7 @@
+{
+  "dataset_root": "/sessions/stoic-youthful-goldberg/mnt/MTP/Tool Code/huge_dataset_real/Dataset",
+  "sol_files_excluding_applesouble_and_macosx": 4294,
+  "empty_files_skipped": 0,
+  "unique_contracts_by_sha256": 2511,
+  "duplicate_copies_removed": 1783
+}

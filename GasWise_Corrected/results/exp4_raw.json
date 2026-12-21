@@ -1,0 +1,26 @@
+[
+  {
+    "batch_size": 50,
+    "total_seconds": 25.324,
+    "ms_per_contract": 506.48,
+    "peak_rss_mb": 50.93
+  },
+  {
+    "batch_size": 100,
+    "total_seconds": 45.542,
+    "ms_per_contract": 455.42,
+    "peak_rss_mb": 52.57
+  },
+  {
+    "batch_size": 200,
+    "total_seconds": 81.324,
+    "ms_per_contract": 406.62,
+    "peak_rss_mb": 53.09
+  },
+  {
+    "batch_size": 300,
+    "total_seconds": 135.787,
+    "ms_per_contract": 452.62,
+    "peak_rss_mb": 53.87
+  }
+]

@@ -1,0 +1,1307 @@
+\documentclass[journal]{IEEEtai}
+
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+% xcolor MUST be loaded with [table] BEFORE tikz, because tikz loads xcolor
+% with no options. Loading it after tikz causes "Option clash for package xcolor".
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning, fit, calc}
+\usepackage{graphicx}
+\usepackage{algorithmic}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{textcomp}
+\usepackage{subcaption}
+\usetikzlibrary{shapes.geometric, arrows, positioning, matrix, trees, fit, backgrounds}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Two-series categorical pair for Fig.~\ref{fig:corpora}, validated for CVD
+% separation and contrast on a light surface (protan 30.0, tritan 31.5, normal 33.1).
+\definecolor{corpusHistorical}{HTML}{4169E1}
+\definecolor{corpusModern}{HTML}{C2410C}
+\definecolor{softblue}{RGB}{65, 105, 225}
+\definecolor{softyellow}{RGB}{255, 193, 7}
+\definecolor{softred}{RGB}{220, 53, 69}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setcounter{page}{1}
+
+\begin{document}
+
+\title{GasWise:
+A Tool for Detecting and Reducing Gas-Expensive Patterns}
+
+% >>> ACTION REQUIRED: replace with the correct author name and affiliation
+% before submission. The draft carried "Ranjith Jupaka"; confirm this is right.
+\author{Ranjith Jupaka, and Dr. Anjali}
+
+\markboth{IEEE Transactions on Artificial Intelligence}
+{Jupaka \MakeLowercase{\textit{et al.}}: GasWise}
+
+\maketitle
+
+\begin{abstract}
+Smart contracts, self-executing programs on the Ethereum blockchain, require ``gas'' for
+deployment and execution. Gas quantifies computing power consumption, with unoptimized smart
+contracts leading to excessive costs for developers and users. This paper introduces GasWise,
+a static analysis tool designed to detect gas-expensive patterns in Solidity source code. We
+first identify six common gas-expensive patterns in Ethereum smart contracts, then quantify
+their prevalence and estimated cost across a deduplicated corpus of real-world contracts.
+We observe that 68.72\% of 2,503 unique analyzed smart contracts exhibit at least one
+gas-expensive pattern, with 42.35\% exhibiting estimated aggregate gas savings exceeding
+5,000 gas units. Manual validation of a held-out random sample of 191 detections found no
+false positives (precision 100\%, 95\% CI [98.0, 100.0]). We further show that two patterns
+alone --- Storage Reset and Storage Slot Packing --- account for 99.0\% of the total estimated
+saving, while the single most frequent pattern contributes only 0.09\%, indicating that
+optimization effort should be prioritized by impact rather than by frequency.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Smart contract, gas-expensive pattern, code optimization, static analysis, Solidity
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+Blockchain technology has revolutionized the digital landscape since its inception in 2008 with
+Bitcoin, introduced by the pseudonymous Satoshi Nakamoto. This groundbreaking technology
+introduced a peer-to-peer electronic cash system that operates independently of traditional
+financial intermediaries, implementing a distributed ledger system that ensures transparency,
+immutability, and decentralization in transaction recording.
+Bitcoin's initial success demonstrated blockchain's potential beyond mere cryptocurrency
+transactions. However, its inherent limitations became apparent due to its non-Turing-complete
+scripting language, which restricted its functionality to basic financial transactions. This
+limitation sparked the need for a more versatile blockchain platform that could support complex
+computational tasks.
+
+In response to these limitations, Vitalik Buterin proposed Ethereum in 2013 as a more
+sophisticated blockchain platform. Ethereum's key innovation was the introduction of smart
+contracts --- self-executing programs with Turing-complete capabilities. This advancement
+enabled developers to create decentralized applications (DApps) that could be applied across
+various sectors, including banking, insurance, and arts.
+
+Smart contracts on Ethereum are written in high-level languages, primarily Solidity, and are
+compiled into Ethereum Virtual Machine (EVM) bytecode. Once deployed, each smart contract is
+assigned a unique 160-bit address and becomes immutable on the blockchain. Ethereum's popularity
+is evident from its processing of over 1 million transactions daily, with approximately 500 new
+smart contracts being added each day.
+However, the widespread adoption of smart contracts faces several challenges, particularly
+regarding gas consumption.
+
+Gas, which serves as a measurement unit for computing power consumption in Ethereum, plays a
+crucial role in transaction execution and resource allocation. Every operation in the EVM
+requires a specific amount of gas, and transactions fail if they exceed their preset gas limit.
+This mechanism, while necessary to prevent resource abuse and ensure contract termination, has
+led to concerns about optimization and efficiency.
+
+Initial research in smart contract optimization focused primarily on identifying gas-wasteful
+patterns. Park et al.~\cite{ref2} pioneered this field by identifying five storage-related
+patterns that led to excessive gas consumption and proposed optimization strategies. Their work
+emphasized the significance of efficient state variable management in reducing deployment costs.
+A significant advancement came with GASPER~\cite{ref5}, developed by Chen et al., which analyzes
+EVM bytecode to detect gas-costly patterns. Building upon Oyente's symbolic execution
+capabilities, GASPER provided a systematic approach to identifying under-optimized contract code.
+
+The same research group later introduced GasChecker~\cite{ref6}, expanding the scope to detect
+ten gas-inefficient patterns, including three at the EVM level. Zou et al.~\cite{ref3}
+contributed valuable insights through their developer survey, highlighting the practical
+challenges faced in optimizing gas usage. Their findings emphasized the need for better
+development tools and techniques, particularly from the developer's perspective.
+
+Marchesi et al.~\cite{ref4} advanced the field by compiling design patterns specifically focused
+on gas optimization in Ethereum smart contracts. Their work provided practical guidance for
+developers to write more efficient contract code. Subsequently, Neuraturu et al.~\cite{ref9}
+proposed methodologies to optimize loop constructs in smart contracts using loop summaries
+synthesis and syntactic transformations.
+
+While bytecode analysis tools dominated early research, source code-level analysis received
+comparatively less attention. SmartCheck~\cite{ref8} emerged as one of the first tools to
+incorporate gas optimization features while primarily focusing on vulnerability detection. A
+notable advancement came from Zhao et al.~\cite{ref1}, who identified 12 gas-expensive patterns
+across storage, judgment, and loop-related categories, and developed GaSaver, a static analysis
+tool for Solidity source code. Their comprehensive evaluation of 1,172 smart contracts revealed
+that 89.68\% contain gas-expensive patterns.
+
+Despite these advancements, several limitations persist in current approaches. Most tools operate
+at the bytecode level, creating a disconnect between identified inefficiencies and source code
+implementations. Source code analysis tools often have limited scope, focusing primarily on
+simple patterns while missing complex gas-expensive constructs. Additionally, current tools lack
+quantitative analysis of potential gas savings, making it difficult for developers to prioritize
+optimization efforts. Our work addresses these limitations by developing an integrated approach
+that combines source code analysis with comprehensive pattern detection and quantitative
+optimization guidance.
+
+The issue of gas-expensive patterns in smart contracts has become increasingly significant, as
+unoptimized contracts can result in unnecessary gas consumption for both developers and users.
+These inefficiencies not only increase transaction costs but also impact the network's
+sustainability and environmental footprint. To address these challenges, we propose and develop
+GasWise, a new tool that automatically discovers gas-expensive patterns in Solidity smart
+contracts.
+
+\section{Background}
+This section presents the fundamental concepts underlying our work: the blockchain platform,
+Ethereum ecosystem, smart contract implementation, and gas mechanism. Understanding these
+components is crucial for contextualizing our research contributions.
+
+\subsection{Smart Contracts}
+
+A smart contract is a program that runs on the Ethereum blockchain, designed to automatically
+manage, verify, or enforce agreements. It is written in languages like Solidity, Vyper, or Yul,
+and once the code is uploaded to the blockchain, it is assigned a unique address. After being
+uploaded, the contract cannot be changed or deleted. Each smart contract has its own code,
+digital currency, and storage.
+Smart contracts allow people to make trusted transactions without needing a middleman, and these
+transactions are permanent and can be tracked. The Ethereum Virtual Machine (EVM) runs these
+contracts, and they are triggered by transactions. These transactions can come from regular
+accounts controlled by users or from other smart contracts. A regular account can start
+transactions, but a smart contract account can only respond to triggers and follow the rules
+coded into it. This ensures that contracts execute automatically and reliably on the blockchain.
+
+\subsection{Smart Contract Bytecode}
+
+Smart contract bytecode refers to the low-level, machine-readable code that the Ethereum Virtual
+Machine (EVM) executes on the blockchain. When developers write smart contracts in high-level
+programming languages such as Solidity, Vyper, or Yul, these contracts must be compiled into
+bytecode before they can be deployed and executed on the Ethereum network. The bytecode consists
+of a sequence of hexadecimal values representing operational codes (opcodes) and their associated
+operands, which the EVM interprets and executes according to its instruction set.
+
+The bytecode of a smart contract is typically structured into two main components: the deployment
+bytecode (also known as creation code) and the runtime bytecode. The deployment bytecode executes
+only once during contract deployment and returns the runtime bytecode, which is permanently
+stored on the blockchain and executed whenever the contract is called. Additionally, smart
+contract bytecode often contains auxiliary data, including metadata about the compiler version,
+source code references, and Application Binary Interfaces (ABIs).
+
+The size of smart contract bytecode is a critical factor affecting deployment costs and execution
+efficiency. The formula to calculate bytecode size is:
+
+\[
+\text{Bytecode size} = \frac{\text{Number of hexadecimal characters}}{2}
+\]
+
+This calculation reflects the fact that each byte of code is represented by two hexadecimal
+characters in the bytecode representation. The size of bytecode directly impacts gas consumption
+during deployment, with the Ethereum network charging approximately 200 gas per byte of deployed
+code. Furthermore, the Ethereum protocol imposes a maximum contract size limit of 24,576 bytes
+(24KB), beyond which contracts cannot be deployed to the network.
+
+\subsection{Gas Mechanism}
+
+Gas in the Ethereum network refers to the unit used to measure the computational work required to
+execute transactions or smart contracts. Since every action on the Ethereum blockchain involves
+computing resources, gas is used as a fee to compensate miners or validators for the work they
+perform. This mechanism ensures that resources are fairly distributed and that the network
+remains functional, even as it processes large volumes of transactions. Gas fees help prevent
+malicious actors from spamming the network with unnecessary or resource-intensive computations,
+as higher fees are required for more complex tasks.
+
+Each transaction or smart contract operation on Ethereum requires a certain amount of gas,
+depending on its complexity. Simple transactions, such as transferring Ether from one account to
+another, require minimal gas. However, more complex operations, like executing a smart contract
+that performs multiple calculations or interacts with external systems, require significantly
+more gas. The gas required for a transaction is predetermined by the operation type, but users
+can influence how fast their transactions are processed by adjusting the gas price.
+
+Gas prices are typically denominated in Gwei, a small fraction of Ether (1 Gwei equals
+0.000000001 Ether). When sending a transaction, users can set the gas price they are willing to
+pay. Miners, who validate and process transactions, are incentivized to prioritize transactions
+with higher gas prices, as they will earn more from those transactions. If a user sets a low gas
+price, their transaction may be delayed, while offering a higher gas price will likely speed up
+the transaction. This market-driven mechanism balances the need for timely transactions with the
+network's capacity.
+
+Determining the total gas cost of a smart contract involves calculating the gas used for each
+operation performed within the contract. This is accomplished by summing the gas costs associated
+with each instruction executed by the Ethereum Virtual Machine (EVM) during the transaction. The
+total gas cost can be calculated using the formula:
+\[
+\text{Total Gas Cost} = \text{Gas Used} \times \text{Gas Price}
+\]
+
+The gas used in a smart contract depends on the specific operations it performs, with each
+instruction in the EVM assigned a predefined gas cost based on its complexity. Basic arithmetic
+operations, such as addition, consume minimal gas, typically around 3--5 gas units. In contrast,
+more resource-intensive tasks, like interacting with contract storage using the SSTORE
+instruction (which costs about 20,000 gas units) or calling external contracts, incur
+significantly higher costs, as detailed in Table~\ref{tab:evm_ops}.
+
+Additionally, control flow structures, such as loops and conditional statements, can increase gas
+consumption, as each iteration or condition check adds to the total. Memory operations are
+generally cheaper than storage operations; for example, memory-related instructions like MLOAD
+cost less than those interacting with on-chain storage, such as SLOAD, which costs around 2,100
+gas units. Furthermore, some operations can trigger gas refunds, such as deleting stored data,
+incentivizing efficient use of blockchain resources.
+
+\begin{table}[h]
+\caption{Important EVM operations and their associated gas cost}
+\label{tab:evm_ops}
+\begin{tabular}{|p{2cm}|p{2.5cm}|p{3cm}|}
+\hline
+\textbf{EVM Operation} & \textbf{Gas Cost (Units)} & \textbf{Description} \\ \hline
+ADD    & 3                   & Addition of two numbers. \\ \hline
+MUL    & 5                   & Multiplication of two numbers. \\ \hline
+SLOAD  & 2,100               & Load a value from storage. \\ \hline
+SSTORE & 20,000 (new)        & Store a new value in storage. \\ \hline
+CALL   & 700                 & Call another contract or transfer Ether. \\ \hline
+CREATE & 32,000 + (variable) & Create a new contract; variable cost based on the size of the contract code. \\ \hline
+JUMP   & 8                   & Jump to a specified instruction in the code. \\ \hline
+LOG0   & 375                 & Log an event (no topics). \\ \hline
+LOG1   & 750                 & Log an event with one topic. \\ \hline
+\end{tabular}
+\end{table}
+
+Gas costs vary with EVM version and protocol upgrades. The values above reflect the post-Berlin
+schedule; EIP-2929 introduced cold/warm access costs and EIP-3529 reduced the storage-clearing
+refund from 15,000 to 4,800 gas and capped total refunds at 20\% of transaction cost. These
+changes materially affect the patterns discussed in Section~III and are accounted for in our
+estimates.
+
+\subsection{ANTLR (ANother Tool for Language Recognition)}
+
+ANTLR is a widely adopted parser generator designed for the recognition, processing, and
+transformation of structured text and binary data. It is particularly effective in the
+development of compilers and interpreters, as it enables the generation of robust lexers and
+parsers from high-level grammar specifications. By defining the syntax of a target language using
+grammar files, ANTLR facilitates the creation of tools that tokenize input and construct
+corresponding parse trees or abstract syntax trees (ASTs). Its support for multiple programming
+languages such as Java, Python, and JavaScript further broadens its applicability across diverse
+software ecosystems.
+
+In the context of smart contract analysis, ANTLR can be leveraged to process Solidity source code
+using a domain-specific grammar that captures the language's constructs, including data types,
+control structures, functions, and modifiers. With this grammar, ANTLR generates a lexer and
+parser tailored to Solidity, enabling the construction of parse trees that accurately reflect the
+syntactic structure of smart contracts. These trees can be traversed to identify gas-expensive
+patterns such as suboptimal storage access, unbounded loops, or redundant operations. By enabling
+automated syntactic analysis, ANTLR provides a foundation for building tools that detect
+inefficiencies and propose optimizations.
+
+\begin{figure*}[!t]
+    \centering
+    \resizebox{1.0\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.5cm and 0.8cm,
+        font=\sffamily\footnotesize,
+        process/.style={rectangle, draw=black!60, fill=white, rounded corners=3pt, minimum height=2.5em, minimum width=4em, align=center, thick},
+        token/.style={rectangle, draw=black!40, fill=blue!10, rounded corners=3pt, minimum height=1.8em, minimum width=2.5em, align=center},
+        tree_node/.style={rectangle, draw=black!40, fill=green!10, rounded corners=3pt, minimum height=1.8em, minimum width=2.5em, align=center},
+        arrow/.style={-Latex, thick, draw=black!70},
+        group_box/.style={draw=blue!40, inner sep=1em, rounded corners=5pt, dashed}
+    ]
+
+    \node[process] (input) {Input\\\texttt{uint256 sv = 0;}};
+    \node[process, right=0.8cm of input] (lexer) {LEXER};
+    \draw[arrow] (input) -- (lexer);
+
+    \node[token, right=1cm of lexer] (eq) {=};
+    \node[token, above=0.2cm of eq] (sv) {sv};
+    \node[token, above=0.2cm of sv] (uint) {uint256};
+    \node[token, below=0.2cm of eq] (zero) {0};
+    \node[token, below=0.2cm of zero] (semi) {;};
+
+    \foreach \t in {uint, sv, eq, zero, semi}
+        \draw[arrow] (lexer.east) -- (\t.west);
+
+    \node[process, right=1cm of eq, minimum width=3cm] (parser) {PARSER};
+
+    \foreach \t in {uint, sv, eq, zero, semi}
+        \draw[arrow] (\t.east) -- (parser.west);
+
+    \node[group_box, fit=(lexer) (uint) (semi), label={[blue!60]north:Lexical Analysis}] (lex_group) {};
+
+    \node[tree_node, right=0.8cm of parser] (stmt) {stmt};
+    \draw[arrow] (parser) -- (stmt);
+
+    \node[tree_node, right=0.5cm of stmt] (expr_stmt) {exprStmt};
+    \draw[arrow] (stmt) -- (expr_stmt);
+
+    \node[tree_node, right=0.5cm of expr_stmt] (expr_root) {expression};
+    \draw[arrow] (expr_stmt) -- (expr_root);
+
+    \node[tree_node, right=1.5cm of expr_root] (op_node) {=};
+    \draw[arrow] (expr_root) -- (op_node);
+
+    \node[tree_node, above=1.5cm of op_node] (expr_top) {expression};
+    \draw[arrow] (expr_root.east) -- ++(0.5,0) |- (expr_top.west);
+
+    \node[tree_node, right=0.5cm of expr_top] (var_decl) {varDecl};
+    \draw[arrow] (expr_top) -- (var_decl);
+
+    \node[tree_node, right=0.8cm of var_decl, yshift=0.5cm] (type_name) {typeName};
+    \node[tree_node, right=0.8cm of var_decl, yshift=-0.5cm] (ident) {identifier};
+    \draw[arrow] (var_decl.east) -- ++(0.2,0) |- (type_name.west);
+    \draw[arrow] (var_decl.east) -- ++(0.2,0) |- (ident.west);
+
+    \node[tree_node, right=0.3cm of type_name] (final_uint) {uint256};
+    \draw[arrow] (type_name) -- (final_uint);
+
+    \node[tree_node, right=0.3cm of ident] (final_sv) {sv};
+    \draw[arrow] (ident) -- (final_sv);
+
+    \node[tree_node, below=1.5cm of op_node] (expr_bot) {expression};
+    \draw[arrow] (expr_root.east) -- ++(0.5,0) |- (expr_bot.west);
+
+    \node[tree_node, right=0.5cm of expr_bot] (prim_expr) {primaryExpr};
+    \draw[arrow] (expr_bot) -- (prim_expr);
+
+    \node[tree_node, right=0.5cm of prim_expr] (num_lit) {numLiteral};
+    \draw[arrow] (prim_expr) -- (num_lit);
+
+    \node[tree_node, right=0.5cm of num_lit] (dec_num) {decNum};
+    \draw[arrow] (num_lit) -- (dec_num);
+
+    \node[tree_node, right=0.5cm of dec_num] (final_zero) {0};
+    \draw[arrow] (dec_num) -- (final_zero);
+
+    \node[group_box, fit=(parser) (stmt) (final_uint) (final_zero), label={[blue!60]north:Parser and Parse Tree}] (parse_group) {};
+
+    \end{tikzpicture}
+    }
+    \caption{ANTLR process flow for the Solidity language.}
+    \label{fig:parse-diagram-lr}
+\end{figure*}
+
+Figure~\ref{fig:parse-diagram-lr} illustrates the process of parsing and analyzing a basic
+Solidity statement: \texttt{uint256 sv = 0;}. The process is divided into two primary stages:
+lexical analysis and parsing.
+
+\begin{itemize}
+    \item \textbf{Input:} The input statement, \texttt{uint256 sv = 0;}.
+    \item \textbf{Lexical Analysis:} The input is decomposed into a sequence of tokens:
+      \texttt{uint256} (data type), \texttt{sv} (identifier), \texttt{=} (assignment operator),
+      \texttt{0} (numeric literal), and \texttt{;} (semicolon).
+    \item \textbf{Parsing and Parse Tree Generation:} The parser processes the token stream and
+      constructs a parse tree that represents the syntactic structure of the input statement.
+\end{itemize}
+
+\section{Methodology}
+
+This section presents the methodology employed in designing and implementing the proposed tool.
+It is structured into two components: (A) the analysis pipeline using ANTLR and XPath for pattern
+detection, and (B) the identification and analysis of specific gas optimization patterns.
+
+\subsection{System Modeling and Analysis Pipeline}
+The operation of the proposed tool follows a systematic workflow to process and analyze Solidity
+smart contract code, as illustrated in Figure~\ref{fig:system_model}.
+
+\begin{enumerate}
+    \item \textbf{Input Processing:} The analysis begins with Solidity source code provided as
+      input.
+
+    \item \textbf{Parsing with ANTLR:} ANTLR, in conjunction with Solidity grammar, parses the
+      source code into a parse tree, facilitating the extraction of syntactic constructs
+      necessary for further analysis.
+
+    \item \textbf{XML Parsing Tree Generation:} The parse tree is converted into an XML-based
+      representation. This hierarchical structure simplifies traversal and pattern matching
+      through standard querying techniques.
+
+    \item \textbf{XPath Query Definition:} We define a set of XPath expressions corresponding to
+      known gas-expensive coding patterns in Solidity. Each expression targets specific
+      constructs recognized as less efficient in terms of gas consumption.
+
+    \item \textbf{XML Tree Traversal and Pattern Detection:} Using the defined XPath queries, the
+      tool traverses the XML tree and identifies occurrences of gas-expensive patterns.
+
+    \item \textbf{Analysis Branching:} If no patterns are detected, the tool concludes the
+      analysis. If patterns are identified, it proceeds to evaluate potential optimizations.
+
+    \item \textbf{Gas Reduction Estimation:} For each detected pattern, the tool estimates the
+      potential gas savings achievable through known optimization strategies, grounded in
+      published EVM opcode costs.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \resizebox{5.2cm}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.8cm and 0.8cm,
+        font=\sffamily\footnotesize,
+        process/.style={rectangle, draw=black!60, fill=white, rounded corners=3pt, minimum height=3em, minimum width=10em, align=center, thick},
+        data/.style={rectangle, draw=black!40, fill=blue!10, rounded corners=3pt, minimum height=3em, minimum width=10em, align=center},
+        result/.style={rectangle, draw=black!40, fill=green!10, rounded corners=3pt, minimum height=3em, minimum width=9em, align=center},
+        decision/.style={diamond, aspect=1.5, draw=black!60, fill=white, minimum width=10em, align=center, thick, inner sep=2pt},
+        arrow/.style={-Latex, thick, draw=black!70}
+    ]
+
+    \node[data] (source) {Solidity Source Code};
+    \node[process, below=of source] (antlr) {ANTLR with Solidity\\Grammar};
+    \draw[arrow] (source) -- (antlr);
+    \node[data, below=of antlr] (xml) {XML Parsing Tree};
+    \draw[arrow] (antlr) -- (xml);
+    \node[process, below=of xml] (xpath) {Define XPath Queries for\\Identified Gas-Expensive\\Patterns};
+    \draw[arrow] (xml) -- (xpath);
+    \node[data, below=of xpath] (traverse) {Traverse XML Tree};
+    \draw[arrow] (xpath) -- (traverse);
+    \node[decision, below=of traverse] (decide) {Gas-Expensive Patterns\\Detected?};
+    \draw[arrow] (traverse) -- (decide);
+    \node[result, below=of decide, xshift=-2.2cm] (end) {End Analysis};
+    \node[result, below=of decide, xshift=2.2cm] (estimate) {Estimate Amount Of\\Gas Reduction};
+    \draw[arrow] (decide) -- (end.north);
+    \draw[arrow] (decide) -- (estimate.north);
+
+    \end{tikzpicture}
+    }
+    \caption{Proposed pipeline.}
+    \label{fig:system_model}
+\end{figure}
+
+\subsection{Proposed Gas Optimization Patterns}
+
+We identified six gas-expensive patterns, described below. Each stated saving is a static
+per-occurrence estimate derived from published EVM opcode costs; measured effects on emitted
+bytecode are reported separately in Table~\ref{tab:bytecode_usage}.
+
+\subsubsection{Use Payable Constructor}
+
+A non-payable constructor includes an implicit \texttt{require(msg.value == 0)} check, compiled
+as a \texttt{CALLVALUE}/\texttt{ISZERO} guard, which adds deployment overhead. Declaring the
+constructor \texttt{payable} removes this guard, saving on the order of 200 gas at deployment,
+as shown in Fig.~\ref{fig:p1}. Because the guard resides in creation code only, this
+optimization does not affect runtime bytecode --- a prediction we confirm empirically in
+Section~IV.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=5cm]{patt3.png}
+\caption{Pattern 1}
+\label{fig:p1}
+\end{figure}
+
+\subsubsection{Use Call Data Instead of Memory}
+
+Accessing external inputs via \texttt{calldata} is more gas-efficient than using \texttt{memory}.
+\texttt{Calldata} is read-only and incurs only 4 gas per byte, whereas \texttt{memory} access adds
+additional copying costs. Using \texttt{calldata} can save approximately 320 gas per kilobyte of
+data accessed, as shown in Fig.~\ref{fig:p2}. This construct requires Solidity 0.5.0 or later for
+external function parameters.
+
+\newpage
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=8cm]{patt7.png}
+\caption{Pattern 2}
+\label{fig:p2}
+\end{figure}
+
+\subsubsection{Use \texttt{++i} Instead of \texttt{i++}}
+
+Where the value of an increment is discarded --- as in a loop update expression ---
+\texttt{i++} requires the compiler to retain the operand's previous value, which \texttt{++i}
+does not. Compiling matched contract pairs with \texttt{solc} 0.8.26 (optimizer disabled) and
+executing them on a local EVM, we measure this at \textbf{5 gas per loop iteration}, exactly
+linear in the iteration count. The saving is attributable to the discarded temporary and not to
+overflow checking: the executable bytecode of \texttt{++i} and \texttt{unchecked \{ ++i; \}} is
+byte-identical, and the same 5-gas saving is measured under \texttt{solc} 0.7.6, which performs
+no automatic overflow checking. The rewrite is therefore applicable across compiler versions,
+which matters here because only one contract in our corpus declares Solidity $\geq$0.8. Two
+qualifications apply. First, with the optimizer enabled the saving is \textbf{zero}, as the
+redundant stack operation is removed. Second, where the counter is a storage variable rather
+than a local, the same rewrite saves 124 gas per iteration (76 with the optimizer enabled), as
+shown in Fig.~\ref{fig:p3}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=8cm]{patt1.png}
+\caption{Pattern 3}
+\label{fig:p3}
+\end{figure}
+
+\subsubsection{Use Bitshifting}
+
+Bitwise operations (e.g., \texttt{<<}, \texttt{>>}) are more gas-efficient than arithmetic
+operations for powers of two. Bitshifting costs 3 gas, compared to 5 gas for multiplication or
+division, saving 2 gas per operation, as shown in Fig.~\ref{fig:p4}. This substitution is valid
+only for unsigned operands and constant powers of two; the current implementation does not
+perform type inference and therefore may flag signed division, which is discussed as a limitation
+in Section~V.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=8cm]{patt6.png}
+\caption{Pattern 4}
+\label{fig:p4}
+\end{figure}
+
+\subsubsection{Set Storage Variables to Zero}
+
+Resetting storage variables to zero activates Ethereum's gas refund mechanism. Following
+EIP-3529 (London), the refund for clearing a storage slot is 4,800 gas, reduced from the earlier
+15,000, and total refunds are capped at 20\% of transaction gas cost. We use the current 4,800
+figure throughout. This incentivizes efficient storage usage and helps reduce state bloat, as
+shown in Fig.~\ref{fig:p5}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=8cm]{patt5.png}
+\caption{Pattern 5}
+\label{fig:p5}
+\end{figure}
+
+\subsubsection{Optimize Storage Slot Usage}
+
+Solidity organizes storage into 32-byte slots. Inefficient packing of variables wastes slots and
+increases gas usage. Strategically aligning and packing smaller variables within a single slot
+reduces the number of slots written, saving up to 20,000 gas per eliminated cold \texttt{SSTORE},
+as shown in Fig.~\ref{fig:p6}. This is a runtime-gas optimization; it does not reduce code size,
+a point we confirm empirically in Table~\ref{tab:bytecode_usage}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=8cm]{patt2.png}
+\caption{Pattern 6}
+\label{fig:p6}
+\end{figure}
+
+\section{Experiments and Results}
+
+\subsection{Experiment Setup}
+We developed GasWise, a static analysis tool designed to identify gas-expensive patterns in the
+Solidity source code of smart contracts. Unlike tools that focus on bytecode analysis, GasWise
+operates directly on Solidity source code, offering a more intuitive and developer-friendly
+experience.
+
+The dataset used in this study was derived from the publicly available Smart-Contract-Dataset
+repository hosted on GitHub~\cite{smart_contract_dataset}. From this repository we extracted
+\textbf{4,294 Solidity source files}, excluding macOS resource-fork artefacts introduced during
+archiving, and deduplicated them by SHA-256 of file content to obtain \textbf{2,503 unique smart
+contracts}. Deduplication is necessary because the repository organises contracts by
+vulnerability category and the same contract appears under several categories; 1,782 duplicate
+copies were removed. We additionally exclude eight hand-optimised variants (\texttt{*\_optimized.sol})
+that were produced for the manual comparison in Table~\ref{tab:gas_usage} and are not
+independently deployed contracts. Of the 2,503 unique contracts, \textbf{2,445 (97.7\%) parse
+without any syntax error} under our extended Solidity grammar (Section~\ref{sec:modern}). No
+compilation filter was applied at any stage: GasWise operates on the parse
+tree and does not require the contract to compile.
+
+GasWise leverages ANTLR for both lexical and syntactic analysis. Source code is tokenized and a
+parse tree is constructed using Solidity's grammar expressed in ANTLR's meta-language.
+Subsequently, an XML-based parsing tree is generated as an Intermediate Representation (IR). This
+structured IR enables pattern detection using XPath queries, allowing GasWise to traverse and
+match gas-expensive code structures.
+
+In addition to pattern detection, GasWise integrates a gas estimation module that statically
+evaluates the cost of EVM operations present in Solidity functions, equipping developers with
+per-pattern savings estimates prior to deployment.
+
+\subsubsection*{Measurement and Environmental Setup}
+To ensure reproducibility, all measurements were standardized as follows:
+\begin{itemize}
+    \item \textbf{Compiler Environment:} For the Remix measurements in
+      Table~\ref{tab:gas_usage}, contracts were compiled using the Solidity compiler version
+      matching their declared \texttt{pragma} directive, with compiler optimization disabled to
+      capture raw baseline metrics. For the bytecode measurements in
+      Table~\ref{tab:bytecode_usage} and the compiler study in Table~\ref{tab:compiler}, the
+      official \texttt{solc} binaries were invoked directly and the reported sizes are read from
+      \texttt{solc} output rather than from an IDE.
+    \item \textbf{Execution Environment:} Dynamic gas measurements were executed within the Remix
+      IDE using its integrated EVM environment (Shanghai fork).
+    \item \textbf{Input Parameters:} Identical input parameters were applied to both the
+      unoptimized and optimized versions of each contract during state execution.
+    \item \textbf{Gas Measurement Type:} Because EVM gas costs vary with the operation, each
+      measurement is explicitly labelled \textbf{Deployment Gas} (the cost to write contract
+      bytecode to the blockchain) or \textbf{Execution Gas} (the cost to invoke a specific
+      state-changing function). These distinctions are delineated in
+      Table~\ref{tab:gas_usage}.
+    \item \textbf{Units:} All values are reported in gas units. No value in this paper is
+      denominated in Wei or Ether.
+    \item \textbf{Scale:} All scalability and corpus measurements were performed on a single
+      machine in a single session; each scalability row is an independent process.
+\end{itemize}
+
+\subsection{Experimental Results}
+
+The evaluation consists of four parts: (1) manual testing on representative contracts for each
+identified pattern; (2) manual validation of detection precision; (3) a measured comparison
+against an existing tool; and (4) large-scale automated testing over the 2,503-contract corpus.
+
+\subsubsection{Manual Testing}
+
+To validate GasWise's detection capabilities, representative smart contracts were manually
+selected and tested for each of the six gas-expensive patterns. This allowed us to verify the
+correctness of pattern detection, refine the XPath matching logic, and evaluate the relevance of
+optimization suggestions.
+
+\begin{table*}[htbp]
+\centering
+\caption{GasWise Static Estimate vs.\ Measured Saving, per Pattern. The estimate is the
+detected occurrence count for that pattern multiplied by its per-occurrence constant; the
+measurement is a single Remix transaction on the same contract before and after the rewrite.}
+\label{tab:gas_usage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Pattern} & \textbf{Contract} & \textbf{Cost Type} & \textbf{Occurrences} & \textbf{Gas /} & \textbf{GasWise} & \textbf{Measured} & \textbf{Estimate /} \\
+\textbf{Number} & \textbf{Name} & \textbf{(Measurement)} & \textbf{Detected} & \textbf{Occurrence} & \textbf{Estimate} & \textbf{Saving} & \textbf{Measured} \\
+\hline
+1 & 587.sol   & Deployment & 2  & 200    & 400    & 193    & 2.07$\times$ \\
+1 & 6811.sol  & Deployment & 2  & 200    & 400    & 210    & 1.90$\times$ \\
+3 & 33501.sol & Deployment & 14 & 5      & 70     & 1{,}022  & 0.07$\times$ \\
+3 & 571.sol   & Deployment & 13 & 5      & 65     & 4{,}329  & 0.02$\times$ \\
+5 & 31565.sol & Execution  & 4  & 4{,}800  & 19{,}200 & 19{,}393 & \textbf{0.99$\times$} \\
+6 & 1654.sol  & Deployment & 1  & 20{,}000 & 20{,}000 & 20{,}980 & \textbf{0.95$\times$} \\
+6 & 1155.sol  & Deployment & 1  & 20{,}000 & 20{,}000 & 20{,}759 & \textbf{0.96$\times$} \\
+\hline
+\end{tabular}
+}
+\end{table*}
+
+Table~\ref{tab:gas_usage} contrasts GasWise's estimate for a given pattern against the saving
+measured when that pattern is rewritten by hand. Patterns~2 and~4 are absent from the table: on
+the contracts originally selected for them the corrected detector reports no occurrence, and
+correctly so. \texttt{9994.sol} and \texttt{6534.sol} both declare \texttt{pragma solidity
+\^{}0.4.23}, and \texttt{calldata} is not a legal storage location for a \texttt{public}
+parameter before Solidity 0.6.9, so the rewrite is not available under the contract's own
+compiler version. In \texttt{1263.sol} the only multiplication is
+\texttt{z = \_x * \_y} inside a SafeMath routine, a product of two variables that no shift can
+replace. Both patterns are instead demonstrated by direct compilation in
+Table~\ref{tab:bytecode_usage}. Section~IV.B.4 analyses the remaining divergence.
+
+\begin{table*}[!ht]
+\caption{Bytecode Size Before and After Optimization (solc 0.8.26, optimizer disabled)}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|c|c|c|c|c|c|}
+    \hline
+    \textbf{Pattern} & \textbf{Optimization Applied} & \textbf{Creation} & \textbf{Creation} & \textbf{Creation} & \textbf{Runtime} & \textbf{Runtime} & \textbf{Runtime} \\
+    \textbf{Number} & & \textbf{Before (B)} & \textbf{After (B)} & \textbf{$\Delta$ (B)} & \textbf{Before (B)} & \textbf{After (B)} & \textbf{$\Delta$ (B)} \\
+    \hline
+    1 & Non-payable $\rightarrow$ payable constructor & 329 & 318 & $-11$  & 239 & 239 & $0$ \\
+    2 & \texttt{memory} $\rightarrow$ \texttt{calldata} & 643 & 422 & $-221$ & 615 & 394 & $-221$ \\
+    3 & \texttt{i++} $\rightarrow$ \texttt{unchecked \{ ++i; \}} & 747 & 745 & $-2$   & 480 & 478 & $-2$ \\
+    4 & Arithmetic $\rightarrow$ bitwise / assembly & 617 & 398 & $-219$ & 589 & 370 & $-219$ \\
+    6 & Storage slot packing & 684 & 686 & $+2$   & 656 & 658 & $+2$ \\
+    \hline
+\end{tabular}
+}
+\label{tab:bytecode_usage}
+\end{table*}
+
+Table~\ref{tab:bytecode_usage} reports bytecode sizes obtained by compiling matched
+before/after contract pairs with \texttt{solc} 0.8.26 and reading the
+\texttt{evm.bytecode.object} and \texttt{evm.deployedBytecode.object} fields directly; sizes are
+hex string length divided by two. Each pair is a minimal edit isolating a single pattern, so the
+difference is attributable to that pattern alone.
+
+Three results in this table deserve comment. First, Pattern~1 reduces creation bytecode by 11
+bytes while leaving runtime bytecode \emph{exactly} unchanged, confirming that the
+\texttt{CALLVALUE} guard resides in creation code only, as predicted in Section~III.B.1. Second,
+Patterns~2 and~4 produce reductions two orders of magnitude larger than Pattern~3, because
+replacing a memory copy or an arithmetic opcode sequence eliminates substantially more emitted
+code than removing a single redundant stack operation. The two-byte reduction for Pattern~3 is
+itself corroborating: it is exactly the width of the \texttt{DUP1}/\texttt{POP} pair that
+retains and then discards the post-increment's previous value, and 3+2 gas for that pair matches
+the 5 gas per iteration measured in Section~III.B.3. Third, and most importantly, Pattern~6
+\emph{increases} code size by two bytes. This is not an anomaly: slot packing reorders state
+variable declarations, which does not remove instructions. Its benefit is a runtime saving of up
+to 20,000 gas per eliminated cold \texttt{SSTORE}, invisible to a code-size metric. Bytecode size
+is therefore the wrong success criterion for storage-layout optimizations, and we report it here
+explicitly rather than omitting the case.
+
+Pattern~5 (storage reset) is absent from Table~\ref{tab:bytecode_usage} because it has no
+bytecode component: \texttt{delete x} and \texttt{x = 0} compile to the same \texttt{SSTORE}
+instruction. Its benefit is entirely a runtime refund, quantified in
+Table~\ref{tab:gas_usage} and Table~\ref{tab:severity}.
+
+\subsubsection{Detection Accuracy}
+
+To establish the reliability of GasWise's detections we performed manual validation. One hundred
+contracts were drawn at random (seed 424242) from the contracts parsing without syntax errors, yielding 564
+detections; a stratified random sample of up to 40 detections per pattern was then adjudicated by
+hand against the source. A detection was counted as a true positive only if the flagged construct
+genuinely exhibits the pattern \emph{and} the suggested rewrite is both legal for that contract's
+compiler version and behaviour-preserving.
+
+Of 191 adjudicated detections, all 191 were true positives: precision 100\%, Wilson 95\%
+confidence interval [98.0, 100.0]. Per-pattern results appear in Table~\ref{tab:accuracy}.
+
+\begin{table}[!ht]
+\caption{Manual Validation of GasWise Detections}
+\label{tab:accuracy}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Pattern} & \textbf{Detections} & \textbf{Adjudicated} & \textbf{TP} & \textbf{FP} & \textbf{Precision (95\% CI)} \\
+\hline
+Non-Payable Constructor & 66  & 40  & 40  & 0 & 100.0\% [91.2, 100.0] \\
+Memory to Calldata      & 0   & 0   & --  & -- & n/a (no instances) \\
+Post Increment          & 234 & 40  & 40  & 0 & 100.0\% [91.2, 100.0] \\
+Bit Shifting            & 89  & 40  & 40  & 0 & 100.0\% [91.2, 100.0] \\
+Storage Reset           & 144 & 40  & 40  & 0 & 100.0\% [91.2, 100.0] \\
+Storage Slot Packing    & 31  & 31  & 31  & 0 & 100.0\% [89.0, 100.0] \\
+\hline
+\textbf{Overall}        & \textbf{564} & \textbf{191} & \textbf{191} & \textbf{0} & \textbf{100.0\% [98.0, 100.0]} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+Two earlier sampling rounds were used to develop the adjudication procedure and to identify
+false-positive classes, which were then corrected in the detector; the figure reported here comes
+from a held-out sample drawn after those corrections, so it is not biased by them. We do not
+report recall: establishing it would require exhaustive hand-annotation of every gas-expensive
+construct in the sampled contracts, which we did not perform. This is stated as a limitation
+rather than estimated.
+
+\subsubsection{Measured Comparison with an Existing Tool}
+
+To provide a directly measured accuracy and runtime comparison, GasWise and Slither 0.11.6 were
+run on the \emph{same} 100 randomly selected unique contracts (seed 20260806), on one machine, in
+one session. Results appear in Table~\ref{tab:measured_comparison}.
+
+\begin{table}[!ht]
+\caption{Measured Head-to-Head Comparison (100 identical contracts)}
+\label{tab:measured_comparison}
+\centering
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Tool} & \textbf{Contracts} & \textbf{Gas / Optimization} & \textbf{Precision} & \textbf{Avg Runtime} \\
+              & \textbf{Analysed}  & \textbf{Findings}           &                    & \textbf{(s/contract)} \\
+\hline
+GasWise (this work) & 100 / 100 & 638 & 100\% [98.0, 100.0] & 0.777 \\
+Slither 0.11.6      & 87 / 100  & 290 & not adjudicated     & 3.670 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+Slither reported 6,894 findings in total across the contracts it analysed, of which 290 carry
+impact ``Optimization''; only that subset is comparable to GasWise, whose scope is gas alone.
+Slither was driven through \texttt{solc} 0.4.26 / 0.5.17 / 0.6.12 / 0.8.26, selected per contract
+from the declared pragma.
+
+Slither could not analyse 13 of 100 contracts (13\%): it requires successful compilation, and
+these are 0.4.x-era sources that fail to compile. GasWise analysed 100 of 100 because it operates
+on the parse tree and needs no compiler. This difference in applicability is itself a result, and
+is why ``contracts analysed'' is reported rather than assumed equal. Precision is reported only
+for GasWise; we did not hand-adjudicate Slither's findings, and we therefore make no claim about
+its accuracy.
+
+\subsubsection{Divergence Between Static Estimate and Dynamic Measurement}
+
+Table~\ref{tab:gas_usage} splits cleanly into three groups, and the split is informative.
+
+\begin{itemize}
+    \item \textbf{Storage patterns agree with measurement to within 5\%.} For Storage Reset
+      (\texttt{31565.sol}) the estimate is 19,200 gas against 19,393 measured; for Storage Slot
+      Packing, 20,000 against 20,980 and 20,759. These are the two patterns that carry 99.0\% of
+      the estimated saving in Table~\ref{tab:severity}, so the estimator is accurate precisely
+      where accuracy matters. The agreement is not circular: the constants are published EVM
+      values (the EIP-3529 clearing refund and the cold \texttt{SSTORE} price), fixed before any
+      measurement was taken.
+
+    \item \textbf{The constructor estimate overshoots by a factor of two.} Both
+      \texttt{587.sol} and \texttt{6811.sol} declare two contracts with non-payable constructors,
+      so GasWise counts two occurrences at 200 gas. Only the deployed contract's constructor ever
+      runs, so the measurement sees roughly one. The measured 193 and 210 gas bracket the
+      $\sim$200 gas theoretical value for a single bypassed \texttt{CALLVALUE} guard, and match
+      the 11-byte creation-code reduction measured independently in
+      Table~\ref{tab:bytecode_usage}. A per-deployment rather than per-occurrence count would
+      remove this discrepancy.
+
+    \item \textbf{The loop pattern undershoots by one to two orders of magnitude.} For
+      \texttt{571.sol}, GasWise estimates 65 gas from 13 static occurrences at 5 gas each, while
+      the transaction measured 4,329 gas. A static count cannot know how many times a loop body
+      executes, and the saving is per iteration rather than per occurrence. This is a floor, not
+      a forecast: the realised saving grows linearly with trip count, and Section~III.B.3
+      confirms the per-iteration figure directly.
+\end{itemize}
+
+The estimator is therefore well calibrated for storage-write patterns, conservative by a
+bounded factor for constructors, and a lower bound for loop-carried patterns. Estimates should
+be read as a ranking signal across patterns rather than a prediction of any single transaction's
+cost, and the ranking in Table~\ref{tab:severity} is unaffected by the two biased cases, since
+both concern patterns contributing under 1\% of the total.
+
+\subsubsection{Automated Testing}
+
+A large-scale evaluation was conducted over the 2,503 unique contracts described in Section~IV.A.
+GasWise identified that \textbf{68.72\%} of contracts exhibit at least one gas-inefficient
+pattern; restricting to the 2,445 contracts that parse without any syntax error gives 68.38\%,
+so the figure is not an artefact of partial parses. \textbf{42.35\%} of contracts carry an
+estimated aggregate saving exceeding 5,000 gas units. In total, \textbf{13,214} gas-expensive
+occurrences were detected. Occurrence counts appear in Figure~\ref{fig:gas_cases} and
+per-contract prevalence in Figure~\ref{fig:corpora}, both set against the modern corpus of
+Section~\ref{sec:modern}; Table~\ref{tab:severity} gives the same counts numerically together
+with the severity assigned to each pattern.
+
+\begin{figure*}[!t]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=17.4cm, height=7.6cm,
+        ybar=6pt, bar width=9pt,
+        ymin=0, ymax=9200,
+        enlarge x limits=0.14,
+        symbolic x coords={Memory to Calldata, Storage Slot Packing, Non-Payable Constructor,
+                           Bit Shifting, Storage Reset, Post Increment},
+        xtick=data,
+        x tick label style={rotate=20, anchor=north east, align=right, font=\footnotesize},
+        ylabel={Detected occurrences},
+        ylabel style={font=\footnotesize},
+        y tick label style={font=\footnotesize},
+        scaled y ticks=false,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={{,}}},
+        ymajorgrids=true, major grid style={dashed, gray!30},
+        axis line style={gray!55}, tick style={gray!55},
+        legend style={at={(0.02,0.97)}, anchor=north west, font=\footnotesize,
+                      draw=gray!40, fill=white, fill opacity=0.9, text opacity=1},
+        legend cell align=left,
+        nodes near coords,
+        nodes near coords style={font=\tiny, inner sep=2pt, rotate=90, anchor=west,
+                                 /pgf/number format/fixed,
+                                 /pgf/number format/1000 sep={}, color=black!70},
+    ]
+        \addplot[fill=corpusHistorical, draw=none] coordinates {
+            (Memory to Calldata, 0) (Storage Slot Packing, 766) (Non-Payable Constructor, 1497)
+            (Bit Shifting, 1586) (Storage Reset, 3361) (Post Increment, 6004) };
+        \addlegendentry{Historical corpus ($N=2{,}503$)}
+        \addplot[fill=corpusModern, draw=none] coordinates {
+            (Memory to Calldata, 1812) (Storage Slot Packing, 1138) (Non-Payable Constructor, 7101)
+            (Bit Shifting, 2648) (Storage Reset, 3530) (Post Increment, 7245) };
+        \addlegendentry{Modern corpus ($N=2{,}831$)}
+    \end{axis}
+    \end{tikzpicture}
+    }
+    \caption{Detected occurrences per pattern in the historical (primary) corpus and the modern
+    corpus of Section~\ref{sec:modern}. Post Increment is the most frequent pattern in both, yet
+    Table~\ref{tab:severity} shows it contributes 0.09\% of the estimated saving; the two
+    patterns that dominate that saving, Storage Reset and Storage Slot Packing, are not the most
+    frequent. Memory-to-Calldata does not occur in the historical corpus because
+    \texttt{calldata} is a legal storage location only for \texttt{external} parameters before
+    Solidity 0.6.9.}
+    \label{fig:gas_cases}
+\end{figure*}
+
+The most frequent pattern is Post Increment, occurring 6,004 times across 968 contracts
+(38.67\% of the corpus). Storage Reset follows at 3,361 occurrences across 1,058 contracts
+(42.27\%). Storage Slot Packing, despite appearing in only 645 contracts (25.77\%) with 766
+occurrences, carries the second-largest aggregate saving. The Memory-to-Calldata pattern was
+\textbf{not observed at all} in this corpus; this is consistent with its version requirement,
+since 93.5\% of the corpus declares Solidity 0.4.x, where explicit \texttt{calldata} parameters
+are unavailable.
+
+
+\subsubsection{Severity Analysis}
+
+Table~\ref{tab:severity} weights each pattern's frequency by its per-occurrence saving to obtain
+an aggregate estimated impact.
+
+\begin{table}[!ht]
+\caption{Severity of Detected Gas-Expensive Patterns}
+\label{tab:severity}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Pattern} & \textbf{Contracts} & \textbf{Instances} & \textbf{Gas /} & \textbf{Aggregate} & \textbf{Share} \\
+                 & \textbf{Affected}  &                    & \textbf{Instance} & \textbf{Saving} & \textbf{(\%)} \\
+\hline
+Storage Reset          & 1058 & 3361 & 4,800  & 16,132,800 & 50.76 \\
+Storage Slot Packing   & 645  & 766  & 20,000 & 15,320,000 & 48.20 \\
+Non-Payable Constructor& 853  & 1497 & 200    & 299,400    & 0.94 \\
+Post Increment         & 968  & 6004 & 5      & 30,020     & 0.09 \\
+Bit Shifting           & 512  & 1586 & 2      & 3,172      & 0.01 \\
+Memory to Calldata     & 0    & 0    & 320    & 0          & 0.00 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+With the exception of Post Increment, whose per-instance cost we measure directly
+(Section~III.B.3), the per-instance figures are static estimates derived from published EVM
+opcode costs rather than measured values; the aggregate column inherits that assumption and
+should be read as a relative ranking rather than an absolute forecast. Under that ranking,
+Storage Reset and Storage Slot Packing together account for \textbf{99.0\%} of the total
+estimated saving, while Post Increment --- the most frequent pattern by a factor of nearly two
+--- contributes \textbf{0.09\%}. The frequency ordering and the impact ordering are almost
+perfectly inverted.
+
+\subsection{Applicability to Modern Solidity}
+\label{sec:modern}
+
+The primary corpus is 93.5\% Solidity 0.4.x, which raises two questions: whether GasWise can
+analyse contemporary sources at all, and whether the Memory-to-Calldata pattern is genuinely
+absent or merely absent from historical code. To settle both we assembled a secondary corpus of
+\textbf{2,831} unique verified mainnet contracts declaring Solidity $\geq$0.8, sampled by taking
+three complete address-prefix directories from an Etherscan source mirror. Prefixes are
+hash-derived, so whole directories constitute a uniform random sample of the verified-contract
+population rather than a biased slice.
+
+Analysing this corpus required extending our Solidity grammar, which originally targeted
+Solidity $\leq$0.5. The additions are syntactic only --- \texttt{unchecked} blocks,
+\texttt{receive} and \texttt{fallback} functions, custom errors, user-defined value types,
+\texttt{try}/\texttt{catch}, \texttt{virtual}/\texttt{override}, \texttt{immutable}, call options
+of the form \texttt{f\{value: v\}(args)}, Yul member access such as \texttt{x.slot}, and NatSpec
+in arbitrary positions --- and no detection rule was modified. The effect is substantial: the
+share of modern contracts parsing without a recovery error rises from \textbf{1.1\%} to
+\textbf{91.5\%}. On historical sources the extension is also strictly beneficial, raising clean
+parses on a 400-contract pre-0.8 sample from 23.0\% to 98.8\% while leaving all 19 ground-truth
+detection tests passing.
+
+On the modern corpus, \textbf{96.86\%} of contracts exhibit at least one pattern, across
+\textbf{23,474} instances. Most relevant is Memory-to-Calldata, which occurs in \textbf{620}
+contracts (\textbf{1,812} occurrences) against zero in the primary corpus. Its absence there is
+therefore a property of the Solidity version distribution --- \texttt{calldata} is a legal
+storage location only for \texttt{external} parameters before Solidity 0.6.9 --- and not a defect
+in the detector. Comparing the two corpora also shows the patterns are not artefacts of legacy
+coding style: Post Increment rises from 38.7\% to 58.4\% of contracts and Non-Payable
+Constructor from 34.1\% to 92.3\%, indicating that the inefficiencies GasWise targets remain
+common in contracts written today.
+
+Figure~\ref{fig:corpora} places the two corpora side by side; it also carries the
+per-contract prevalence of the primary corpus referred to in Section~IV.B.5. Prevalence is
+expressed as a percentage of each corpus rather than a raw count, since the two differ in size
+and raw bars would not be comparable. The comparison
+makes the Memory-to-Calldata result concrete --- 0\% against 21.9\% --- and shows that four of
+the remaining five patterns are \emph{more} common in modern contracts, not fewer, with
+Non-Payable Constructor rising from 34.1\% to 92.3\% as the \texttt{constructor} keyword replaced
+the pre-0.5 convention of naming a function after its contract. Only Storage Slot Packing is
+essentially unchanged (25.8\% against 24.2\%), which is expected: variable-declaration order is
+unaffected by language version.
+
+\begin{figure*}[!t]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=17.4cm, height=7.6cm,
+        ybar=4pt,
+        bar width=10pt,
+        ymin=0, ymax=104,
+        enlarge x limits=0.13,
+        symbolic x coords={Memory to Calldata, Bit Shifting, Storage Slot Packing,
+                           Non-Payable Constructor, Post Increment, Storage Reset},
+        xtick=data,
+        x tick label style={rotate=20, anchor=north east, align=right, font=\footnotesize},
+        ylabel={Contracts affected (\%)},
+        ylabel style={font=\footnotesize},
+        yticklabel={\pgfmathprintnumber{\tick}\%},
+        y tick label style={font=\footnotesize},
+        ymajorgrids=true,
+        major grid style={dashed, gray!30},
+        axis line style={gray!55},
+        tick style={gray!55},
+        legend style={at={(0.02,0.97)}, anchor=north west, font=\footnotesize,
+                      draw=gray!40, fill=white, fill opacity=0.9, text opacity=1},
+        legend cell align=left,
+        nodes near coords,
+        nodes near coords style={font=\tiny, inner sep=1.5pt, /pgf/number format/fixed,
+                                 /pgf/number format/precision=1, color=black!75},
+    ]
+        \addplot[fill=corpusHistorical, draw=none] coordinates {
+            (Memory to Calldata, 0.0)
+            (Bit Shifting, 20.5)
+            (Storage Slot Packing, 25.8)
+            (Non-Payable Constructor, 34.1)
+            (Post Increment, 38.7)
+            (Storage Reset, 42.3)
+        };
+        \addlegendentry{Historical corpus, Solidity 0.4--0.7 ($N=2{,}503$)}
+
+        \addplot[fill=corpusModern, draw=none] coordinates {
+            (Memory to Calldata, 21.9)
+            (Bit Shifting, 40.5)
+            (Storage Slot Packing, 24.2)
+            (Non-Payable Constructor, 92.3)
+            (Post Increment, 58.4)
+            (Storage Reset, 42.4)
+        };
+        \addlegendentry{Modern corpus, Solidity $\geq$0.8 ($N=2{,}831$)}
+    \end{axis}
+    \end{tikzpicture}
+    }
+    \caption{Pattern prevalence in the historical (primary) and modern corpora, as a
+    percentage of each corpus; absolute contract counts for the historical corpus are given in
+    Table~\ref{tab:severity}. Memory-to-Calldata is absent from the historical corpus because
+    \texttt{calldata} is a legal storage location only for \texttt{external} parameters before
+    Solidity 0.6.9.}
+    \label{fig:corpora}
+\end{figure*}
+
+\subsection{Effect of Compiler Version}
+
+A natural question is whether newer Solidity compilers eliminate the inefficiencies GasWise
+reports. We drew 30 contracts at random from the modern corpus of Section~\ref{sec:modern}, restricted
+to those whose declared pragma admits both compilers and which are self-contained, compiled each
+under \texttt{solc} 0.8.20 and \texttt{solc} 0.8.26 with the optimizer disabled and enabled, and
+measured the emitted bytecode directly (Table~\ref{tab:compiler}).
+
+\begin{table}[!ht]
+\caption{Effect of Compiler Version on Emitted Bytecode}
+\label{tab:compiler}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Compiler} & \textbf{Optimizer} & \textbf{Contracts} & \textbf{Mean Deploy} & \textbf{Mean Runtime} & \textbf{Mean GasWise} \\
+                  &                    &                    & \textbf{Bytecode (B)} & \textbf{Bytecode (B)} & \textbf{Patterns} \\
+\hline
+solc 0.8.20 & off            & 30 & 2452.9 & 1981.1 & 1.33 \\
+solc 0.8.20 & on (200 runs)  & 30 & 1292.6 & 1069.6 & 1.33 \\
+solc 0.8.26 & off            & 30 & 2399.9 & 1955.3 & 1.33 \\
+solc 0.8.26 & on (200 runs)  & 30 & 1273.7 & 1055.5 & 1.33 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+Mean deployment bytecode falls by 2.2\% from 0.8.20 to 0.8.26 with the optimizer disabled
+(2,452.9~B vs.\ 2,399.9~B) and by 1.5\% with it enabled (1,292.6~B vs.\ 1,273.7~B). By contrast,
+enabling the optimizer at a fixed version reduces it by 46.9\% (2,452.9~B to 1,292.6~B at
+0.8.20). The optimizer setting moves emitted code roughly 22 times as far as six minor compiler
+releases do, so the compiler version is a second-order effect.
+
+GasWise's pattern counts are identical across every row \emph{by construction}: detection
+operates on the source parse tree and does not consult the compiler. This is a property of the
+design, not an empirical finding, and the column is shown to make that invariance explicit. The
+conclusion we draw is that compiler upgrades and source-level optimization are complementary
+rather than substitutes --- the patterns GasWise reports are properties of the source and survive
+a compiler upgrade.
+
+The contracts are drawn from the modern corpus rather than the primary one, which cannot
+support this experiment: 93.5\% of the primary corpus declares Solidity 0.4.x and exactly one
+contract declares a version at or above 0.8, and 0.4.x sources do not compile under 0.8.x.
+
+\subsection{Runtime Scalability}
+
+Table~\ref{tab:scalability} reports end-to-end analysis cost. Each row is an independent run in a
+fresh process over a random sample of the 2,503 unique contracts (seed 20260806); peak RSS is
+\texttt{ru\_maxrss} for that process, unit-normalised by platform.
+
+\begin{table}[!ht]
+\caption{Runtime Scalability}
+\label{tab:scalability}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Contracts} & \textbf{Total Runtime (s)} & \textbf{Avg per Contract (ms)} & \textbf{Peak RSS (MB)} \\
+\hline
+50   & 20.78  & 415.61 & 51.96 \\
+100  & 32.36  & 323.64 & 53.80 \\
+250  & 84.93  & 339.71 & 60.39 \\
+500  & 156.30 & 312.60 & 61.50 \\
+1000 & 347.41 & 347.41 & 68.82 \\
+2503 & 883.24 & 352.87 & 72.92 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!ht]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=11cm, height=6.4cm,
+        xmin=0, xmax=2650, ymin=0, ymax=960,
+        xlabel={Number of contracts analysed},
+        ylabel={Total runtime (s)},
+        xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize},
+        tick label style={font=\footnotesize},
+        xtick={0,500,1000,1500,2000,2500},
+        ymajorgrids=true, xmajorgrids=true, major grid style={dashed, gray!30},
+        axis line style={gray!55}, tick style={gray!55},
+        legend style={at={(0.03,0.97)}, anchor=north west, font=\footnotesize,
+                      draw=gray!40, fill=white, fill opacity=0.9, text opacity=1},
+        legend cell align=left,
+    ]
+        \addplot[dashed, line width=1pt, gray!65, forget plot, no markers]
+            coordinates {(0,0) (2503,883.24)};
+        \addlegendimage{dashed, line width=1pt, gray!65}
+        \addlegendentry{Perfectly linear reference}
+        \addplot[color=corpusHistorical, line width=1.4pt, mark=*, mark size=2.4pt,
+                 mark options={fill=corpusHistorical, draw=white, line width=0.6pt}]
+            coordinates {(50,20.78) (100,32.36) (250,84.93) (500,156.30) (1000,347.41)
+                         (2503,883.24)};
+        \addlegendentry{Measured}
+    \end{axis}
+    \end{tikzpicture}
+    }
+    \caption{Total analysis runtime against corpus size, with a perfectly linear reference through
+    the origin and the full-corpus point. Measured cost tracks the reference across a 50-fold
+    increase in input.}
+    \label{fig:scalability}
+\end{figure}
+
+
+Scaling from 50 contracts to the full corpus is a 50-fold increase in input and a 42.5-fold
+increase in runtime; per-contract cost remains within [313, 416]~ms and peak memory grows only
+from 52 to 73~MB. Figure~\ref{fig:scalability} plots total runtime against corpus size beside a
+perfectly linear reference. Total analysis cost is therefore linear in the number of contracts
+analysed, with a memory footprint that does not grow with corpus size.
+
+\subsection{Comparison with Existing Tools}
+
+To contextualize GasWise's contribution, we compare it against state-of-the-art and foundational
+gas optimization tools from the literature. Table~\ref{tab:tool_comparison} summarizes this
+comparison on analysis level, scope of target patterns, the ability to provide quantitative
+savings estimates, and the underlying technique.
+
+\begin{table}[!ht]
+\caption{Capability Comparison of Smart Contract Gas Optimization Tools}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|l|}
+    \hline
+    \textbf{Tool / Methodology} & \textbf{Target Patterns} & \textbf{Analysis Level} & \textbf{Savings Est.} & \textbf{Underlying Technique} \\
+    \hline
+    \textbf{GasWise (Ours)} & \textbf{6 (High-Impact)} & \textbf{Source Code} & \textbf{Yes} & \textbf{ANTLR/XPath IR} \\
+    GaSaver~\cite{ref1}     & 12 & Source Code & No & Static Analysis \\
+    GasChecker~\cite{ref6}  & 10 & Bytecode    & No & Symbolic Execution \\
+    LLM-Assisted~\cite{ref_llm} & 24 & Source Code & No & Large Language Models \\
+    SmartCheck~\cite{ref8}  & 4  & Source Code & No & Lexical / XML Regex \\
+    GASPER~\cite{ref5}      & 3  & Bytecode    & No & Symbolic Execution \\
+    \hline
+\end{tabular}
+}
+\label{tab:tool_comparison}
+\end{table}
+
+Table~\ref{tab:tool_comparison} is a capability comparison compiled from the cited publications.
+We deliberately do not populate accuracy or runtime columns for these tools: their published
+evaluations use different corpora, different pattern definitions, and different hardware, so any
+such figures would not be comparable. Accuracy and runtime are instead reported in
+Table~\ref{tab:measured_comparison}, where both tools were run by us on identical inputs on
+identical hardware. SmartCheck in particular is distributed as a JVM artifact that is no longer
+maintained or installable from its published source; we therefore discuss it qualitatively here
+rather than fabricating measured numbers for it.
+
+Against these methodologies, GasWise offers:
+\begin{itemize}
+    \item \textbf{Actionable quantitative feedback.} GASPER, SmartCheck, and GaSaver flag
+      inefficiencies but act as detection mechanisms only. GasWise pairs each detection with a
+      per-occurrence gas estimate, enabling the impact-based prioritization demonstrated in
+      Table~\ref{tab:severity}.
+    \item \textbf{Applicability without compilation.} As Table~\ref{tab:measured_comparison}
+      shows, a compiler-dependent tool failed on 13\% of a random real-world sample because
+      legacy sources no longer compile. Parse-tree analysis is unaffected by this, which matters
+      for auditing deployed contracts written against older compilers.
+    \item \textbf{Semantic clarity over the bytecode gap.} GasChecker and GASPER operate on EVM
+      bytecode via symbolic execution. While effective at capturing low-level execution paths,
+      bytecode analysis creates a semantic gap that makes it difficult to map findings back to
+      source. GasWise reports at source level with line positions.
+    \item \textbf{Deterministic reliability.} LLM-assisted remediation is versatile but
+      non-deterministic and carries hallucination risk. The ANTLR/XPath IR yields deterministic,
+      reproducible detection at 0.777~s per contract.
+\end{itemize}
+
+\subsection{Complexity Analysis}
+
+Let $n$ denote the number of nodes in the parse tree of the input contract, $p$ the number of
+gas-expensive patterns (fixed at 6), and $k$ the number of detected pattern instances.
+
+\subsubsection{Time Complexity}
+The pipeline consists of four sequential stages:
+\begin{enumerate}
+    \item \textbf{Lexical analysis.} Tokenization is $O(n)$.
+
+    \item \textbf{Parsing.} ANTLR~4 uses the ALL($*$) parsing strategy. ALL($*$) is not linear in
+      the worst case; its adaptive prediction can require superlinear work on grammars with
+      ambiguity, and Solidity's grammar exhibits such cases. We therefore do not claim linear
+      parsing, and instead characterise this stage empirically below.
+
+    \item \textbf{XML tree generation and XPath detection.} The parse tree is traversed once to
+      produce the XML IR, at $O(n)$. Each of the $p$ XPath queries scans at most $n$ nodes,
+      giving $O(n \cdot p)$; since $p = 6$ is constant, this is $O(n)$.
+
+    \item \textbf{Gas estimation.} Iterating detected instances and evaluating associated opcode
+      costs is $O(k)$, with $k \leq n$.
+\end{enumerate}
+
+The intermediate-representation, detection, and estimation stages are thus linear in parse tree
+size. Parsing dominates measured runtime and is not asymptotically linear, so we characterise the
+tool empirically rather than asymptotically: measured cost per contract is flat across a sixfold
+increase in corpus size (313--416~ms, Table~\ref{tab:scalability}), and total analysis cost
+scales linearly in the number of contracts analysed.
+
+\subsubsection{Space Complexity}
+The parse tree and XML IR each hold $O(n)$ nodes in memory simultaneously; XPath result sets hold
+at most $O(n)$ matches; estimation output requires $O(k)$. Overall space is $O(n)$ in the size of
+a single contract. Critically, memory does not accumulate with corpus size: peak RSS rises only
+from 52~MB at 50 contracts to 73~MB at 2,503 (Table~\ref{tab:scalability}), a 1.4-fold increase
+against a 50-fold increase in input. Contracts are analysed one at a time and released, so the
+footprint tracks the largest single contract rather than the corpus, making GasWise suitable for
+CI/CD integration.
+
+\section{Limitations}
+
+We state the following limitations explicitly.
+
+\textbf{Recall is not measured.} We report precision from a held-out adjudicated sample but make
+no claim about the fraction of true gas-expensive constructs that GasWise finds. Establishing
+recall would require exhaustive hand-annotation of the sampled contracts.
+
+\textbf{No type inference.} The bit-shifting detector is syntactic and does not determine operand
+signedness. Substituting a shift for a signed division is not semantically equivalent, so a
+flagged signed division would be a false positive. No such case appeared in the adjudicated
+sample, but the detector cannot rule them out in general.
+
+\textbf{Gas constants are mostly static estimates.} With the exception of the Post Increment
+constant, which we measure directly (Section~III.B.3), per-occurrence savings are derived from
+published opcode costs under the current schedule rather than measured per contract. Values
+shift with protocol upgrades; the 4,800-gas storage refund used here reflects EIP-3529 and would
+need revision if the refund schedule changes again. The measured constants are also conditional
+on compiler settings: the Post Increment saving falls to zero when the \texttt{solc} optimizer
+is enabled, so aggregate savings should be read as an upper bound for optimizer-disabled builds.
+
+\textbf{Corpus skew.} 93.5\% of the primary evaluation corpus declares Solidity 0.4.x. This is
+representative of the historical deployed base but not of contracts written today. We address
+this directly with the secondary modern corpus described in Section~\ref{sec:modern}, but prevalence figures
+quoted from the primary corpus should still be read as characterising historical contracts.
+
+\textbf{Static and dynamic figures are not interchangeable.} As Section~IV.B.4 details,
+Table~\ref{tab:gas_usage}'s two estimate columns measure different quantities. GasWise's output
+should be read as an upper bound and a ranking signal, not a transaction-level prediction.
+
+\section{Conclusion}
+
+This study identifies and analyzes six prevalent gas-expensive patterns that adversely affect the
+efficiency of smart contracts deployed on blockchain platforms. To address these inefficiencies,
+we introduce GasWise, a static analysis tool that detects such patterns within smart contract
+source code and estimates the corresponding gas impact.
+
+Our empirical evaluation, conducted on a deduplicated dataset of \textbf{2,503 unique publicly
+available smart contracts}, reveals that approximately \textbf{68.72\%} exhibit at least one
+gas-inefficient pattern, and \textbf{42.35\%} carry an estimated aggregate saving above 5,000
+gas. Manual adjudication of a held-out sample of 191 detections found no false positives
+(precision 100\%, 95\% CI [98.0, 100.0]). Measured against Slither on identical inputs, GasWise
+analysed 100\% of contracts to Slither's 87\% and ran 4.7$\times$ faster per contract.
+
+Among the detected patterns, \textbf{Storage Reset} and \textbf{Storage Slot Packing} dominate
+achievable savings, together accounting for \textbf{99.0\%} of the total estimated gas saving, at
+50.76\% and 48.20\% respectively. The \textbf{Post Increment} pattern is by contrast the most
+\emph{frequent}, occurring 6,004 times across 968 contracts, yet contributes only \textbf{0.09\%}
+of the estimated saving.
+
+These findings underscore a critical insight: the frequency of a gas-expensive pattern does not
+correlate with its impact on gas consumption --- in our data the two orderings are nearly
+inverted. Optimization effort should therefore be prioritized by estimated saving rather than by
+occurrence count, and a tool that reports only counts leaves developers without the information
+needed to make that judgement. GasWise supplies it.
+
+While GasWise identifies structural inefficiencies reliably, its static nature relies on
+aggregated heuristic estimates. Future work could integrate a lightweight EVM emulator to refine
+these into execution-aware metrics, and extend the evaluation to a corpus representative of
+modern Solidity.
+
+\bibliographystyle{bibliography/IEEEtranIES}
+\bibliography{bibliography/IEEEabrv,bibliography/mybibfile}
+
+\end{document}

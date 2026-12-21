@@ -1,0 +1,257 @@
+Contract Name,Line Number,Pattern Detected,Source Code Snippet,True Positive
+1389.sol,112,non_payable_constructor,constructor() public {,1
+1389.sol,170,non_payable_constructor,constructor() public {,1
+1389.sol,86,post_increment,for (uint256 i=1; i < y; i++),1
+1389.sol,55,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+1389.sol,55,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+36023.sol,208,post_increment,currentState++;,1
+36023.sol,263,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,263,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,263,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,266,inefficient_power_of_two_math,return (tokenPerEth * (round1Donations[_addr]*2 + round2Donations[_addr])) / 1E18;,1
+36023.sol,266,inefficient_power_of_two_math,return (tokenPerEth * (round1Donations[_addr]*2 + round2Donations[_addr])) / 1E18;,1
+36023.sol,266,inefficient_power_of_two_math,return (tokenPerEth * (round1Donations[_addr]*2 + round2Donations[_addr])) / 1E18;,1
+36023.sol,276,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,276,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,276,inefficient_power_of_two_math,var virtualEthBalance = (((totalPhase1Donations*2 + totalPhase2Donations) * 100) / (100 - ownerTokenSharePct) + 1);,1
+36023.sol,254,gas_refund,round1Donations[msg.sender] = 0;,1
+36023.sol,255,gas_refund,round2Donations[msg.sender] = 0;,1
+44336.sol,6,non_payable_constructor,constructor(uint256 _initialSupply) public {,1
+31890.sol,174,non_payable_constructor,constructor() public {,1
+31890.sol,255,post_increment,for (uint i = 0; i < _exchanges.length; i++) {,1
+31890.sol,257,post_increment,for (uint j = _datasIndexes[i]; j < _datasIndexes[i + 1]; j++) {,1
+38639.sol,126,post_increment,for (uint i=0; i<_owners.length; i++) {,1
+38639.sol,157,post_increment,for (uint i=0; i<owners.length - 1; i++),1
+38639.sol,177,post_increment,for (uint i=0; i<owners.length; i++),1
+38639.sol,264,post_increment,for (uint i=0; i<owners.length; i++) {,1
+38639.sol,307,post_increment,for (uint i=0; i<owners.length; i++),1
+38639.sol,321,post_increment,for (uint i=0; i<transactionCount; i++),1
+38639.sol,348,post_increment,for (i=0; i<owners.length; i++),1
+38639.sol,354,post_increment,for (i=0; i<count; i++),1
+38639.sol,372,post_increment,for (i=0; i<transactionCount; i++),1
+38639.sol,380,post_increment,for (i=from; i<to; i++),1
+38639.sol,348,gas_refund,for (i=0; i<owners.length; i++),1
+38639.sol,354,gas_refund,for (i=0; i<count; i++),1
+38639.sol,372,gas_refund,for (i=0; i<transactionCount; i++),1
+20892.sol,113,post_increment,for (uint i = 0; i < activityCount; i++ ) {,1
+20892.sol,132,post_increment,for (uint i = 0; i < activityCount; i++ ) {,1
+20892.sol,160,post_increment,for (i = 0; i < activityCount; i++ ) {,1
+20892.sol,182,post_increment,for (uint i = 0; i < activityCount; i++ ) {,1
+20892.sol,74,gas_refund,totalFundsDistributed = 0;,1
+20892.sol,75,gas_refund,totalFundsWithdrawn = 0;,1
+20892.sol,76,gas_refund,activityCount = 0;,1
+20892.sol,101,gas_refund,activityAccounts[activityCount].credited = 0;,1
+20892.sol,102,gas_refund,activityAccounts[activityCount].balance = 0;,1
+20892.sol,131,gas_refund,_totalPctx10 = 0;,1
+20892.sol,160,gas_refund,for (i = 0; i < activityCount; i++ ) {,1
+20892.sol,165,gas_refund,acctDist = 0;,1
+20892.sol,187,gas_refund,activityAccounts[i].balance = 0;,1
+1974.sol,27,non_payable_constructor,constructor() public {,1
+1974.sol,28,gas_refund,owner = 0x28F1DdeC2218ec95b14076127a7AdE2F2986E4A6;,1
+35328.sol,122,gas_refund,decimals = 0;                            // Amount of decimals for display purposes,1
+40461.sol,169,post_increment,for (uint i = 0; i < minLength; i ++),1
+40461.sol,193,post_increment,for (uint i = 0; i < h.length; i ++),1
+40461.sol,200,post_increment,subindex++;,1
+40461.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40461.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40461.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40461.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40461.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40461.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40461.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40461.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40461.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40461.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40461.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40461.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40461.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40461.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40461.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40461.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40461.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40461.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40461.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40461.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40461.sol,249,post_increment,for (uint i=0; i<bresult.length; i++){,1
+40461.sol,407,post_increment,investorID = ++numInvestors;,1
+40461.sol,409,post_increment,for (uint i=1; i<=numInvestors; i++) {,1
+40461.sol,438,post_increment,for (uint i=1; i<=numInvestors; i++) {,1
+40461.sol,498,post_increment,for (uint i=1; i<=numInvestors; i++) {,1
+40461.sol,527,post_increment,for (uint investorID=1; investorID<=numInvestors; investorID++) {,1
+40461.sol,541,post_increment,for (uint i=1; i<=numInvestors; i++) {,1
+40461.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40461.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40461.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40461.sol,151,inefficient_power_of_two_math,iaddr *= 256;,1
+40461.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40461.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40461.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40461.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40461.sol,220,gas_refund,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40461.sol,221,gas_refund,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40461.sol,222,gas_refund,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40461.sol,223,gas_refund,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40461.sol,418,gas_refund,investorIDs[investors[investorID].user] = 0;,1
+40461.sol,546,gas_refund,ownerProfit = 0;,1
+40461.sol,550,gas_refund,ownerProfit = 0;,1
+20933.sol,203,inefficient_power_of_two_math,uint256 bounty = totalAmount * 2 / 100;,1
+20933.sol,203,inefficient_power_of_two_math,uint256 bounty = totalAmount * 2 / 100;,1
+20933.sol,150,gas_refund,invested[msg.sender] = 0;,1
+20933.sol,172,gas_refund,remainingTokens = 0;,1
+20933.sol,181,gas_refund,weiToInvest = 0;,1
+40400.sol,169,post_increment,for (uint i = 0; i < minLength; i ++),1
+40400.sol,193,post_increment,for (uint i = 0; i < h.length; i ++),1
+40400.sol,200,post_increment,subindex++;,1
+40400.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40400.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40400.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40400.sol,219,post_increment,for (uint i = 0; i < _ba.length; i++) babcde[k++] = _ba[i];,1
+40400.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40400.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40400.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40400.sol,220,post_increment,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40400.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40400.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40400.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40400.sol,221,post_increment,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40400.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40400.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40400.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40400.sol,222,post_increment,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40400.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40400.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40400.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40400.sol,223,post_increment,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40400.sol,249,post_increment,for (uint i=0; i<bresult.length; i++){,1
+40400.sol,538,post_increment,for (uint i = 1; i <= numInvestors; i++) {,1
+40400.sol,572,post_increment,for (uint i = 1; i <= numInvestors; i++) {,1
+40400.sol,653,post_increment,numInvestors++;,1
+40400.sol,660,post_increment,numInvestors++;,1
+40400.sol,688,post_increment,for (uint investorID = 1; investorID <= copyNumInvestors; investorID++) {,1
+40400.sol,751,post_increment,for (uint i = 1; i <= numInvestors; i++) {,1
+40400.sol,769,post_increment,for (uint i = 1; i <= numInvestors; i++) {,1
+40400.sol,771,post_increment,numOfVotesInFavour++;,1
+40400.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40400.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40400.sol,150,inefficient_power_of_two_math,for (uint i=2; i<2+2*20; i+=2){,1
+40400.sol,151,inefficient_power_of_two_math,iaddr *= 256;,1
+40400.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40400.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40400.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40400.sol,158,inefficient_power_of_two_math,iaddr += (b1*16+b2);,1
+40400.sol,632,inefficient_power_of_two_math,investorsProfit += (thisBet.amountBetted - 1)*(10000 - houseEdge)/10000;,1
+40400.sol,632,inefficient_power_of_two_math,investorsProfit += (thisBet.amountBetted - 1)*(10000 - houseEdge)/10000;,1
+40400.sol,632,inefficient_power_of_two_math,investorsProfit += (thisBet.amountBetted - 1)*(10000 - houseEdge)/10000;,1
+40400.sol,633,inefficient_power_of_two_math,uint houseProfit = (thisBet.amountBetted - 1)*(houseEdge)/10000;,1
+40400.sol,633,inefficient_power_of_two_math,uint houseProfit = (thisBet.amountBetted - 1)*(houseEdge)/10000;,1
+40400.sol,220,gas_refund,for (i = 0; i < _bb.length; i++) babcde[k++] = _bb[i];,1
+40400.sol,221,gas_refund,for (i = 0; i < _bc.length; i++) babcde[k++] = _bc[i];,1
+40400.sol,222,gas_refund,for (i = 0; i < _bd.length; i++) babcde[k++] = _bd[i];,1
+40400.sol,223,gas_refund,for (i = 0; i < _be.length; i++) babcde[k++] = _be[i];,1
+40400.sol,580,gas_refund,delete investorsProfit;,1
+40400.sol,581,gas_refund,delete investorsLoses;,1
+40400.sol,619,gas_refund,delete profitDistributed;,1
+40400.sol,680,gas_refund,delete investors[currentID];,1
+40400.sol,681,gas_refund,delete investorIDs[currentInvestor];,1
+40400.sol,707,gas_refund,delete proposedWithdrawal;,1
+40400.sol,752,gas_refund,delete investors[i].votedForEmergencyWithdrawal;,1
+40400.sol,772,gas_refund,delete investors[i].votedForEmergencyWithdrawal;,1
+1490.sol,611,post_increment,for (uint iterator = 0; iterator < addrs.length; iterator++) {,1
+1490.sol,645,post_increment,reservedTokensDestinationsLen++;,1
+36477.sol,121,post_increment,for (uint i=0; i<_owners.length; i++) {,1
+36477.sol,152,post_increment,for (uint i=0; i<owners.length - 1; i++),1
+36477.sol,172,post_increment,for (uint i=0; i<owners.length; i++),1
+36477.sol,261,post_increment,for (uint i=0; i<owners.length; i++) {,1
+36477.sol,304,post_increment,for (uint i=0; i<owners.length; i++),1
+36477.sol,318,post_increment,for (uint i=0; i<transactionCount; i++),1
+36477.sol,345,post_increment,for (i=0; i<owners.length; i++),1
+36477.sol,351,post_increment,for (i=0; i<count; i++),1
+36477.sol,369,post_increment,for (i=0; i<transactionCount; i++),1
+36477.sol,377,post_increment,for (i=from; i<to; i++),1
+36477.sol,345,gas_refund,for (i=0; i<owners.length; i++),1
+36477.sol,351,gas_refund,for (i=0; i<count; i++),1
+36477.sol,369,gas_refund,for (i=0; i<transactionCount; i++),1
+1502.sol,611,post_increment,for (uint iterator = 0; iterator < addrs.length; iterator++) {,1
+1502.sol,645,post_increment,reservedTokensDestinationsLen++;,1
+22813.sol,174,non_payable_constructor,constructor() public {,1
+22813.sol,255,post_increment,for (uint i = 0; i < _exchanges.length; i++) {,1
+22813.sol,257,post_increment,for (uint j = _datasIndexes[i]; j < _datasIndexes[i + 1]; j++) {,1
+1481.sol,611,post_increment,for (uint iterator = 0; iterator < addrs.length; iterator++) {,1
+1481.sol,645,post_increment,reservedTokensDestinationsLen++;,1
+1448.sol,1096,post_increment,rID_++;,1
+1448.sol,1097,post_increment,_rID++;,1
+1448.sol,1532,post_increment,for (uint256 i = 0; i < _length; i++),1
+1448.sol,1649,post_increment,for (uint256 i=1; i < y; i++),1
+1448.sol,654,inefficient_power_of_two_math,(,0
+1448.sol,671,inefficient_power_of_two_math,(,0
+1448.sol,1490,inefficient_power_of_two_math,return ((50000000000000).mul(_keys.sq()).add(((100000000000000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+1448.sol,1490,inefficient_power_of_two_math,return ((50000000000000).mul(_keys.sq()).add(((100000000000000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+1448.sol,1490,inefficient_power_of_two_math,return ((50000000000000).mul(_keys.sq()).add(((100000000000000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+1448.sol,1618,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+1448.sol,1618,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+1448.sol,828,gas_refund,_aff = 0;,1
+1448.sol,865,gas_refund,plyrRnds_[_pID][_rID].ico = 0;,1
+1448.sol,1273,gas_refund,_aff = 0;,1
+1448.sol,1330,gas_refund,plyr_[_pID].win = 0;,1
+1448.sol,1331,gas_refund,plyr_[_pID].gen = 0;,1
+1448.sol,1332,gas_refund,plyr_[_pID].aff = 0;,1
+1242.sol,132,non_payable_constructor,constructor() {,1
+1242.sol,175,post_increment,for(uint256 j; j<len; j++){,1
+1242.sol,182,post_increment,for(uint256 i; i<len; i++){,1
+1242.sol,197,post_increment,for(uint256 i; i<len; i++){,1
+1242.sol,234,post_increment,for(uint i = 0; i<99&&currUnlockSeq>0; i++){,1
+1242.sol,98,gas_refund,allowance[msg.sender][_spender] = 0;,1
+424.sol,33,non_payable_constructor,"constructor(string _name, string _symbol, uint8 _decimals) public {",1
+424.sol,192,non_payable_constructor,"constructor() public DetailedERC20(""Shawn Coin"", ""SHAWN"", 18) {",1
+424.sol,179,gas_refund,allowed[msg.sender][_spender] = 0;,1
+40055.sol,245,gas_refund,tokenController = 0;,1
+20.sol,111,gas_refund,allowed[msg.sender][_spender] = 0;,1
+2860.sol,19,non_payable_constructor,constructor() public {,1
+2860.sol,141,post_increment,for (uint16 i = 0; i < numArtworks; i++) {,1
+2860.sol,155,post_increment,for (uint16 k = 0; k < numArtworks; k++) {,1
+2860.sol,157,post_increment,howmany++;,1
+2860.sol,163,post_increment,for (uint16 i = 0; i < numArtworks; i++) {,1
+2860.sol,170,post_increment,j++;,1
+2860.sol,183,post_increment,for (uint8 i = 0; i < costs.length; i++) {,1
+2860.sol,195,post_increment,for (uint16 j = 0; j < numArtworks; j++),1
+2860.sol,111,gas_refund,oldest = 0;,1
+2644.sol,168,non_payable_constructor,"constructor(address whaleContract, address playerbook)",1
+2644.sol,1058,post_increment,rID_++;,1
+2644.sol,1059,post_increment,_rID++;,1
+2644.sol,1430,post_increment,for (uint256 i = 0; i < _length; i++),1
+2644.sol,1545,post_increment,for (uint256 i=1; i < y; i++),1
+2644.sol,663,inefficient_power_of_two_math,(,0
+2644.sol,1040,inefficient_power_of_two_math,flushDivs.transfer((_POOH.sub(_POOH / 3)).mul(2));,1
+2644.sol,1040,inefficient_power_of_two_math,flushDivs.transfer((_POOH.sub(_POOH / 3)).mul(2));,1
+2644.sol,1144,inefficient_power_of_two_math,uint256 _potAmount = _POOH / 2;,1
+2644.sol,1384,inefficient_power_of_two_math,return ((78125000).mul(_keys.sq()).add(((149999843750000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+2644.sol,1384,inefficient_power_of_two_math,return ((78125000).mul(_keys.sq()).add(((149999843750000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+2644.sol,1384,inefficient_power_of_two_math,return ((78125000).mul(_keys.sq()).add(((149999843750000).mul(_keys.mul(1000000000000000000))) / (2))) / ((1000000000000000000).sq());,1
+2644.sol,1514,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+2644.sol,1514,inefficient_power_of_two_math,"uint256 z = ((add(x,1)) / 2);",1
+2644.sol,1123,gas_refund,_dev = 0;,1
+2644.sol,1231,gas_refund,plyr_[_pID].win = 0;,1
+2644.sol,1232,gas_refund,plyr_[_pID].gen = 0;,1
+2644.sol,1233,gas_refund,plyr_[_pID].aff = 0;,1
+40618.sol,104,post_increment,for (idx = payoutOrder; idx < participants.length; idx++) {,1
+40618.sol,84,gas_refund,collectedFees = 0;,1
+40618.sol,87,gas_refund,collectedFees = 0;,1
+36035.sol,176,gas_refund,balanceOf[msg.sender] = 0;,1
+1118.sol,160,post_increment,"for (uint i = 0; i < _addresses.length; i++) doAirdrop(_addresses[i], _amount);",1
+1118.sol,201,inefficient_power_of_two_math,"function transfer(address _to, uint256 _amount) onlyPayloadSize(2 * 32) public returns (bool success) {",1
+1118.sol,212,inefficient_power_of_two_math,"function transferFrom(address _from, address _to, uint256 _amount) onlyPayloadSize(3 * 32) public returns (bool success) {",1
+38027.sol,109,post_increment,for (uint i=0; i<_owners.length; i++) {,1
+38027.sol,140,post_increment,for (uint i=0; i<owners.length - 1; i++),1
+38027.sol,160,post_increment,for (uint i=0; i<owners.length; i++),1
+38027.sol,247,post_increment,for (uint i=0; i<owners.length; i++) {,1
+38027.sol,290,post_increment,for (uint i=0; i<owners.length; i++),1
+38027.sol,304,post_increment,for (uint i=0; i<transactionCount; i++),1
+38027.sol,331,post_increment,for (i=0; i<owners.length; i++),1
+38027.sol,337,post_increment,for (i=0; i<count; i++),1
+38027.sol,355,post_increment,for (i=0; i<transactionCount; i++),1
+38027.sol,363,post_increment,for (i=from; i<to; i++),1
+38027.sol,331,gas_refund,for (i=0; i<owners.length; i++),1
+38027.sol,337,gas_refund,for (i=0; i<count; i++),1
+38027.sol,355,gas_refund,for (i=0; i<transactionCount; i++),1
+38027.sol,437,gas_refund,spentToday = 0;,1
+43912.sol,47,non_payable_constructor,"constructor(address _aaveMonitorProxy, address _subscriptions, address _aaveSaverProxy) public {",1

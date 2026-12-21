@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "file": "1.sol",
+      "0.8.20_noopt_deploy": 1569,
+      "0.8.20_noopt_runtime": 1035,
+      "0.8.20_opt_deploy": 1122,
+      "0.8.20_opt_runtime": 712,
+      "0.8.26_noopt_deploy": 1492,
+      "0.8.26_noopt_runtime": 958,
+      "0.8.26_opt_deploy": 1058,
+      "0.8.26_opt_runtime": 670,
+      "patterns": 1
+    },
+    {
+      "file": "2.sol",
+      "0.8.20_noopt_deploy": 1372,
+      "0.8.20_noopt_runtime": 1314,
+      "0.8.20_opt_deploy": 662,
+      "0.8.20_opt_runtime": 604,
+      "0.8.26_noopt_deploy": 1370,
+      "0.8.26_noopt_runtime": 1314,
+      "0.8.26_opt_deploy": 660,
+      "0.8.26_opt_runtime": 604,
+      "patterns": 1
+    },
+    {
+      "file": "3.sol",
+      "0.8.20_noopt_deploy": 758,
+      "0.8.20_noopt_runtime": 587,
+      "0.8.20_opt_deploy": 391,
+      "0.8.20_opt_runtime": 314,
+      "0.8.26_noopt_deploy": 757,
+      "0.8.26_noopt_runtime": 587,
+      "0.8.26_opt_deploy": 389,
+      "0.8.26_opt_runtime": 314,
+      "patterns": 1
+    },
+    {
+      "file": "4.sol",
+      "0.8.20_noopt_deploy": 666,
+      "0.8.20_noopt_runtime": 609,
+      "0.8.20_opt_deploy": 382,
+      "0.8.20_opt_runtime": 327,
+      "0.8.26_noopt_deploy": 664,
+      "0.8.26_noopt_runtime": 609,
+      "0.8.26_opt_deploy": 379,
+      "0.8.26_opt_runtime": 327,
+      "patterns": 0
+    },
+    {
+      "file": "5.sol",
+      "0.8.20_noopt_deploy": 1761,
+      "0.8.20_noopt_runtime": 1249,
+      "0.8.20_opt_deploy": 1097,
+      "0.8.20_opt_runtime": 709,
+      "0.8.26_noopt_deploy": 1761,
+      "0.8.26_noopt_runtime": 1249,
+      "0.8.26_opt_deploy": 1075,
+      "0.8.26_opt_runtime": 709,
+      "patterns": 2
+    },
+    {
+      "file": "6.sol",
+      "0.8.20_noopt_deploy": 1017,
+      "0.8.20_noopt_runtime": 959,
+      "0.8.20_opt_deploy": 503,
+      "0.8.20_opt_runtime": 446,
+      "0.8.26_noopt_deploy": 1015,
+      "0.8.26_noopt_runtime": 959,
+      "0.8.26_opt_deploy": 500,
+      "0.8.26_opt_runtime": 446,
+      "patterns": 2
+    },
+    {
+      "file": "7.sol",
+      "0.8.20_noopt_deploy": 1067,
+      "0.8.20_noopt_runtime": 1009,
+      "0.8.20_opt_deploy": 616,
+      "0.8.20_opt_runtime": 559,
+      "0.8.26_noopt_deploy": 1065,
+      "0.8.26_noopt_runtime": 1009,
+      "0.8.26_opt_deploy": 624,
+      "0.8.26_opt_runtime": 569,
+      "patterns": 1
+    },
+    {
+      "file": "8.sol",
+      "0.8.20_noopt_deploy": 708,
+      "0.8.20_noopt_runtime": 650,
+      "0.8.20_opt_deploy": 402,
+      "0.8.20_opt_runtime": 348,
+      "0.8.26_noopt_deploy": 706,
+      "0.8.26_noopt_runtime": 650,
+      "0.8.26_opt_deploy": 400,
+      "0.8.26_opt_runtime": 348,
+      "patterns": 0
+    },
+    {
+      "file": "92.sol",
+      "0.8.20_noopt_deploy": 1513,
+      "0.8.20_noopt_runtime": 1397,
+      "0.8.20_opt_deploy": 851,
+      "0.8.20_opt_runtime": 741,
+      "0.8.26_noopt_deploy": 1509,
+      "0.8.26_noopt_runtime": 1397,
+      "0.8.26_opt_deploy": 845,
+      "0.8.26_opt_runtime": 741,
+      "patterns": 0
+    }
+  ],
+  "skipped": []
+}

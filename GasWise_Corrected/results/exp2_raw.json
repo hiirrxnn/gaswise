@@ -1,0 +1,22 @@
+[
+  {
+    "tool": "GasWise (this work)",
+    "seconds": 70.58639853299974,
+    "completed": 100,
+    "gas_findings": 638,
+    "ran": true,
+    "source_level": true,
+    "gas_estimation": true,
+    "patterns": "6 (gas-specific)"
+  },
+  {
+    "tool": "Slither",
+    "ran": false,
+    "reason": "slither not on PATH - install slither-analyzer and solc-select"
+  },
+  {
+    "tool": "SmartCheck",
+    "ran": false,
+    "reason": "smartcheck not on PATH"
+  }
+]

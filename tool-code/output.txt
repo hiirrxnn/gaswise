@@ -1,0 +1,6 @@
+Scanning directory for .sol files: completed_files
+Found 109 Solidity files.
+Starting analysis using 7 cores. This may take a while...
+
+Analysis completed in 5.52 seconds.
+All files failed to process. See errors for details.
