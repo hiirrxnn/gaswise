@@ -115,10 +115,17 @@ class XMLGenerator(SolidityListener):
         self.root = etree.Element("sourceUnit")
         self.current_element = self.root
         self._parts = [[]]        # stack of child-text fragments
+        self.words = []           # every token of the file, in order
+
+    # R1: rule nodes that remember their range of tokens, see GasWise._source.
+    _KEEP_SPAN = ("FunctionDefinitionContext", "ConstructorDefinitionContext",
+                  "ModifierDefinitionContext", "BlockContext", "InlineAssemblyStatementContext")
 
     def enterEveryRule(self, ctx):
         new_element = etree.SubElement(self.current_element, ctx.__class__.__name__)
         new_element.sourceline = ctx.start.line
+        if new_element.tag in self._KEEP_SPAN:
+            new_element.set("first", str(len(self.words)))
         self.current_element = new_element
         self._parts.append([])
 
@@ -126,6 +133,8 @@ class XMLGenerator(SolidityListener):
         parts = self._parts.pop()
         text = "".join(parts)
         self.current_element.text = text
+        if self.current_element.tag in self._KEEP_SPAN:
+            self.current_element.set("last", str(len(self.words)))
         self._parts[-1].append(text)
         self.current_element = self.current_element.getparent()
 
@@ -140,6 +149,7 @@ class XMLGenerator(SolidityListener):
         # skip EOF and any off-channel tokens, matching getText() semantics
         if sym.type >= 0 and sym.text != "<EOF>":
             self._parts[-1].append(sym.text)
+            self.words.append(sym.text)
             el = self.current_element
             if el.tag in self._KEEP_TOKENS:
                 prev = el.get("tokens")
@@ -307,7 +317,8 @@ class GasWise:
                 # R1 (found by the recall oracle): a declaration without a body (interface or
                 # abstract function) emits no code, so its data location costs no gas.
                 continue
-            btext = body.text or ""
+            btext = self._source(body)
+            asm = [self._source(a) for a in body.iter("InlineAssemblyStatementContext")]
             plist = fn.find("./ParameterListContext")
             if plist is None:
                 continue
@@ -347,7 +358,7 @@ class GasWise:
                         app = sem.CONDITIONAL
                         why.append("the parameter is passed to another call; if the callee takes "
                                    "memory the copy is moved, not avoided")
-                    if pname and sem.parameter_in_assembly(btext, pname):
+                    if pname and sem.parameter_in_assembly(asm, pname):
                         app = sem.CONDITIONAL
                         why.append("the parameter is read in inline assembly, which assumes a "
                                    "memory pointer")
@@ -382,7 +393,7 @@ class GasWise:
         reads = len(re.findall(use + r"(?:\[|\.(?!length\b))", btext)) if use else 0
         stored = bool(use and kind == "bytes" and re.search(
             r"(?<![=<>!+\-*/%|&^])=" + use[len("(?<![A-Za-z0-9_$.])"):] + r";", btext) and
-            not re.search(r"(memory|storage|calldata)[A-Za-z_$][A-Za-z0-9_$]*=" +
+            not re.search(r"(memory|storage|calldata) [A-Za-z_$][A-Za-z0-9_$]*=" +
                           re.escape(pname) + ";", btext))
         return {"kind": kind, "reads_elements": reads > 0, "element_reads": reads,
                 "stored": stored}
@@ -639,7 +650,7 @@ class GasWise:
                               "|./ContractPartContext/ConstructorDefinitionContext"
                               "|./ContractPartContext/ModifierDefinitionContext"):
                 body = fn.find("./BlockContext")
-                text = (body.text or "") if body is not None else ""
+                text = self._source(body) if body is not None else ""
                 if not text:
                     continue
                 fid = fn.find("./IdentifierContext")
@@ -675,9 +686,9 @@ class GasWise:
             member = r"(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*"
             rhs = re.findall(pat + member + r"=(?!=)([^;]*)", rec["text"])
             zero = [self._is_zero(x) for x in rhs]
-            other = re.search(pat + member + r"(?:[+*/|&^-]=|\+\+|--)", rec["text"]) or \
+            other = re.search(pat + member + r"(?:(?:[+*/%|&^-]|<<|>>)=|\+\+|--)", rec["text"]) or \
                 re.search(r"(?:\+\+|--)" + pat, rec["text"])
-            deleted = re.search(r"delete" + pat, rec["text"])
+            deleted = re.search(r"delete " + pat, rec["text"])
             return True, bool(other) or (bool(rhs) and not all(zero)), \
                 any(zero) or bool(deleted)
 
@@ -711,7 +722,8 @@ class GasWise:
             if not moved:
                 continue
             pat = r"(?<![A-Za-z0-9_$.])" + re.escape(v["name"]) + r"(?![A-Za-z0-9_$])"
-            wpat = "%s(?:=(?!=)|[+*/|&^-]=|\\+\\+|--)|(?:\\+\\+|--|delete)%s" % (pat, pat)
+            wpat = "%s(?:=(?!=)|(?:[+*/%%|&^-]|<<|>>)=|\\+\\+|--)|(?:\\+\\+|--|delete )%s" % (
+                pat, pat)
             reads += moved * bool(v.get("public"))            # the generated getter
             for r in callables:
                 if r["init"] or v["name"] in r["locals"]:
@@ -841,6 +853,7 @@ class GasWise:
         ParseTreeWalker().walk(xg, tree_ctx)
         tree = xg.root
         self.tree = tree
+        self._words, self._sources = xg.words, {}
         self.version_range = sem.pragma_range(tree)
         self.index = sem.contract_index(tree)
         self._enum_names = {(e.find("./IdentifierContext").text or "")
@@ -858,6 +871,26 @@ class GasWise:
         self._detect_expression_patterns(tree)
         self._detect_storage_packing(tree)
         return tree
+
+    def _source(self, el):
+        """Source text of a function, block or assembly statement with one space between
+        adjacent words. R1: the text of an XML node is concatenated without white space, so in
+        it `else x = 1` reads `elsex=1` and `return x` reads `returnx`; looking up a variable
+        by name there missed such accesses. The contents of string literals are masked."""
+        span = (int(el.get("first")), int(el.get("last")))
+        if span not in self._sources:
+            out, prev = [], ""
+            for w in self._words[span[0]:span[1]]:
+                if w[0] in "\"'" and len(w) > 2:
+                    w = '"s"'
+                if prev and self._WORD.match(prev[-1]) and self._WORD.match(w[0]):
+                    out.append(" ")
+                out.append(w)
+                prev = w
+            self._sources[span] = "".join(out)
+        return self._sources[span]
+
+    _WORD = re.compile(r"[A-Za-z0-9_$]")
 
     # An operand that branches: a call other than an elementary type conversion, a division by
     # a variable (checked for zero), a conditional or a short-circuit. Compilers without shift
@@ -1143,7 +1176,7 @@ class GasWise:
                     warm = False
                     if tb and fn is not None:
                         uses = re.findall(r"(?<![A-Za-z0-9_$.])" + re.escape(tb.group(1)) +
-                                          r"(?![A-Za-z0-9_$])", fn.text or "")
+                                          r"(?![A-Za-z0-9_$])", self._source(fn))
                         warm = len(uses) >= 2   # also read/written elsewhere in the function
                     self._record("gas_refund", el.sourceline, t[:120],
                                  self._contract_of(el), hit,

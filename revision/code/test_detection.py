@@ -538,6 +538,60 @@ CASES.append((
 ))
 
 
+# --- R1: text checks must see words that follow a keyword ----------------------------
+CASES.append((
+    "R1: a write after `else` or `delete` is a write",
+    """
+    pragma solidity ^0.8.0;
+    contract A {
+        function f(uint256[] memory v, bool c) external { if (c) v[0] = 1; else v[1] = 2; }
+        function g(uint256[] memory v, bool c) external { if (c) return; else v[1] = 2; }
+        function h(bytes memory v) external { delete v; }
+        function k(bytes memory v) external returns (bytes memory) { return v; }
+        function s(bytes memory v) external { require(v.length > 1, "v = 1 (v) v++"); }
+    }
+    """,
+    {"inefficient_memory_usage": 2, "inefficient_memory_usage_conditional": 0,
+     "inefficient_memory_usage_rejected": 3},
+    "`else v[1] = 2` was read as `elsev[1]=2`; string contents are not code.",
+))
+CASES.append((
+    "R1: a parameter used in any part of an assembly statement is conditional",
+    """
+    pragma solidity ^0.8.0;
+    contract A {
+        function f(bytes memory b) external returns (uint256 z) {
+            assembly { if gt(z, 1) { z := 1 } z := mload(add(b, 32)) }
+        }
+    }
+    """,
+    {"inefficient_memory_usage": 1, "inefficient_memory_usage_conditional": 1},
+    "The assembly text was cut at the first closing brace.",
+))
+
+_PACK = "uint128 a; uint256 b; uint128 c;"
+for _name, _source, _cond in (
+        ("own initializer modifier", """contract A { %s uint256 done;
+            modifier initializer() { require(done == 0); done = 1; _; }
+            function initialize(uint128 x) public initializer { a = x; } }""", 1),
+        ("a contract that inherits from it is upgradeable",
+         "contract V { %s } contract Impl is Initializable, V { }", 1),
+        ("named like an upgradeable contract", "contract VaultUpgradeable { %s }", 1),
+        ("delegatecall in a base", """contract B { function x(address t, bytes memory d) public {
+            t.delegatecall(d); } } contract A is B { %s }""", 1),
+        ("delegatecall to itself is harmless", """contract A { %s
+            function x(bytes memory d) public { address(this).delegatecall(d); } }""", 0),
+        ("assembly that addresses a slot", """contract A { %s
+            function x() public { assembly { sstore(a.slot, 1) } } }""", 1),
+        ("a struct member called slot is not a slot", """contract A { %s
+            struct S { uint256 slot; uint256 offset; } mapping(uint256 => S) m;
+            function x() public { m[1].slot = m[1].offset; } }""", 0)):
+    CASES.append(("R1: packing verdict, " + _name,
+                  "pragma solidity ^0.8.0;\n" + _source % _PACK,
+                  {"inefficient_storage_slots": 1, "inefficient_storage_slots_conditional": _cond},
+                  "Layout sensitivity is decided on the inheritance chain in both directions."))
+
+
 def check_informational():
     """R1: Storage Reset is counted but never credited as a potential saving."""
     from gaswise_core import INFORMATIONAL_PATTERNS

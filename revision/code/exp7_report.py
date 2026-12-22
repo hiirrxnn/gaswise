@@ -14,7 +14,8 @@ Packing is evaluated per contract: the deployment against the slots expected to 
 together less the estimated cost of the larger code, and the calls against the first-write and
 recurring estimates. The deployment side effect of the other rewrites (their change of the
 deployed code, which the estimator does not credit) is reported separately. Transactions that
-read the remaining gas are excluded: any saving changes what they compute.
+read the remaining gas, a block hash or block randomness are excluded and counted: these values
+differ between the original and the rewritten contract whether or not the rewrite is correct.
 """
 
 import argparse
@@ -25,6 +26,8 @@ import statistics as st
 
 P1, P2, P3, P4, P6 = ("non_payable_constructor", "inefficient_memory_usage", "post_increment",
                       "potential_bitshift_optimization", "inefficient_storage_slots")
+EXCLUDED = ("reads remaining gas", "reads block randomness")
+CODE_DEPOSIT = 200                                # gas per byte of deployed code
 NAMES = {P1: "Non-payable constructor", P2: "Memory to calldata", P3: "Post increment",
          P4: "Bit shifting", P6: "Storage-slot packing"}
 
@@ -104,6 +107,19 @@ def summarise(run):
         c["recurring"] = {"expected": recur[0], "observed": recur[1]}
         pack[o] = c
     out["patterns"][P6] = pack
+    # What the saving of a payable constructor consists of: the check itself (the estimate), smaller
+    # deployed code (contracts that embed the creation code of another one), and the rest, which is
+    # smaller creation code and less execution where the optimizer simplifies the constructor.
+    out["constructor_parts"] = {}
+    for o in ("off", "on"):
+        v = [r for r in ok if r["pattern"] == P1 and r["optimizer"] == o and
+             r.get("estimate") is not None]
+        total, check = sum(r["measured"] for r in v), sum(r["estimate"] for r in v)
+        code = CODE_DEPOSIT * sum(r["code_bytes"] for r in v)
+        out["constructor_parts"][o] = {
+            "measured": total, "check": check, "deployed_code": code,
+            "other": total - check - code,
+            "more_than_100_above_estimate": sum(r["measured"] - r["estimate"] > 100 for r in v)}
     # one-time side effect of the other rewrites: smaller or larger deployed code
     out["deployment_side_effect"] = {}
     for p in (P2, P3, P4):
@@ -121,12 +137,14 @@ def summarise(run):
     # behaviour: every pair of transactions, by the verdict of the rewrites involved
     beh = collections.defaultdict(collections.Counter)
     diffs = []
-    gas = [r for r in rows if r["status"] == "reads remaining gas"]
-    out["reads_remaining_gas"] = {
-        "transactions": len(gas), "different": sum(not r["same"] for r in gas),
-        "contracts": sorted({r["contract"] for r in gas})}
+    out["excluded"] = {}
+    for why in EXCLUDED:
+        x = [r for r in rows if r["status"] == why]
+        out["excluded"][why] = {
+            "transactions": len(x), "different": sum(not r["same"] for r in x),
+            "contracts": sorted({r["contract"] for r in x})}
     for r in rows:
-        if r["status"] in ("no trace", "reads remaining gas"):
+        if r["status"] == "no trace" or r["status"] in EXCLUDED:
             continue
         v = r.get("verdict") or "safe"
         if r["tx"] == "deployment" and r["pattern"] in (P2, P3, P4) and r["status"] == "ok":
@@ -161,6 +179,11 @@ def markdown(name, s):
                 r["fixed_median_error"]))
     pk = s["patterns"][P6]
     cb = pk["on"]["code_bytes_added"] or {}
+    for o, c in s["constructor_parts"].items():
+        md += ["", "Constructor saving, optimizer %s: %d gas = %d for the check itself (estimate) + "
+               "%d for smaller deployed code + %d other; more than 100 gas above the estimate in "
+               "%d contracts." % (o, c["measured"], c["check"], c["deployed_code"], c["other"],
+                                  c["more_than_100_above_estimate"])]
     md += ["", "Packing, code added by the optimizer: median %s bytes per contract (quartiles %s, "
            "%s); %s gas in total, estimated %s. Without this term the estimate would be %s of "
            "the measured saving (optimizer on)." % (
@@ -182,11 +205,10 @@ def markdown(name, s):
         "%s rewrites: %d transactions, %d different" % (k, sum(v.values()),
                                                         v.get("different", 0))
         for k, v in sorted(s["behaviour"].items()))]
-    g = s["reads_remaining_gas"]
-    if g["transactions"]:
-        md.append("Excluded: %d transactions that read the remaining gas (%s), %d of them with a "
-                  "different result." % (g["transactions"], ", ".join(g["contracts"]),
-                                         g["different"]))
+    for why, g in s["excluded"].items():
+        if g["transactions"]:
+            md.append("Excluded, %s: %d transactions, %d of them with a different result (%s)." % (
+                why, g["transactions"], g["different"], ", ".join(g["contracts"])))
     for d in s["behaviour_differences"]:
         md.append("- %(contract)s, %(pattern)s, optimizer %(optimizer)s, %(tx)s: %(status)s "
                   "(verdict: %(verdict)s)" % d)

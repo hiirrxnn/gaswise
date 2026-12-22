@@ -313,12 +313,21 @@ class Rewriter:
         self.contracts = [n for n, _ in O.walk(ast) if n.get("nodeType") == "ContractDefinition"]
         self.by_id = {c["id"]: c for c in self.contracts}
         self.nodes = {n["id"]: n for n, _ in O.walk(ast) if "id" in n}
-        # where the code reads the remaining gas
-        self.gas_reads = [rng(n) for n, _ in O.walk(ast) if
-                          (n.get("nodeType") == "FunctionCall" and
-                           (n.get("expression") or {}).get("name") == "gasleft") or
-                          (n.get("nodeType") == "MemberAccess" and n.get("memberName") == "gas" and
-                           (n.get("expression") or {}).get("name") == "msg")]
+        # Where the code reads a value that differs between the original and the rewritten
+        # contract even if the rewrite is correct: the remaining gas, and block hashes and
+        # block randomness, which the test node derives from the preceding blocks and hence from
+        # the deployed code.
+        self.env_reads = {"reads remaining gas": [], "reads block randomness": []}
+        for n, _ in O.walk(ast):
+            kind, base = n.get("nodeType"), (n.get("expression") or {}).get("name")
+            member = n.get("memberName") if kind == "MemberAccess" else None
+            if (kind == "FunctionCall" and base == "gasleft") or (base, member) == ("msg", "gas"):
+                self.env_reads["reads remaining gas"].append(rng(n))
+            elif (kind == "FunctionCall" and base == "blockhash") or \
+                    (base == "block" and member in ("blockhash", "difficulty", "prevrandao")) or \
+                    (kind == "InlineAssembly" and re.search(
+                        r"\b(blockhash|difficulty|prevrandao)\b", self.text(*rng(n)))):
+                self.env_reads["reads block randomness"].append(rng(n))
 
     def text(self, s, e):
         return self.b[s:e].decode("utf-8", "replace")
@@ -706,7 +715,7 @@ def analyse(path):
                     calls.append((data, 10 ** 15 if pi and pay.get(sig) else 0))
                     meta.append((sig, sel, pi, types))
             need = {f[0]: None for p in (P3, P4) if p in differs for f in differs[p]["items"]}
-            need.update((r, None) for r in rw.gas_reads)
+            need.update((r, None) for rs in rw.env_reads.values() for r in rs)
             dep0, res0, cnt = run_calls(node, C["evm"]["bytecode"]["object"], args, calls,
                                         pcs(C, list(need)) if need else None)
             Con = base_on["contracts"]["c.sol"][cname]
@@ -775,9 +784,11 @@ def analyse(path):
                         same = "ok" if a[1:] == b[1:] else "behaviour differs"
                         row = dict(common, tx=sig, profile=pi, status=same,
                                    measured=a[0] - b[0])
-                        if cnt and cnt[i] and any(cnt[i].get(r) for r in rw.gas_reads):
-                            # gasleft() or msg.gas: any saving changes what the code computes
-                            row.update(status="reads remaining gas", same=same == "ok")
+                        why = [w for w, rs in rw.env_reads.items() if rs and cnt and
+                               (cnt[i] is None or any(cnt[i].get(r) for r in rs))]
+                        if why:                  # the two runs do not compute the same thing
+                            row.update(status="no trace" if cnt[i] is None else why[0],
+                                       same=same == "ok")
                             rows.append(row)
                             continue
                         if p in (P3, P4):

@@ -1,194 +1,97 @@
+#!/usr/bin/env python3
 """
-Experiment 3: effect of compiler version on emitted bytecode (paper Table VII).
+Experiment 3: effect of compiler version and optimizer on emitted bytecode (paper Table 6).
 
-Every contract in the corpus is compiled with solc 0.8.20 and 0.8.26, with the optimizer off and
-on (200 runs); deployment and runtime bytecode sizes are read from solc's output. The GasWise
-pattern count is reported alongside: it is invariant across compiler versions by construction,
-because detection operates on the source parse tree.
+Every contract of the shared benchmark (the held-out oracle sample) whose pragma admits both
+solc 0.8.20 and 0.8.26 is compiled with both, with the optimizer off and on (200 runs). A file
+counts if all four compilations succeed; its size is the sum over the contracts it defines.
+GasWise's findings do not depend on the compiler, because it analyses the source.
 
-Contracts must compile under both versions, so the corpus must be Solidity >= 0.8; the paper
-uses 30 contracts drawn at random from the modern corpus (build_modern_corpus.sh). Contracts
-that do not compile under both versions are excluded and counted.
-
-Compilers are the npm solc builds (byte-for-byte the native compiler):
-    npm install --prefix solc_versions/0.8.20 solc@0.8.20
-    npm install --prefix solc_versions/0.8.26 solc@0.8.26
-
-    python3 exp3_compiler_study.py --corpus <directory of .sol files>
+    SOLC_DIR=/path/to/solc-binaries python3 exp3_compiler_study.py --oracle-run RUN --out DIR
 """
 
-import os
-import csv
-import sys
-import json
-import glob
 import argparse
+import csv
+import json
+import multiprocessing as mp
+import os
+import re
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "recall"))
+import oracle_solc as O  # noqa: E402
 
-VERSIONS = {v: os.environ.get("SOLC_%s" % v.replace(".", ""),
-                             os.path.join(HERE, "solc_versions", v, "node_modules", "solc"))
-            for v in ("0.8.20", "0.8.26")}
-
-NODE_DRIVER = r"""
-const fs = require('fs');
-const solc = require(process.argv[2]);
-const file = process.argv[3];
-const optimize = process.argv[4] === 'true';
-const src = fs.readFileSync(file, 'utf8');
-const input = {
-  language: 'Solidity',
-  sources: { [file]: { content: src } },
-  settings: {
-    optimizer: { enabled: optimize, runs: 200 },
-    outputSelection: { '*': { '*': ['evm.bytecode.object', 'evm.deployedBytecode.object'] } }
-  }
-};
-let out;
-try { out = JSON.parse(solc.compile(JSON.stringify(input))); }
-catch (e) { console.log(JSON.stringify({ok:false, error:String(e)})); process.exit(0); }
-const fatal = (out.errors || []).filter(e => e.severity === 'error');
-if (fatal.length) {
-  console.log(JSON.stringify({ok:false, error: fatal[0].message.slice(0,200)}));
-  process.exit(0);
-}
-const names = Object.keys(out.contracts[file] || {});
-if (!names.length) { console.log(JSON.stringify({ok:false, error:'no contracts'})); process.exit(0); }
-let deploy = 0, runtime = 0;
-for (const n of names) {
-  const c = out.contracts[file][n];
-  deploy  += (c.evm.bytecode.object || '').length / 2;
-  runtime += (c.evm.deployedBytecode.object || '').length / 2;
-}
-console.log(JSON.stringify({ok:true, version: solc.version(), contracts: names.length,
-                            deploy_bytes: deploy, runtime_bytes: runtime}));
-"""
+VERSIONS = ("0.8.20", "0.8.26")
 
 
-def compile_with(module, path, optimize):
-    driver = os.path.join(HERE, "_solc_driver.js")
-    if not os.path.exists(driver):
-        with open(driver, "w", encoding="utf-8") as fh:
-            fh.write(NODE_DRIVER)
-    proc = subprocess.run(["node", driver, module, path, "true" if optimize else "false"],
-                          capture_output=True, text=True, timeout=180)
-    try:
-        return json.loads(proc.stdout.strip().splitlines()[-1])
-    except Exception:  # noqa: BLE001
-        return {"ok": False, "error": (proc.stderr or proc.stdout)[:200]}
+def sizes(src, version, optimize):
+    """(creation, runtime) bytes summed over the file's contracts, or None if it fails."""
+    inp = {"language": "Solidity", "sources": {"c.sol": {"content": O.neutralise_spdx(src)}},
+           "settings": {"optimizer": {"enabled": optimize, "runs": 200},
+                        "metadata": {"appendCBOR": False, "bytecodeHash": "none"},
+                        "outputSelection": {"*": {"*": ["evm.bytecode.object",
+                                                        "evm.deployedBytecode.object"]}}}}
+    r = subprocess.run([os.path.join(O.SOLC_DIR, "solc-" + version), "--standard-json"],
+                       input=json.dumps(inp), capture_output=True, text=True, timeout=240)
+    out = json.loads(r.stdout)
+    if any(e.get("severity") == "error" for e in out.get("errors", [])):
+        return None
+    evm = [c["evm"] for c in out["contracts"]["c.sol"].values()]
+    return [sum(len(e[k]["object"]) // 2 for e in evm) for k in ("bytecode", "deployedBytecode")]
+
+
+def one(path):
+    src = open(path, encoding="utf-8", errors="replace").read()
+    specs = re.findall(r"pragma\s+solidity\s+([^;]+);", src)
+    if not all(O._satisfies(tuple(int(x) for x in v.split(".")), s)
+               for v in VERSIONS for s in specs):
+        return path, "pragma"
+    res = {}
+    for v in VERSIONS:
+        for o in (False, True):
+            x = sizes(src, v, o)
+            if x is None:
+                return path, "does not compile"
+            res["%s %s" % (v, "on" if o else "off")] = x
+    return path, res
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", required=True, help="directory of .sol files")
-    args = ap.parse_args()
-
-    from gaswise_core import GasWise
-    gw = GasWise()
-
-    files = sorted(f for f in glob.glob(os.path.join(args.corpus, "*.sol"))
-                   if not os.path.basename(f).startswith("._"))
-    print("candidate contracts: %d" % len(files))
-
-    rows, skipped = [], []
-    for f in files:
-        res = {"file": os.path.basename(f)}
-        ok = True
-        for vname, module in VERSIONS.items():
-            for opt in (False, True):
-                r = compile_with(module, f, opt)
-                if not r.get("ok"):
-                    skipped.append((os.path.basename(f), vname, r.get("error", "")[:90]))
-                    ok = False
-                    break
-                key = "%s_%s" % (vname, "opt" if opt else "noopt")
-                res[key + "_deploy"] = r["deploy_bytes"]
-                res[key + "_runtime"] = r["runtime_bytes"]
-            if not ok:
-                break
-        if not ok:
-            continue
-        gw.analyze_file(f)
-        res["patterns"] = sum(gw.pattern_occurrences.values())
-        rows.append(res)
-        print("  ok %-10s patterns=%d  0.8.20=%d B  0.8.26=%d B"
-              % (res["file"], res["patterns"],
-                 res["0.8.20_noopt_deploy"], res["0.8.26_noopt_deploy"]), flush=True)
-
-    lines = []
-    lines.append("### TABLE VII. Effect of Compiler Version on Emitted Bytecode\n")
-
-    if not rows:
-        lines.append("No contract compiled under both versions; nothing to report.")
-    else:
-        lines.append("Measured with the official solc %s and %s compilers. %d contracts "
-                     "compiled cleanly under both. Bytecode sizes are read from solc output, "
-                     "not estimated.\n"
-                     % (list(VERSIONS)[0], list(VERSIONS)[1], len(rows)))
-        lines.append("| Compiler Version | Optimizer | Contracts | Mean Deployment Bytecode "
-                     "(bytes) | Mean Runtime Bytecode (bytes) | Mean GasWise Patterns |")
-        lines.append("| --- | --- | --- | --- | --- | --- |")
-        mean_pat = sum(r["patterns"] for r in rows) / len(rows)
-        for vname in VERSIONS:
-            for opt, label in ((False, "off"), (True, "on (200 runs)")):
-                k = "%s_%s" % (vname, "opt" if opt else "noopt")
-                md = sum(r[k + "_deploy"] for r in rows) / len(rows)
-                mr = sum(r[k + "_runtime"] for r in rows) / len(rows)
-                lines.append("| solc %s | %s | %d | %.1f | %.1f | %.2f |"
-                             % (vname, label, len(rows), md, mr, mean_pat))
-
-        v1, v2 = list(VERSIONS)
-        d1 = sum(r["%s_noopt_deploy" % v1] for r in rows)
-        d2 = sum(r["%s_noopt_deploy" % v2] for r in rows)
-        o1 = sum(r["%s_opt_deploy" % v1] for r in rows)
-        o2 = sum(r["%s_opt_deploy" % v2] for r in rows)
-        lines.append("")
-        lines.append("**Compiler version effect (optimizer off):** total deployment bytecode "
-                     "%d B at %s vs %d B at %s, a change of %+.2f%%. **With the optimizer on:** "
-                     "%d B vs %d B, %+.2f%%."
-                     % (d1, v1, d2, v2, 100.0 * (d2 - d1) / d1, o1, o2, 100.0 * (o2 - o1) / o1))
-        lines.append("")
-        lines.append("**Optimizer effect, which dominates the version effect:** enabling "
-                     "`--optimize` changes total deployment bytecode from %d B to %d B at "
-                     "solc %s (%+.2f%%)." % (d2, o2, v2, 100.0 * (o2 - d2) / d2))
-        lines.append("")
-        lines.append("The GasWise column is identical across every row **by construction**: "
-                     "detection operates on the source parse tree and is independent of the "
-                     "compiler. It is shown to make that invariance explicit, not as an "
-                     "empirical finding. The empirical content of this table is the bytecode "
-                     "columns.")
-        lines.append("")
-        lines.append("**Interpretation.** Moving from solc %s to %s does not remove the "
-                     "source-level inefficiencies GasWise reports: the patterns are properties "
-                     "of the source, and the compiler change alters emitted code size by %.2f%% "
-                     "(optimizer off) and %.2f%% (optimizer on). By contrast, enabling the "
-                     "optimizer changes it by %.2f%%. The compiler version is therefore a "
-                     "second-order effect next to both the optimizer and the source-level "
-                     "inefficiencies GasWise targets; compiler upgrades and source-level "
-                     "optimisation are complementary rather than substitutes."
-                     % (v1, v2, 100.0*(d2-d1)/d1, 100.0*(o2-o1)/o1, 100.0*(o2-d2)/d2))
-        lines.append("")
-        lines.append("**Corpus.** This experiment uses the %d "
-                     "contracts in the supplied Solidity >= 0.8 corpus. The main 2,503-contract "
-                     "evaluation corpus cannot be used here: 93.5%% of it declares Solidity "
-                     "0.4.x and exactly 1 contract declares >= 0.8, and 0.4.x sources do not "
-                     "compile under 0.8.x at all. A larger modern corpus would strengthen "
-                     "this result." % len(rows))
-
-    if skipped:
-        lines.append("")
-        lines.append("Contracts excluded (did not compile under both versions): %d."
-                     % len(set(s[0] for s in skipped)))
-
-    out = os.path.join(HERE, "TABLE_VII.md")
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
-    with open(os.path.join(HERE, "exp3_raw.json"), "w", encoding="utf-8") as fh:
-        json.dump({"rows": rows, "skipped": skipped}, fh, indent=2)
-    print()
-    print("\n".join(lines))
+    ap.add_argument("--oracle-run", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--jobs", type=int, default=4)
+    a = ap.parse_args()
+    files = sorted({r["file"] for r in csv.DictReader(open(
+        os.path.join(a.oracle_run, "comparison.csv"))) if r["kind"] == "file"})
+    with mp.Pool(a.jobs) as pool:
+        got = dict(pool.imap_unordered(one, files, chunksize=2))
+    ok = {p: r for p, r in got.items() if isinstance(r, dict)}
+    out = {"files": len(files), "measured": len(ok),
+           "excluded_by_pragma": sum(r == "pragma" for r in got.values()),
+           "does_not_compile": sum(r == "does not compile" for r in got.values()),
+           "mean": {k: [sum(r[k][i] for r in ok.values()) / len(ok) for i in (0, 1)]
+                    for k in ("0.8.20 off", "0.8.20 on", "0.8.26 off", "0.8.26 on")}}
+    t = {k: v[0] for k, v in out["mean"].items()}
+    out["version_effect_off"] = t["0.8.26 off"] / t["0.8.20 off"] - 1
+    out["version_effect_on"] = t["0.8.26 on"] / t["0.8.20 on"] - 1
+    out["optimizer_effect_0.8.20"] = t["0.8.20 on"] / t["0.8.20 off"] - 1
+    out["optimizer_effect_0.8.26"] = t["0.8.26 on"] / t["0.8.26 off"] - 1
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(out, open(os.path.join(a.out, "compiler_study.json"), "w"), indent=1)
+    md = ["%(measured)d of %(files)d contracts compile with both versions (%(excluded_by_pragma)d "
+          "excluded by their pragma, %(does_not_compile)d do not compile)." % out, "",
+          "| Compiler | Optimizer | Mean creation bytecode (B) | Mean runtime bytecode (B) |",
+          "|---|---|---|---|"]
+    md += ["| %s | %s | %.1f | %.1f |" % tuple(k.split() + v) for k, v in out["mean"].items()]
+    md += ["", "Compiler version, creation bytecode: %+.1f%% (optimizer off), %+.1f%% (on). "
+           "Optimizer: %+.1f%% (0.8.20), %+.1f%% (0.8.26)." % tuple(
+               100 * out[k] for k in ("version_effect_off", "version_effect_on",
+                                      "optimizer_effect_0.8.20", "optimizer_effect_0.8.26"))]
+    print("\n".join(md))
+    open(os.path.join(a.out, "compiler_study.md"), "w").write("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":

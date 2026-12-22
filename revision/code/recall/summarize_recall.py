@@ -12,6 +12,7 @@ import collections
 import csv
 import json
 import math
+import multiprocessing as mp
 import os
 import sys
 
@@ -38,9 +39,29 @@ def pct(k, n):
     return "%.1f%% [%.1f, %.1f]" % (100 * k / n, 100 * lo, 100 * hi)
 
 
+def classes(item):
+    """(pattern, applicability, agreed with the oracle?) -> instances, for one file."""
+    path, rs = item
+    g = GasWise()
+    g.analyze_file(path)
+    app = collections.defaultdict(list)
+    for d in g.detections:
+        app[(d["pattern"], str(d["line"]))].append(d["applicability"])
+    cls = collections.Counter()
+    for r in rs:
+        gw, tp = int(r["gaswise"] or 0), int(r["tp"] or 0)
+        labels = sorted(app.get((r["pattern"], r["key"]), []))
+        # "conditional" sorts first: a disagreement on a line that holds both classes is
+        # charged to SAFE
+        for i, lab in enumerate(labels[:gw]):
+            cls[(r["pattern"], lab, i < tp)] += 1
+    return cls
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
+    ap.add_argument("--jobs", type=int, default=os.cpu_count())
     a = ap.parse_args()
     rows = list(csv.DictReader(open(os.path.join(a.run, "comparison.csv"))))
     summary = json.load(open(os.path.join(a.run, "summary.json")))
@@ -50,19 +71,9 @@ def main():
     for r in rows:
         if r["kind"] == "inst" and r["pattern"] != "inefficient_storage_slots":
             by_file[r["file"]].append(r)
-    cls = collections.Counter()      # (pattern, applicability, agreed?) -> instances
-    for path, rs in by_file.items():
-        g = GasWise()
-        g.analyze_file(path)
-        app = collections.defaultdict(list)
-        for d in g.detections:
-            app[(d["pattern"], str(d["line"]))].append(d["applicability"])
-        for r in rs:
-            gw, tp = int(r["gaswise"] or 0), int(r["tp"] or 0)
-            labels = sorted(app.get((r["pattern"], r["key"]), []))
-            # a line with several detections: the agreed ones are taken from the SAFE end first
-            for i, lab in enumerate(labels[:gw]):
-                cls[(r["pattern"], lab, i < tp)] += 1
+    with mp.Pool(a.jobs) as pool:
+        cls = sum(pool.imap_unordered(classes, by_file.items(), chunksize=4),
+                  collections.Counter())
 
     out = {}
     md = ["# Recall and agreement against the solc-AST oracle", "",

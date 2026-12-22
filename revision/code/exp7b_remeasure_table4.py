@@ -29,6 +29,28 @@ ROWS = [  # file, pattern, occurrences / estimate / measured saving / cost type 
 SWARM = re.compile(r"a165627a7a72305820[0-9a-f]{64}0029")
 
 
+def clear_saving(build, version):
+    """Gas saved per clear of a nonzero mapping element by `delete m[a]` instead of `m[a] = 0`,
+    the statement of 31565.sol, whose functions need an elaborate state to be called."""
+    src = ("pragma solidity ^0.4.11;\ncontract C { mapping(address => uint256) m;\n"
+           "function set(address a) public { m[a] = 5; }\n"
+           "function clear(address a) public { %s; } }")
+    used = []
+    for stmt in ("m[a] = 0", "delete m[a]"):
+        c = build(src % stmt, version, False)[0]["contracts"]["c.sol"]["C"]
+        node = E.Node("SHANGHAI")
+        try:
+            to = node.send({"data": "0x" + c["evm"]["bytecode"]["object"]})["contractAddress"]
+            for f in ("set(address)", "clear(address)"):
+                r = node.send({"to": to, "data": "0x" + c["evm"]["methodIdentifiers"][f] +
+                               "11" * 32})
+                assert r["status"] == "0x1"
+            used.append(int(r["gasUsed"], 16))
+        finally:
+            node.close()
+    return used[0] - used[1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", required=True)
@@ -57,6 +79,7 @@ def main():
             b, e1 = build(src, version, False)
             c, e2 = build(new, version, False)
             assert not e1 and not e2, (e1, e2)
+            rec["saving_per_clear"] = clear_saving(build, version)
             for cn, x in b["contracts"]["c.sol"].items():
                 y = c["contracts"]["c.sol"][cn]
                 bx, by = (SWARM.sub("", z["evm"]["bytecode"]["object"]) for z in (x, y))

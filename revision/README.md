@@ -1,48 +1,105 @@
 # GasWise: revision 1
 
-This folder holds the revised tool and the new experiments. The submitted
-version is unchanged in `../submission/` and tagged `submitted-v1`. Everything here starts
-from a copy of `../submission/code`.
+This folder holds the revised tool and the new experiments. The submitted version is unchanged in `../submission/` and tagged `submitted-v1`.
+Everything here started from a copy of `../submission/code`.
+
+## What was added
 
 | Topic | What was added | Where |
 |---|---|---|
-| Semantic constraints | Three-valued applicability (SAFE / CONDITIONAL / UNSAFE) for every detection. Signedness and checked-arithmetic analysis for bit shifts. Write, alias and internal-call checks for memory to calldata. Upgradeability checks for slot packing. Inherited storage prefix and real first-fit-decreasing packing. Constructor counted only for the deployed contract. | `code/semantics.py`, `code/gaswise_core.py` |
-| Context-aware estimation | Per-pattern savings measured on a real node (anvil) for 7 compiler versions, optimizer on and off, and hard forks Berlin to Prague. The measurements drive an estimator that takes the contract's pragma, optimizer setting, fork, loop iterations, calldata size and storage access pattern (warm or cold, co-written or co-read). | `code/calibration/`, `code/estimator.py`, `code/estimate_corpus.py` |
-| Recall and Memory-to-Calldata precision | An independent oracle built on the solc typed AST and storage layout. It shares no code with GasWise. It confirms memory-to-calldata candidates by recompiling the rewritten source, and it finds packing with an exact optimum. | `code/recall/oracle_solc.py`, `code/recall/summarize_recall.py`, `results/recall_holdout/` |
-| Shared-benchmark comparison | (pending: Slither, solhint, 4naly3er on the same benchmark) | `code/exp2_tool_comparison.py` |
+| Context-aware estimation | Savings of every pattern measured on a local node (anvil) for 7 compiler versions, optimizer off and on, and hard forks Berlin to Prague. An estimator that uses the pragma, optimizer setting, fork, loop iterations, calldata size, storage access pattern and code size, and keeps one-time and recurring savings apart. Validation on real contracts: every rewrite applied, deployed and executed. | `code/calibration/`, `code/estimator.py`, `code/estimate_corpus.py`, `code/exp7_*.py` |
+| Recall, Memory-to-Calldata precision | An oracle built on the typed syntax tree and storage layout of `solc`, which shares no code with GasWise. It recompiles every memory-to-calldata rewrite and finds packing opportunities with an exact search. | `code/recall/` |
+| Comparison and benchmark | GasWise, Slither, solhint and 4naly3er on the same 300 contracts, scored against the oracle: precision, recall, runtime and the share of the gas potential each tool finds. A comparison with GaSaver on the public PeCatch benchmark. | `code/exp5_*.py`, `code/exp5b_historical_tools.py`, `code/exp6_gasaver_pecatch.py` |
+| Semantic constraints | A verdict (SAFE, CONDITIONAL, UNSAFE) for every finding: signedness and checked arithmetic for shifts, upgradeable and proxy layouts for packing, writes, aliases, internal calls and override rules for calldata. | `code/semantics.py`, `code/gaswise_core.py` |
 
 ## Setup
 
-Python 3.9 or later, plus the static solc binaries and Foundry's `anvil` (calibration only).
+Python 3.9 or later. Everything runs on one machine; no network access or testnet is needed.
 
     pip install -r code/requirements.txt
-    # solc static binaries from https://github.com/ethereum/solidity/releases -> SOLC_DIR/solc-<version>
-    # anvil from https://github.com/foundry-rs/foundry/releases
+
+    # static solc binaries (0.4.26, 0.5.17, 0.6.12, 0.7.6, 0.8.x) from
+    #   https://github.com/ethereum/solidity/releases  ->  $SOLC_DIR/solc-<version>
+    # anvil 1.5.1 from https://github.com/foundry-rs/foundry/releases  ->  $ANVIL
+    #   (needed for the calibration and for the exp7 scripts)
+
+The comparison also needs Slither 0.11.6 (`pip install slither-analyzer==0.11.6`), solhint 6.2.5
+(`npm install solhint@6.2.5`) and 4naly3er (https://github.com/Picodes/4naly3er, commit 8a9d1eb).
+Set `$SLITHER` and `$SOLHINT` to the two programs and `$FOURNALYZER` to the 4naly3er folder.
+
+### Corpora
+
+    # modern: 2,831 unique verified mainnet contracts, Solidity 0.8 or later
+    OUT=modern_corpus code/build_modern_corpus.sh
+    # historical: the 2,503 unique contracts of the submission, checked against its digests
+    git clone https://github.com/ASSERT-KTH/smart-contract-dataset-resource3
+    python3 code/build_historical_corpus.py --mirror smart-contract-dataset-resource3 --out historical
 
 ## Reproducing
 
-    cd code
-    python3 test_detection.py                                  # 36 cases, 48 assertions -> ALL PASS
-    python3 run_corpus.py --corpus <dir of .sol> --out <run>   # detections.csv, rejected.csv, stats.json
-    python3 calibration/calibrate_gas.py                       # -> calibration/calibration.json (900 records)
-    python3 calibration/summarize.py                           # -> calibration/calibration.md
-    python3 estimate_corpus.py --run <run>                     # -> estimates.csv, estimates_summary.md
-    python3 recall/oracle_solc.py --corpus <dir> --sample 300 --out <dev run>
-    python3 recall/oracle_solc.py --corpus <dir> --sample 300 --exclude-run <dev run> --out <held-out run>
-    python3 recall/summarize_recall.py --run <held-out run>     # -> recall.md (Wilson CIs)
+All commands run from `code/`. `R` is a directory for the outputs.
 
-The modern corpus (2,831 unique verified mainnet contracts, from the smart-contract-sanctuary
-prefixes 00 to 02) is rebuilt by `code/build_modern_corpus.sh`.
+    # tests
+    python3 test_detection.py
+    python3 test_estimator.py
+
+    # Measure the savings, then print them as a table
+    python3 calibration/calibrate_gas.py
+    python3 calibration/summarize.py
+
+    # detection and estimates on both corpora (RQ1, RQ2)
+    python3 run_corpus.py --corpus ../modern_corpus --out $R/modern
+    python3 run_corpus.py --corpus ../historical --out $R/historical
+    python3 estimate_corpus.py --run $R/modern
+    python3 estimate_corpus.py --run $R/historical
+    python3 exp1b_adjudicated_sample.py --corpus ../historical --run $R/historical --out $R/exp1b
+
+    # Recall. The first sample was used while developing the rules, the second was held out.
+    python3 recall/oracle_solc.py --corpus ../modern_corpus --sample 300 --out $R/oracle_dev
+    python3 recall/oracle_solc.py --corpus ../modern_corpus --sample 300 --exclude-run $R/oracle_dev --out $R/oracle_holdout
+    python3 recall/summarize_recall.py --run $R/oracle_dev
+    python3 recall/summarize_recall.py --run $R/oracle_holdout
+
+    # Estimates against measured savings on real contracts
+    python3 exp7_validate_estimates.py --corpus ../modern_corpus --exclude $R/oracle_dev $R/oracle_holdout --out $R/exp7_modern
+    python3 exp7_validate_estimates.py --corpus ../historical --out $R/exp7_historical
+    python3 exp7_report.py --run $R/exp7_modern --run $R/exp7_historical
+    python3 exp7b_remeasure_table4.py --corpus ../historical --out $R/exp7_table4
+
+    # Comparison with other tools. Runtimes need an otherwise idle machine.
+    python3 exp5_tool_benchmark.py --oracle-run $R/oracle_holdout --out $R/exp5
+    python3 exp5_tool_benchmark.py --oracle-run $R/oracle_holdout --out $R/exp5 --report
+    python3 exp5_fp_categories.py --oracle-run $R/oracle_holdout --exp5 $R/exp5
+    python3 exp5b_historical_tools.py --corpus ../historical --out $R/exp5b
+    git clone https://github.com/PeCatch-Artifact/PeCatch-Artifact       # commit 15597b0
+    python3 exp6_gasaver_pecatch.py --artifact PeCatch-Artifact --out $R/exp6
+
+    # bytecode size, compiler version and scalability (RQ4)
+    python3 exp3b_bytecode_size.py --out $R/bytecode_size.json
+    python3 exp3_compiler_study.py --oracle-run $R/oracle_holdout --out $R/exp3
+    python3 exp4_scalability.py --corpus ../historical --out $R/exp4
+
+    python3 make_paper_tables.py --help
+
+measured numbers. It stops if a number is missing, or if a statement that the text makes in words
+does not hold in the data. To change the text, edit the two templates, not their output.
+
+`results/` holds the outputs behind the paper. The samples of the validation were drawn with a
+fixed seed and exclude every contract that was used while the estimator was being developed; the
+development samples are listed in `results/validation/development_files.txt`.
 
 ## Detector changes since the submission
 
 Each change has a regression case in `code/test_detection.py`.
 
-| Pattern | Change | Effect |
+| Pattern | Change | Reason |
 |---|---|---|
-| Non-payable constructor | Count only constructors of contracts that are not inherited in-file. Base constructors go to `rejected`. Recognise pre-0.4.22 constructors. | Removes over-counting, which the paper's Table 4 shows as 400 estimated versus about 200 measured. |
-| Memory to calldata | Any memory parameter, including structs, of external functions, or of public functions where solc >= 0.6.9. UNSAFE if the parameter is written. CONDITIONAL if the function is called internally, is virtual or override, passes the parameter on, or uses it in assembly. Bodiless functions are skipped. | Every SAFE candidate in the oracle sample compiled after the rewrite. |
+| Non-payable constructor | Counted only for contracts that no contract in the file inherits from; constructors of base contracts are rejected. Constructors written before Solidity 0.4.22 are recognised. | The compiler emits the payment check only for the deployed contract, so the submitted version counted some constructors twice (its Table 4 shows 400 estimated against about 200 measured). |
+| Memory to calldata | Every memory parameter, structs included, of external functions, and of public functions from Solidity 0.6.9. UNSAFE if the parameter is written. CONDITIONAL if the function is called internally, takes part in an override chain that would no longer compile, passes the parameter on, or uses it in assembly. | The submitted version missed most candidates of current contracts and did not check whether the rewrite compiles. |
 | Post increment | Index expressions with operators or nested brackets, such as `a[i-1]--`. | Recall |
-| Bit shifting | Signed division is UNSAFE because SAR rounds differently from SDIV. Checked multiplication is CONDITIONAL. Unresolved types are CONDITIONAL. Literal-only products are treated as constant-folded. | The rewrite must not change the behaviour |
-| Storage reset | Clearing through `storage` pointers is detected. `delete` on a memory or stack local is not counted. The pattern is now informational: existing clears have already earned their refund, so they are counted but never credited as a potential saving (`INFORMATIONAL_PATTERNS`). | Recall, precision, and the savings totals |
-| Slot packing | Inherited prefix, contract and enum sizes, constant and immutable keywords read from tokens, real first-fit-decreasing packing. CONDITIONAL for upgradeable layouts. | The rewrite must not change the behaviour |
+| Bit shifting | Division of a signed value is UNSAFE, because an arithmetic shift rounds differently. Checked multiplication and operands of unknown type are CONDITIONAL. Products of literals are not reported, because the compiler folds them. | The rewrite must not change the behaviour |
+| Storage reset | Clears through `storage` references are found; `delete` on memory or a local variable is not counted. The pattern is informational: an existing clear already earns its refund, so no saving is credited. | Recall, precision and the savings totals |
+| Storage-slot packing | Inherited variables, sizes of contract and enum types, constants and immutables are read from the syntax tree, and the packing is computed rather than assumed. CONDITIONAL if the layout is visible outside the contract: proxies, `delegatecall`, storage gaps and assembly that addresses slots, in the contract or in any contract of its inheritance chain. | The rewrite must not change the behaviour |
+
+The full text of a function is now read from the source rather than from the token stream, which
+had dropped the whitespace that some of the checks rely on.

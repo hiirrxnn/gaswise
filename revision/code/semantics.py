@@ -272,33 +272,42 @@ def signedness(el, index, tree, depth=0):
 # ---------------------------------------------------------------------------
 
 _UPGRADEABLE_BASE = re.compile(r"(Upgradeable|Initializable|UUPS|Proxy|Upgradable)", re.I)
+_INITIALIZER = ("initializer", "reinitializer", "onlyInitializing")
+# A contract that delegates to itself (multicall) uses its own layout on both sides.
+_DELEGATES = re.compile(r"(?<!address\(this\))\.(?:delegatecall|callcode)\b"
+                        r"|(?<![A-Za-z0-9_$.])(?:delegatecall|callcode)\(")
+_SLOT_ACCESS = re.compile(r"(?<![A-Za-z0-9_$])s(?:load|store)\(|[._]slot(?![A-Za-z0-9_$])")
 
 
 def layout_sensitivity(contract, index):
     """List of reasons why reordering this contract's state variables may not be a safe
-    rewrite. Empty list: no indicator found."""
+    rewrite. Empty list: no indicator found.
+
+    The layout of a contract is a prefix of the layout of every contract that inherits from
+    it, so the whole inheritance chain is examined in both directions (within the file)."""
+    own = _decl_name(contract)
+    heirs = [c for c in index.values() if c is not contract and
+             any(b is contract for b in linearized_bases(c, index))]
+    family = [contract] + linearized_bases(contract, index) + heirs
     reasons = []
-    chain = [contract] + linearized_bases(contract, index)
-    names = []
-    for c in chain:
-        names += base_names(c)
-    if any(_UPGRADEABLE_BASE.search(n) for n in names):
-        reasons.append("inherits an upgradeable/proxy base (%s); reordering breaks storage-layout "
-                       "compatibility with deployed implementations"
-                       % ", ".join(sorted({n for n in names if _UPGRADEABLE_BASE.search(n)})))
-    for c in chain:
-        for v in own_state_vars(c):
-            if _decl_name(v).startswith("__gap"):
-                reasons.append("declares a storage gap (%s), a convention of upgradeable contracts"
-                               % _decl_name(v))
-                break
-    text = contract.text or ""
-    if re.search(r"(^|[^A-Za-z0-9_])initializer([^A-Za-z0-9_]|$)", text) and \
-            "initializer" not in "".join(reasons):
+    names = {n for c in family for n in [_decl_name(c)] + base_names(c) if n != own}
+    upgradeable = sorted(n for n in names if _UPGRADEABLE_BASE.search(n))
+    if upgradeable or _UPGRADEABLE_BASE.search(own):
+        reasons.append("is part of an upgradeable/proxy design (%s); reordering breaks "
+                       "storage-layout compatibility with deployed implementations"
+                       % ", ".join(upgradeable or [own]))
+    gap = [_decl_name(v) for c in family for v in own_state_vars(c)
+           if _decl_name(v).startswith("__gap")]
+    if gap:
+        reasons.append("declares a storage gap (%s), a convention of upgradeable contracts"
+                       % gap[0])
+    if any(_decl_name(m) in _INITIALIZER for c in family
+           for m in c.iter("ModifierInvocationContext", "ModifierDefinitionContext")):
         reasons.append("uses an `initializer` modifier, a convention of upgradeable contracts")
-    if re.search(r"\.slot|\.offset|sload\(|sstore\(", text):
+    if any(_SLOT_ACCESS.search(a.text or "") for c in family
+           for a in c.iter("InlineAssemblyStatementContext")):
         reasons.append("inline assembly addresses storage slots directly")
-    if re.search(r"delegatecall", text):
+    if any(_DELEGATES.search(c.text or "") for c in family):
         reasons.append("uses delegatecall, so its storage may be shared with another contract")
     return reasons
 
@@ -307,34 +316,29 @@ def layout_sensitivity(contract, index):
 # Parameter usage, for memory -> calldata
 # ---------------------------------------------------------------------------
 
-def parameter_writes(body_text, name):
-    """True if the (whitespace-stripped) function body writes to parameter `name` or to any
-    element or member of it. A `calldata` parameter is read-only, so such a write makes the
-    rewrite fail to compile."""
+def parameter_writes(source, name):
+    """True if the function body writes to parameter `name` or to any element or member of it.
+    A `calldata` parameter is read-only, so such a write makes the rewrite fail to compile.
+    `source` separates adjacent words with a space, see GasWise._source."""
     n = re.escape(name)
-    lead = r"(?<![A-Za-z0-9_$.])"
+    lead, end = r"(?<![A-Za-z0-9_$.])", r"(?![A-Za-z0-9_$])"
     access = r"(?:\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]|\.[A-Za-z_$][A-Za-z0-9_$]*)*"
     if re.search(lead + n + access + r"(?:=(?!=)|\+=|-=|\*=|/=|%=|\|=|&=|\^=|<<=|>>=|\+\+|--)",
-                 body_text):
+                 source):
         return True
-    if re.search(r"(?:\+\+|--)" + lead + n + r"(?![A-Za-z0-9_$])", body_text):
+    if re.search(r"(?:\+\+|--|delete )" + n + end, source):
         return True
-    if re.search(r"delete" + n + r"(?![A-Za-z0-9_$])", body_text):
-        return True
-    if re.search(lead + n + access + r"\.(push|pop)\(", body_text):
-        return True
-    return False
+    return re.search(lead + n + access + r"\.(push|pop)\(", source) is not None
 
 
-def parameter_passed_on(body_text, name):
+def parameter_passed_on(source, name):
     """True if `name` is passed whole as an argument to another call: if the callee takes a
     `memory` parameter the copy is only moved, not avoided."""
     n = re.escape(name)
-    return re.search(r"[(,]" + n + r"(?=[,)])", body_text) is not None
+    return re.search(r"[(,]" + n + r"(?=[,)])", source) is not None
 
 
-def parameter_in_assembly(body_text, name):
-    for block in re.findall(r"assembly\{.*?\}", body_text):
-        if re.search(r"(?<![A-Za-z0-9_$])" + re.escape(name) + r"(?![A-Za-z0-9_$])", block):
-            return True
-    return False
+def parameter_in_assembly(blocks, name):
+    """True if one of the inline assembly statements mentions `name`."""
+    pat = r"(?<![A-Za-z0-9_$.])" + re.escape(name) + r"(?![A-Za-z0-9_$])"
+    return any(re.search(pat, b) for b in blocks)
