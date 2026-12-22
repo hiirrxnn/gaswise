@@ -21,8 +21,9 @@ operation / per transaction) and a [low, high] range over the contexts the stati
 not decide, instead of a single number. Estimates in different units are never summed.
 
 Two components are kept apart: `one_time` (earned once per deployment, or once when a variable is
-first set) and `recurring` (earned by every execution). `value` is the larger of the two: the
-largest saving of a single transaction.
+first set) and `recurring` (earned by every execution). `value` is the largest saving of a single
+transaction. For packing, `one_time` is net of the larger code that the optimizer emits for
+accesses to variables that no longer start their slot (`code_cost`, paid at deployment).
 """
 
 import json
@@ -30,6 +31,8 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CALIBRATION = os.path.join(HERE, "calibration", "calibration.json")
+CODE_SIZE = os.path.join(HERE, "calibration", "code_size.json")
+CODE_DEPOSIT = 200        # gas per byte of deployed code
 CALIBRATED = ["0.4.26", "0.5.17", "0.6.12", "0.7.6", "0.8.20", "0.8.26", "0.8.30"]
 DEFAULT_FORK = "CANCUN"   # Prague (EIP-7623) floor-prices calldata; see paper Sec. RQ3
 
@@ -87,6 +90,35 @@ class Estimator:
             key = (r["pattern"], r["scenario"], r["solc"], r["optimizer"], r["fork"],
                    r.get("evm_target", ""))
             self.table[key] = r
+        self.code = {}
+        with open(CODE_SIZE) as fh:
+            for r in json.load(fh):
+                self.code[(r["solc"], r["optimizer"], r["reads"], r["writes"])] = \
+                    r["bytes_added"]
+        self.sites = sorted({k[2] for k in self.code})
+
+    def code_bytes(self, reads, writes, solc, opt):
+        """Bytes of deployed code added by this many accesses to variables that no longer start
+        their slot (negative: moved to the start). Bilinear between the measured numbers of
+        sites; beyond the largest one, proportional."""
+        if reads * writes < 0:
+            return self.code_bytes(reads, 0, solc, opt) + self.code_bytes(0, writes, solc, opt)
+        if reads < 0 or writes < 0:
+            return -self.code_bytes(-reads, -writes, solc, opt)
+        top = self.sites[-1]
+        scale = max(reads / top, writes / top, 1)
+        reads, writes = min(reads / scale, top), min(writes / scale, top)
+        total = 0.0
+        for r, a in self._around(reads):
+            for w, b in self._around(writes):
+                total += a * b * self.code[(solc, bool(opt), r, w)]
+        return total * scale
+
+    def _around(self, n):
+        """Neighbouring grid points of n with their interpolation weights."""
+        lo, hi = max(s for s in self.sites if s <= n), min(s for s in self.sites if s >= n)
+        return [(lo, 1.0)] if lo == hi else [(lo, (hi - n) / (hi - lo)),
+                                             (hi, (n - lo) / (hi - lo))]
 
     def _get(self, pattern, scenario, solc, opt, fork, evm_target=None):
         for (p, sc, v, o, f, t), r in self.table.items():
@@ -183,10 +215,12 @@ class Estimator:
             op = "x*2 -> x<<1" if f.get("op") == "mul" else "x/2 -> x>>1"
             checked = f.get("checked", "no")
             n = loop_iterations if f.get("in_loop") else 1
-            unchecked = val("%s, unchecked/wrapping" % op, evm_target="default")
+            wrap = "%s, unchecked/wrapping%s" % (
+                op, ", operand computed by a call" if f.get("jumps") else "")
+            unchecked = val(wrap, evm_target="default")
             if checked == "no" or _vt(v) < (0, 8, 0):
                 lo = hi = x = unchecked
-                sc = "%s, unchecked/wrapping" % op
+                sc = wrap
             else:
                 chk = val("%s, checked" % op, evm_target="default")
                 if checked == "yes":
@@ -224,8 +258,14 @@ class Estimator:
                 # clearing loses its refund, but setting the variable again is then cheap
                 low = min(low, val("clear one variable, neighbour stays set (nonzero->zero)"))
                 high = max(high, val(once["co_set_apart"]))
-            return dict(value=both[sc], low=low, high=high,
-                        one_time=max(c1.values(), default=0), recurring=max(c2.values()),
+            # Accesses to variables moved within their slot need more code when the optimizer is
+            # on; this contract-wide deployment cost is shared by its saved slots.
+            cost = CODE_DEPOSIT * self.code_bytes(f.get("moved_reads", 0), f.get(
+                "moved_writes", 0), v, o) / max(f.get("slots", 1), 1)
+            storage = max(c1.values(), default=0)
+            return dict(value=both[sc], low=min(low, storage - cost), high=high,
+                        one_time=round(storage - cost, 1), recurring=max(c2.values()),
+                        one_time_storage=storage, code_cost=round(cost, 1),
                         unit="gas per transaction that touches the co-located variables",
                         scenario=sc)
 

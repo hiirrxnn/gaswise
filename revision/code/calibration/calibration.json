@@ -495,6 +495,206 @@
   "evm_target": "constantinople"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -66.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -66.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -66.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -66.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -66.42,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -46.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -46.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -46.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -46.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -46.29,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 22.14,
+  "evm_target": "constantinople"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -1395,6 +1595,206 @@
   "evm_target": "constantinople"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -72.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -72.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -72.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -72.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -72.46,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -52.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -52.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -52.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -52.0,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -52.33,
+  "evm_target": "byzantium (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 22.0,
+  "evm_target": "constantinople"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 22.14,
+  "evm_target": "constantinople"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -2195,6 +2595,106 @@
   "evm_target": "istanbul (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "istanbul (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -2992,6 +3492,106 @@
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 4.03,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
   "evm_target": "istanbul (default)"
  },
  {
@@ -4417,6 +5017,106 @@
  {
   "pattern": "potential_bitshift_optimization",
   "scenario": "x/2 -> x>>1, unchecked/wrapping",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
   "unit": "per executed operation",
   "solc": "0.6.12",
   "optimizer": false,
@@ -5855,6 +6555,106 @@
   "evm_target": "istanbul (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "istanbul (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -7277,6 +8077,106 @@
  {
   "pattern": "potential_bitshift_optimization",
   "scenario": "x/2 -> x>>1, unchecked/wrapping",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
   "unit": "per executed operation",
   "solc": "0.7.6",
   "optimizer": false,
@@ -8712,6 +9612,106 @@
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 4.03,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "istanbul (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
   "evm_target": "istanbul (default)"
  },
  {
@@ -9852,6 +10852,66 @@
   "optimizer": false,
   "fork": "PRAGUE",
   "saving": 169.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.0,
   "evm_target": "shanghai (default)"
  },
  {
@@ -10833,6 +11893,66 @@
   "evm_target": "shanghai (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -1.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 16.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "shanghai (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "shanghai (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -11566,6 +12686,46 @@
   "evm_target": "cancun (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.0,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.0,
+  "evm_target": "cancun (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -12218,6 +13378,46 @@
   "evm_target": "cancun (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -1.0,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 16.0,
+  "evm_target": "cancun (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
+  "evm_target": "cancun (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -12625,6 +13825,26 @@
   "evm_target": "prague (default)"
  },
  {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -1.0,
+  "evm_target": "prague (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 16.0,
+  "evm_target": "prague (default)"
+ },
+ {
   "pattern": "gas_refund",
   "scenario": "clear a nonzero slot that is already read in the transaction (warm)",
   "unit": "per transaction, net of refund",
@@ -12948,6 +14168,26 @@
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 53.34,
+  "evm_target": "prague (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x*2 -> x<<1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -1.01,
+  "evm_target": "prague (default)"
+ },
+ {
+  "pattern": "potential_bitshift_optimization",
+  "scenario": "x/2 -> x>>1, unchecked/wrapping, operand computed by a call",
+  "unit": "per executed operation",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 16.1,
   "evm_target": "prague (default)"
  },
  {

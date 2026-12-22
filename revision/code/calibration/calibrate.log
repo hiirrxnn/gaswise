@@ -1,5 +1,5 @@
-solc 0.4.26 optimizer=False forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
 solc 0.4.26 optimizer=True forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
+solc 0.4.26 optimizer=False forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
 solc 0.5.17 optimizer=False forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
 solc 0.5.17 optimizer=True forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
 solc 0.6.12 optimizer=False forks=BERLIN,LONDON,SHANGHAI,CANCUN,PRAGUE
@@ -12,8 +12,8 @@ solc 0.8.26 optimizer=False forks=CANCUN,PRAGUE
 solc 0.8.26 optimizer=True forks=CANCUN,PRAGUE
 solc 0.8.30 optimizer=False forks=PRAGUE
 solc 0.8.30 optimizer=True forks=PRAGUE
-1240 records -> calibration.json
+1364 records -> calibration.json, 196 -> code_size.json
 
-real	3m37.396s
-user	3m19.030s
-sys	0m4.594s
+real	1m15.252s
+user	4m35.944s
+sys	0m8.203s

@@ -122,11 +122,12 @@ class Node:
     def send(self, tx):
         tx = dict(tx, **{"from": self.acct, "gas": hex(GAS), "gasPrice": "0x0"})
         h = self.rpc("eth_sendTransaction", [tx])
-        for _ in range(2000):
+        start = time.time()
+        while time.time() - start < 60:
             r = self.rpc("eth_getTransactionReceipt", [h])
             if r is not None:
                 return r
-            time.sleep(0.002)
+            time.sleep(0.002 if time.time() - start < 2 else 0.05)
         raise RuntimeError("no receipt")
 
     def view(self, tx):
@@ -312,6 +313,12 @@ class Rewriter:
         self.contracts = [n for n, _ in O.walk(ast) if n.get("nodeType") == "ContractDefinition"]
         self.by_id = {c["id"]: c for c in self.contracts}
         self.nodes = {n["id"]: n for n, _ in O.walk(ast) if "id" in n}
+        # where the code reads the remaining gas
+        self.gas_reads = [rng(n) for n, _ in O.walk(ast) if
+                          (n.get("nodeType") == "FunctionCall" and
+                           (n.get("expression") or {}).get("name") == "gasleft") or
+                          (n.get("nodeType") == "MemberAccess" and n.get("memberName") == "gas" and
+                           (n.get("expression") or {}).get("name") == "msg")]
 
     def text(self, s, e):
         return self.b[s:e].decode("utf-8", "replace")
@@ -699,6 +706,7 @@ def analyse(path):
                     calls.append((data, 10 ** 15 if pi and pay.get(sig) else 0))
                     meta.append((sig, sel, pi, types))
             need = {f[0]: None for p in (P3, P4) if p in differs for f in differs[p]["items"]}
+            need.update((r, None) for r in rw.gas_reads)
             dep0, res0, cnt = run_calls(node, C["evm"]["bytecode"]["object"], args, calls,
                                         pcs(C, list(need)) if need else None)
             Con = base_on["contracts"]["c.sol"][cname]
@@ -742,13 +750,19 @@ def analyse(path):
                              for b in c.get("linearizedBaseContracts", []) if b in rw.by_id}
                     if p == P6:
                         ds = [d for _, dd, cn in v["items"] if cn in chain for d in dd]
+                        if not ds:                          # its code differs only in metadata
+                            rows.pop()
+                            continue
                         es = [(_est.estimate(d, solc=version, optimizer=opt == "on", fork=fork),
                                d["features"]) for d in ds]
+                        storage = sum(e["one_time_storage"] for e, f in es if
+                                      f.get("co_written_init"))
+                        cost = sum(e["code_cost"] for e, _ in es)
                         rows[-1].update(
                             slots=len(ds), fixed=PATTERN_SAVINGS[p] * len(ds),
-                            estimate=sum(e["one_time"] for e, f in es if
-                                         f.get("co_written_init")),
-                            first_write=max([e["one_time"] for e, f in es if
+                            estimate=round(storage - cost, 1), storage=storage,
+                            code_cost=round(cost, 1),
+                            first_write=max([e["one_time_storage"] for e, f in es if
                                              f.get("co_set_apart")] or [0]),
                             recurring=sum(e["recurring"] for e, _ in es),
                             verdict="safe" if {d["applicability"] for d in ds} == {"safe"}
@@ -761,6 +775,11 @@ def analyse(path):
                         same = "ok" if a[1:] == b[1:] else "behaviour differs"
                         row = dict(common, tx=sig, profile=pi, status=same,
                                    measured=a[0] - b[0])
+                        if cnt and cnt[i] and any(cnt[i].get(r) for r in rw.gas_reads):
+                            # gasleft() or msg.gas: any saving changes what the code computes
+                            row.update(status="reads remaining gas", same=same == "ok")
+                            rows.append(row)
+                            continue
                         if p in (P3, P4):
                             if not cnt or cnt[i] is None:
                                 row["status"] = "no trace"

@@ -580,6 +580,10 @@ class GasWise:
 
     _ZERO_VALUE = re.compile(r"^(0|0x0+|false|\"\"|''|address\((0|0x0+)\)|payable\(0\))$")
 
+    def _is_zero(self, text):
+        return bool(self._ZERO_VALUE.match(text)) or \
+            ".".join(text.split(".")[-2:]) in self._enum_zero
+
     def _slot_contexts(self, contract, variables, inherited):
         """One feature dict per slot that the repacking saves: which executions benefit.
 
@@ -598,22 +602,28 @@ class GasWise:
           cleared          a variable that gains a neighbour is reset to zero by an ordinary
                            function: the slot stays nonzero, so the refund is lost.
         Contexts are assigned to the saved slots one by one, the most valuable first.
+        `moved_reads` and `moved_writes` count the accesses in the deployed code to variables
+        that the repacking moves away from the start of a slot (minus those it moves there);
+        with the optimizer on, each needs extra shifting or masking code.
         """
         allv = inherited + variables
         slots, _ = self._layout([v["size"] for v in allv])
         _, residual = self._layout([v["size"] for v in inherited]) if inherited else ([], 0)
+        used = collections.Counter()
         for v, sl in zip(allv, slots):
             v["slot"] = v["bin"] = sl
+            v["shift"] = v["new_shift"] = used[sl]           # bytes from the start of the slot
+            used[sl] += v["size"]
         bins = [[residual, inherited[-1]["slot"]]] if residual else []
         for v in sorted((v for v in variables if v["size"] < 32), key=lambda v: -v["size"]):
             for b in bins:
                 if b[0] >= v["size"]:
+                    v["bin"], v["new_shift"] = b[1], 32 - b[0]
                     b[0] -= v["size"]
-                    v["bin"] = b[1]
                     break
             else:
                 bins.append([32 - v["size"], "new %d" % len(bins)])
-                v["bin"] = bins[-1][1]
+                v["bin"], v["new_shift"] = bins[-1][1], 0
         # variables filling a slot of their own keep it and cancel out of every difference
         small = [v for v in variables if v["size"] < 32] + [
             v for v in inherited if residual and v["size"] < 32 and
@@ -641,7 +651,11 @@ class GasWise:
                     name == "initialize" or (mods is not None and bool(
                         re.search(r"(^|[^A-Za-z])initializer", mods.text or "")))
                 rec = {"text": text, "init": init, "name": name, "contract": c,
-                       "locals": self._local_names_of(fn)}
+                       "locals": self._local_names_of(fn),
+                       "modifier": fn.tag == "ModifierDefinitionContext",
+                       "applies": [(m.find("./IdentifierContext").text or "") for m in
+                                   fn.iter("ModifierInvocationContext")
+                                   if m.find("./IdentifierContext") is not None]}
                 callables.append(rec)
                 bodies.setdefault(name, rec)       # most derived definition
         for rec in [r for r in callables if r["init"]]:
@@ -660,21 +674,20 @@ class GasWise:
                 return False, False, False
             member = r"(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*"
             rhs = re.findall(pat + member + r"=(?!=)([^;]*)", rec["text"])
-            zero = [bool(self._ZERO_VALUE.match(x)) for x in rhs]
+            zero = [self._is_zero(x) for x in rhs]
             other = re.search(pat + member + r"(?:[+*/|&^-]=|\+\+|--)", rec["text"]) or \
                 re.search(r"(?:\+\+|--)" + pat, rec["text"])
             deleted = re.search(r"delete" + pat, rec["text"])
             return True, bool(other) or (bool(rhs) and not all(zero)), \
                 any(zero) or bool(deleted)
 
-        own = [r for r in callables if r["contract"] is contract or r["init"]]
         joined = collections.defaultdict(set)
         for v in small:
             joined[v["bin"]].add(v["slot"])
         at_init, later, cleared = [], [], False
         touched, written = collections.defaultdict(list), collections.defaultdict(list)
         for v in small:
-            got = [(r, uses(r, v["name"])) for r in own]
+            got = [(r, uses(r, v["name"])) for r in callables]
             if v.get("initial_nonzero") or any(u[1] for r, u in got if r["init"]):
                 at_init.append(v)
             elif any(u[1] for r, u in got if not r["init"]):
@@ -690,8 +703,26 @@ class GasWise:
         apart = max(saved(at_init + later) - saved(at_init), 0)
         both = max([saved(vs) for vs in written.values()] or [0])
         read = max([saved(vs) for vs in touched.values()] or [0])
+        # modifiers are inlined wherever they are applied
+        applied = collections.Counter(m for r in callables for m in r["applies"])
+        reads = writes = 0
+        for v in variables:
+            moved = (v["new_shift"] > 0) - (v["shift"] > 0) if v["size"] < 32 else 0
+            if not moved:
+                continue
+            pat = r"(?<![A-Za-z0-9_$.])" + re.escape(v["name"]) + r"(?![A-Za-z0-9_$])"
+            wpat = "%s(?:=(?!=)|[+*/|&^-]=|\\+\\+|--)|(?:\\+\\+|--|delete)%s" % (pat, pat)
+            reads += moved * bool(v.get("public"))            # the generated getter
+            for r in callables:
+                if r["init"] or v["name"] in r["locals"]:
+                    continue
+                k = applied[r["name"]] if r["modifier"] else 1
+                w = len(re.findall(wpat, r["text"]))
+                writes += moved * k * w
+                reads += moved * k * (len(re.findall(pat, r["text"])) - w)
         return [{"co_written_init": j < init, "co_set_apart": init <= j < init + apart,
-                 "co_written": j < both, "co_read": j < read, "cleared": cleared}
+                 "co_written": j < both, "co_read": j < read, "cleared": cleared,
+                 "slots": total, "moved_reads": reads, "moved_writes": writes}
                 for j in range(total)]
 
     @staticmethod
@@ -741,8 +772,9 @@ class GasWise:
                 tname, size = "reference", 32
             init = var.find("./ExpressionContext")
             out.append({"name": name_node.text, "type": tname, "size": size,
-                        "line": var.sourceline, "initial_nonzero": init is not None and
-                        not self._ZERO_VALUE.match(init.text or "")})
+                        "line": var.sourceline, "public": "public" in toks,
+                        "initial_nonzero": init is not None and
+                        not self._is_zero(init.text or "")})
         return out
 
     def _detect_storage_packing(self, tree):
@@ -814,12 +846,24 @@ class GasWise:
         self._enum_names = {(e.find("./IdentifierContext").text or "")
                             for e in tree.iter("EnumDefinitionContext")
                             if e.find("./IdentifierContext") is not None}
+        # the first member of an enum is stored as zero
+        self._enum_zero = {"%s.%s" % (e.find("./IdentifierContext").text or "",
+                                      e.find("./EnumValueContext").text or "")
+                           for e in tree.iter("EnumDefinitionContext")
+                           if e.find("./IdentifierContext") is not None and
+                           e.find("./EnumValueContext") is not None}
 
         self._detect_non_payable_constructor(tree)
         self._detect_memory_to_calldata(tree)
         self._detect_expression_patterns(tree)
         self._detect_storage_packing(tree)
         return tree
+
+    # An operand that branches: a call other than an elementary type conversion, a division by
+    # a variable (checked for zero), a conditional or a short-circuit. Compilers without shift
+    # opcodes then cannot fold the exponentiation that implements a shift.
+    _JUMPS = re.compile(r"(?<![A-Za-z0-9_$])(?!(?:u?int\d*|bytes\d*|address|bool|payable)\()"
+                        r"[A-Za-z_$][A-Za-z0-9_$]*\(|[/%]\(*[A-Za-z_$]|\?|&&|\|\|")
 
     # -- semantic helpers (S1, S2) -------------------------------------------
 
@@ -1059,6 +1103,7 @@ class GasWise:
                                 features={"op": "mul" if op == "*" else "div",
                                           "checked": sem.checked_arithmetic(
                                               self.version_range, el),
+                                          "jumps": bool(self._JUMPS.search(t)),
                                           "in_loop": bool(el.xpath(
                                               "ancestor::ForStatementContext"
                                               "|ancestor::WhileStatementContext"

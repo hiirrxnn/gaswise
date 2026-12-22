@@ -11,9 +11,10 @@ rewritten finding:
                                           the measured saving;
   median error                            median absolute error per transaction, in gas.
 Packing is evaluated per contract: the deployment against the slots expected to be initialised
-together (also after removing the 200 gas per byte charged for the change in deployed code
-size, which the estimator does not model), and the calls against the first-write and recurring
-estimates. Deployment side effects of the other rewrites are reported separately.
+together less the estimated cost of the larger code, and the calls against the first-write and
+recurring estimates. The deployment side effect of the other rewrites (their change of the
+deployed code, which the estimator does not credit) is reported separately. Transactions that
+read the remaining gas are excluded: any saving changes what they compute.
 """
 
 import argparse
@@ -91,8 +92,14 @@ def summarise(run):
             recur[1] += d["recurring"] >= 1000 and best >= 1000
         c = compare(dep)
         c["slots"] = sum(d["slots"] for d in dep)
-        size = [dict(d, measured=d["measured"] - 200 * d.get("code_bytes", 0)) for d in dep]
-        c["storage_part"] = compare(size)
+        c["storage_only_ratio"] = round(sum(d["storage"] for d in dep) / c["measured"], 3) \
+            if c["measured"] else None
+        bytes_ = sorted(-d["code_bytes"] for d in dep)
+        c["code_bytes_added"] = {"median": st.median(bytes_), "q1": bytes_[len(bytes_) // 4],
+                                 "q3": bytes_[3 * len(bytes_) // 4],
+                                 "total_gas": 200 * sum(bytes_),
+                                 "estimated_gas": round(sum(d["code_cost"] for d in dep))} \
+            if dep else None
         c["first_write"] = {"expected": first[0], "observed": first[1], "unexpected": first[2]}
         c["recurring"] = {"expected": recur[0], "observed": recur[1]}
         pack[o] = c
@@ -114,8 +121,12 @@ def summarise(run):
     # behaviour: every pair of transactions, by the verdict of the rewrites involved
     beh = collections.defaultdict(collections.Counter)
     diffs = []
+    gas = [r for r in rows if r["status"] == "reads remaining gas"]
+    out["reads_remaining_gas"] = {
+        "transactions": len(gas), "different": sum(not r["same"] for r in gas),
+        "contracts": sorted({r["contract"] for r in gas})}
     for r in rows:
-        if r["status"] == "no trace":
+        if r["status"] in ("no trace", "reads remaining gas"):
             continue
         v = r.get("verdict") or "safe"
         if r["tx"] == "deployment" and r["pattern"] in (P2, P3, P4) and r["status"] == "ok":
@@ -149,9 +160,12 @@ def markdown(name, s):
                 100 * r["within10"], 100 * r["fixed_within10"], r["median_error"],
                 r["fixed_median_error"]))
     pk = s["patterns"][P6]
-    md += ["", "Packing after removing 200 gas per byte of changed code size: estimate / measured "
-           "%s (off), %s (on)." % (x(pk["off"]["storage_part"]["estimate_ratio"]),
-                                  x(pk["on"]["storage_part"]["estimate_ratio"])),
+    cb = pk["on"]["code_bytes_added"] or {}
+    md += ["", "Packing, code added by the optimizer: median %s bytes per contract (quartiles %s, "
+           "%s); %s gas in total, estimated %s. Without this term the estimate would be %s of "
+           "the measured saving (optimizer on)." % (
+               cb.get("median"), cb.get("q1"), cb.get("q3"), cb.get("total_gas"),
+               cb.get("estimated_gas"), x(pk["on"]["storage_only_ratio"])),
            "First write next to a set neighbour (optimizer off): expected in %(expected)d "
            "contracts, observed in %(observed)d of them and in %(unexpected)d others."
            % pk["off"]["first_write"],
@@ -168,6 +182,11 @@ def markdown(name, s):
         "%s rewrites: %d transactions, %d different" % (k, sum(v.values()),
                                                         v.get("different", 0))
         for k, v in sorted(s["behaviour"].items()))]
+    g = s["reads_remaining_gas"]
+    if g["transactions"]:
+        md.append("Excluded: %d transactions that read the remaining gas (%s), %d of them with a "
+                  "different result." % (g["transactions"], ", ".join(g["contracts"]),
+                                         g["different"]))
     for d in s["behaviour_differences"]:
         md.append("- %(contract)s, %(pattern)s, optimizer %(optimizer)s, %(tx)s: %(status)s "
                   "(verdict: %(verdict)s)" % d)

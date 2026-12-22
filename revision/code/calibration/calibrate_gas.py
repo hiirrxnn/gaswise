@@ -31,6 +31,7 @@ solc-<version> (official static builds from github.com/ethereum/solidity/release
 
 import itertools
 import json
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -126,7 +127,7 @@ def abi_word(n):
 
 
 ANVIL = os.environ.get("ANVIL", "/home/user/foundry/anvil")
-_nodes = {}
+_nodes, _procs = {}, []
 
 
 def _free_port():
@@ -144,6 +145,7 @@ def _node(fork):
                              "--gas-price", "0", "--code-size-limit", "100000",
                              "--silent"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     atexit.register(proc.terminate)
+    _procs.append(proc)
     url = "http://127.0.0.1:%d" % port
     for _ in range(200):
         try:
@@ -294,21 +296,26 @@ contract After  { %(d)s function run(uint256 n)%(p)s%(m)s returns (uint256) { ui
 """ % {"d": decl, "m": mut, "lb": loop_b, "la": loop_a, "p": pub}
 
 
-def P4_shift(version, op, checked):
-    """Per-operation cost of x*2 vs x<<1 and x/2 vs x>>1 inside an identical loop."""
+def P4_shift(version, op, checked, call=False):
+    """Per-operation cost of x*2 vs x<<1 and x/2 vs x>>1 inside an identical loop; `call`: the
+    operand is the result of an internal function, as in `add(x / z, z) / 2`."""
     if checked and vt(version) < (0, 8, 0):
         return None
+    helper = "function h(uint256 v) internal pure returns (uint256) { if (v > 9) " \
+        "{ return (v & 0xffff) + 1; } return v + 3; } " if call else ""
     if op == "mul":
         eb, ea = "x = x * 2 + c;", "x = (x << 1) + c;"
     else:
         eb, ea = "x = x / 2 + c;", "x = (x >> 1) + c;"
+    if call:
+        eb, ea = eb.replace("= x", "= h(x)"), ea.replace("(x ", "(h(x) ")
     wrap = (lambda s: s) if checked else (lambda s: uncheck(version, s))
     pub = " public" if vt(version) < (0, 5, 0) else " external"
     loop = "for (uint256 i = 0; i < n; ++i) { %s }"
     return hdr(version) + """
-contract Before { function run(uint256 n, uint256 x, uint256 c)%(p)s pure returns (uint256) { %(lb)s return x; } }
-contract After  { function run(uint256 n, uint256 x, uint256 c)%(p)s pure returns (uint256) { %(la)s return x; } }
-""" % {"p": pub, "lb": loop % wrap(eb), "la": loop % wrap(ea)}
+contract Before { %(h)sfunction run(uint256 n, uint256 x, uint256 c)%(p)s pure returns (uint256) { %(lb)s return x; } }
+contract After  { %(h)sfunction run(uint256 n, uint256 x, uint256 c)%(p)s pure returns (uint256) { %(la)s return x; } }
+""" % {"p": pub, "lb": loop % wrap(eb), "la": loop % wrap(ea), "h": helper}
 
 
 def P5_reset(version):
@@ -357,7 +364,33 @@ def sel(built, cname, sig_prefix):
     return [v for k, v in m.items() if k.startswith(sig_prefix + "(")][0]
 
 
-def measure_all():
+CODE_SITES = [0, 1, 2, 3, 4, 6, 8, 12]
+
+
+def code_size(version, opt):
+    """Bytes of deployed code that accesses to a packed bool add, compared with a bool alone in
+    its slot, for a grid of read and write sites (the compiler encodes the shift constant
+    differently depending on how often it occurs). Compilation only."""
+    pub = " public" if vt(version) < (0, 5, 0) else " external"
+    out = []
+    # Padding keeps every contract above 256 bytes, so that jump labels have the same width;
+    # the statement after each write keeps the optimizer from merging identical function ends.
+    pad = "function pad()%s pure returns (string%s) { return \"%s\"; } " % (
+        pub, mem(version), "x" * 400)
+    read = "function r%%d(uint256 x)%s { if (b) { s = x + %%d; } } " % pub
+    write = "function w%%d(bool x, uint256 y)%s { b = x; s = y + %%d; } " % pub
+    for r, w in itertools.product(CODE_SITES, CODE_SITES):
+        body = pad + "".join(read % (i, 7 * i * i + 1) for i in range(r)) + \
+            "".join(write % (i, 7 * i * i + 5) for i in range(w))
+        n = [len(compile_src(hdr(version) + "contract T { %s uint256 s; %s}" % (decl, body),
+                             version, opt)["T"]["runtime"]) // 2
+             for decl in ("address o; uint256 p; bool b;", "address o; bool b; uint256 p;")]
+        out.append({"reads": r, "writes": w, "solc": version, "optimizer": opt,
+                    "bytes_added": n[1] - n[0]})
+    return out
+
+
+def measure_all(configs):
     records = []
 
     def rec(pattern, scenario, unit, version, opt, fork, value, extra=None):
@@ -367,7 +400,7 @@ def measure_all():
             r.update(extra)
         records.append(r)
 
-    for version, opt in itertools.product(VERSIONS, (False, True)):
+    for version, opt in configs:
         forks = [f for f in FORKS if fork_ok(version, f)]
         print("solc %s optimizer=%s forks=%s" % (version, opt, ",".join(forks)), flush=True)
 
@@ -448,8 +481,10 @@ def measure_all():
                     {"fit_max_residual": round(max(s["Before"][2], s["After"][2]), 2)})
 
         # P4 ------------------------------------------------------------------
-        for op, checked in (("mul", False), ("mul", True), ("div", False), ("div", True)):
-            src = P4_shift(version, op, checked)
+        for op, checked, call in (("mul", False, False), ("mul", True, False),
+                                  ("div", False, False), ("div", True, False),
+                                  ("mul", False, True), ("div", False, True)):
+            src = P4_shift(version, op, checked, call)
             if src is None:
                 continue
             # Compilers before 0.5.5 target Byzantium by default, which has no SHL/SHR opcode,
@@ -468,7 +503,8 @@ def measure_all():
                         s[c] = slope(pts)
                     rec("potential_bitshift_optimization",
                         "%s, %s" % ("x*2 -> x<<1" if op == "mul" else "x/2 -> x>>1",
-                                    "checked" if checked else "unchecked/wrapping"),
+                                    "checked" if checked else "unchecked/wrapping" +
+                                    (", operand computed by a call" if call else "")),
                         "per executed operation", version, opt, fork,
                         s["Before"][0] - s["After"][0],
                         {"evm_target": evm_v or default_evm_version(version) + " (default)"})
@@ -525,10 +561,26 @@ def measure_all():
     return records
 
 
+def _one(config):
+    try:
+        return measure_all([config]), code_size(*config)
+    finally:
+        while _procs:                                   # pool workers skip atexit handlers
+            p = _procs.pop()
+            p.kill()
+            p.wait()
+        _nodes.clear()
+
+
 def main():
-    recs = measure_all()
+    configs = list(itertools.product(VERSIONS, (False, True)))
+    with multiprocessing.Pool(4) as pool:
+        got = pool.map(_one, configs, chunksize=1)
+    recs = [r for a, _ in got for r in a]
     (HERE / "calibration.json").write_text(json.dumps(recs, indent=1))
-    print("%d records -> calibration.json" % len(recs))
+    size = [r for _, b in got for r in b]
+    (HERE / "code_size.json").write_text(json.dumps(size, indent=1))
+    print("%d records -> calibration.json, %d -> code_size.json" % (len(recs), len(size)))
 
 
 if __name__ == "__main__":
