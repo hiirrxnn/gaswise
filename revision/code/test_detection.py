@@ -382,6 +382,22 @@ case(
 )
 
 case(
+    "R1: public virtual/override functions are conditional, external ones are not",
+    """
+    pragma solidity ^0.8.20;
+    contract A {
+        function p(bytes memory d) public pure virtual returns (uint256) { return d.length; }
+        function o(uint256[] memory xs) public pure virtual override(B) returns (uint256) { return xs.length; }
+        function e(bytes memory d) external pure virtual returns (uint256) { return d.length; }
+    }
+    """,
+    {"inefficient_memory_usage": 3, "inefficient_memory_usage_conditional": 2},
+    "solc >= 0.8.14 requires the same data location along the override chain of a non-external "
+    "function, so changing one definition does not compile; external overrides may differ. The "
+    "submitted rule missed both keywords because the grammar parses them as modifier invocations.",
+)
+
+case(
     "R1: parameter passed on to another call is conditional",
     """
     pragma solidity ^0.8.0;

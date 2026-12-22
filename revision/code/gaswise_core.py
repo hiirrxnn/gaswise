@@ -25,6 +25,7 @@ Changes from the earlier implementation (main5.py), each pinned by a case in tes
   F7  printed and computed savings use the same constants.
 """
 
+import collections
 import os
 import re
 import hashlib
@@ -157,6 +158,22 @@ def is_power_of_two(tok):
     except (ValueError, TypeError):
         return False
     return n >= 2 and (n & (n - 1)) == 0
+
+
+def _virtual_or_override(mods):
+    """True if a function's modifier list declares `virtual` or `override`. The grammar parses
+    both as modifier invocations (`override(A, B)` with arguments), not as keyword tokens."""
+    if mods is None:
+        return False
+    if {"virtual", "override"} & set((mods.get("tokens") or "").split()):
+        return True
+    if mods.find("./OverrideSpecifierContext") is not None:
+        return True
+    for inv in mods.findall("./ModifierInvocationContext"):
+        ident = inv.find("./IdentifierContext")
+        if ident is not None and (ident.text or "") in ("virtual", "override"):
+            return True
+    return False
 
 
 class GasWise:
@@ -314,11 +331,18 @@ class GasWise:
                             app = sem.CONDITIONAL
                             why.append("the public function is also called internally; internal "
                                        "callers passing memory would no longer compile")
-                    if "virtual" in mtoks or (mods is not None and
-                                              mods.find("./OverrideSpecifierContext") is not None):
+                    if not is_external and _virtual_or_override(mods):
+                        # R1 (found by the GaSaver comparison): the grammar parses `virtual`
+                        # and `override(...)` as modifier invocations, so the submitted check
+                        # never fired. From solc 0.8.14, a public function and every
+                        # non-external definition it overrides or that overrides it must use the
+                        # same data location ("Data locations of parameters have to be the same
+                        # when overriding non-external functions"), so the rewrite has to change
+                        # all of them together. External functions may differ and stay SAFE.
                         app = sem.CONDITIONAL
-                        why.append("the function is virtual/override, so its signature is shared "
-                                   "with other definitions")
+                        why.append("the public function is virtual/override; from solc 0.8.14 "
+                                   "every non-external definition in its override chain must "
+                                   "use the same data location")
                     if pname and sem.parameter_passed_on(btext, pname):
                         app = sem.CONDITIONAL
                         why.append("the parameter is passed to another call; if the callee takes "
@@ -334,11 +358,34 @@ class GasWise:
                              "reference-type parameter of an %s function uses memory where "
                              "calldata would do" % ("external" if is_external else "public"),
                              app, "; ".join(why),
-                             features={"kind": "bytes" if ttext in ("bytes", "string")
-                                       else "array/struct",
-                                       "reads_elements": bool(pname and re.search(
-                                           r"(?<![A-Za-z0-9_$.])" + re.escape(pname) +
-                                           r"(\[|\.(?!length))", btext))})
+                             features=self._calldata_context(ttext, pname, btext))
+
+    def _calldata_context(self, ttext, pname, btext):
+        """Facts that change what the calldata rewrite saves: the kind of data, how many times
+        the source reads an element, and whether a byte string is copied to storage. Reading
+        an element from calldata costs more than from memory when the compiler validates it on
+        every read ("validated": address, bool, enums, contracts, narrow integers and bytesN);
+        elements that are themselves strings, arrays or structs are "nested"."""
+        if ttext in ("bytes", "string"):
+            kind = "bytes"
+        else:
+            base = re.sub(r"\[[^\]]*\]$", "", ttext)
+            name = base.split(".")[-1]
+            if base == ttext or re.match(r"^(u?int(256)?|bytes32)$", base):
+                kind = "words"                                  # word array, or a struct
+            elif re.match(r"^(u?int\d+|bytes\d+|bool|address(payable)?)$", base) or \
+                    name in self._enum_names or name in self.index:
+                kind = "validated"
+            else:
+                kind = "nested"
+        use = r"(?<![A-Za-z0-9_$.])" + re.escape(pname) if pname else None
+        reads = len(re.findall(use + r"(?:\[|\.(?!length\b))", btext)) if use else 0
+        stored = bool(use and kind == "bytes" and re.search(
+            r"(?<![=<>!+\-*/%|&^])=" + use[len("(?<![A-Za-z0-9_$.])"):] + r";", btext) and
+            not re.search(r"(memory|storage|calldata)[A-Za-z_$][A-Za-z0-9_$]*=" +
+                          re.escape(pname) + ";", btext))
+        return {"kind": kind, "reads_elements": reads > 0, "element_reads": reads,
+                "stored": stored}
 
     # -- pattern 3: post increment ------------------------------------------
 
@@ -519,119 +566,133 @@ class GasWise:
         return big + len(bins)
 
     @staticmethod
-    def _residual(prefix_sizes):
-        used = 0
-        for sz in prefix_sizes:
-            if sz >= 32:
-                used = 32
-            elif sz > 32 - used:
-                used = sz
+    def _layout(sizes):
+        """Slot index of every variable under solc's sequential layout, and the free bytes left
+        in the last slot."""
+        slots, slot, used = [], -1, 32
+        for sz in sizes:
+            if sz >= 32 or sz > 32 - used:
+                slot, used = slot + 1, min(sz, 32)
             else:
                 used += sz
-        return 32 - used if 0 < used < 32 else 0
+            slots.append(slot)
+        return slots, 32 - used
 
-    @staticmethod
-    def _current_slots(variables, prefix_sizes):
-        """name -> slot index (relative) under solc's sequential layout."""
-        slot, used = 0, 0
-        for sz in prefix_sizes:
-            if sz >= 32:
-                slot, used = slot + (1 if used else 0) + 1, 0
-            elif sz > 32 - used:
-                slot, used = slot + 1, sz
-            else:
-                used += sz
-        out = {}
-        for v in variables:
-            sz = v["size"]
-            if sz >= 32:
-                if used:
-                    slot, used = slot + 1, 0
-                out[v["name"]] = slot
-                slot += 1
-            elif sz > 32 - used:
-                slot, used = slot + 1, sz
-                out[v["name"]] = slot
-            else:
-                out[v["name"]] = slot
-                used += sz
-        return out
+    _ZERO_VALUE = re.compile(r"^(0|0x0+|false|\"\"|''|address\((0|0x0+)\)|payable\(0\))$")
 
-    @staticmethod
-    def _ffd_groups(variables, residual):
-        """Groups of variable names that share a slot after first-fit-decreasing repacking."""
-        bins = []          # [free_bytes, [names]]
-        if residual:
-            bins.append([residual, []])
+    def _slot_contexts(self, contract, variables, inherited):
+        """One feature dict per slot that the repacking saves: which executions benefit.
+
+        Every variable gets its slot under the present layout and its slot under the repacked
+        one (first-fit decreasing, own variables only; inherited variables stay where they are,
+        but the first own variables may join the last inherited slot, next to Ownable's _owner
+        for example). A set of variables that some execution touches together costs one storage
+        access per distinct slot, so the saving is the difference of the two slot counts:
+          co_written_init  slots first written at deployment, by a constructor, an initializer
+                           or an initial value in a declaration;
+          co_set_apart     slots first written later, by an ordinary function: after repacking,
+                           a variable set later finds a neighbour that already holds a value
+                           (nonzero -> nonzero instead of zero -> nonzero);
+          co_written       slots written by one ordinary function (largest saving of any);
+          co_read          slots accessed by one function (largest saving of any);
+          cleared          a variable that gains a neighbour is reset to zero by an ordinary
+                           function: the slot stays nonzero, so the refund is lost.
+        Contexts are assigned to the saved slots one by one, the most valuable first.
+        """
+        allv = inherited + variables
+        slots, _ = self._layout([v["size"] for v in allv])
+        _, residual = self._layout([v["size"] for v in inherited]) if inherited else ([], 0)
+        for v, sl in zip(allv, slots):
+            v["slot"] = v["bin"] = sl
+        bins = [[residual, inherited[-1]["slot"]]] if residual else []
         for v in sorted((v for v in variables if v["size"] < 32), key=lambda v: -v["size"]):
             for b in bins:
                 if b[0] >= v["size"]:
                     b[0] -= v["size"]
-                    b[1].append(v["name"])
+                    v["bin"] = b[1]
                     break
             else:
-                bins.append([32 - v["size"], [v["name"]]])
-        return [b[1] for b in bins if len(b[1]) >= 2]
-
-    def _co_access(self, contract, variables, prefix_sizes):
-        """Which execution contexts would actually benefit from the repacking.
-
-        A slot is saved at run time only when one transaction touches two variables that the
-        repacking places in the same slot but that currently sit in different slots. For each
-        function/constructor/modifier we collect the state variables it writes and reads
-        (by name, on the whitespace-free text) and report whether such a pair is
-          - written in a constructor or initializer (zero -> nonzero: the 20,000-gas case),
-          - written together elsewhere (nonzero -> nonzero updates),
-          - read together.
-        """
-        groups = self._ffd_groups(variables, self._residual(prefix_sizes))
-        cur = self._current_slots(variables, prefix_sizes)
-        pairs = []
-        for g in groups:
-            for i in range(len(g)):
-                for j in range(i + 1, len(g)):
-                    if cur.get(g[i]) != cur.get(g[j]):
-                        pairs.append((g[i], g[j]))
-        feats = {"co_written_init": False, "co_written": False, "co_read": False,
-                 "pairs": len(pairs)}
-        if not pairs:
-            return feats
-        names = {n for p in pairs for n in p}
-        callables = contract.xpath(
-            "./ContractPartContext/FunctionDefinitionContext"
-            "|./ContractPartContext/ConstructorDefinitionContext"
-            "|./ContractPartContext/ModifierDefinitionContext")
-        cname = (contract.find("./IdentifierContext").text or "") \
-            if contract.find("./IdentifierContext") is not None else ""
-        for fn in callables:
-            body = fn.find("./BlockContext")
-            text = (body.text or "") if body is not None else ""
-            if not text:
-                continue
-            locals_ = self._local_names_of(fn)
-            written, read = set(), set()
-            for n in names:
-                if n in locals_:
+                bins.append([32 - v["size"], "new %d" % len(bins)])
+                v["bin"] = bins[-1][1]
+        # variables filling a slot of their own keep it and cancel out of every difference
+        small = [v for v in variables if v["size"] < 32] + [
+            v for v in inherited if residual and v["size"] < 32 and
+            v["slot"] == inherited[-1]["slot"]]
+        saved = lambda vs: len({v["slot"] for v in vs}) - len({v["bin"] for v in vs})  # noqa: E731
+        total = saved(small)
+        if total <= 0:
+            return []
+        chain = [contract] + sem.linearized_bases(contract, self.index)[::-1]
+        callables, bodies = [], {}
+        for c in chain:
+            for fn in c.xpath("./ContractPartContext/FunctionDefinitionContext"
+                              "|./ContractPartContext/ConstructorDefinitionContext"
+                              "|./ContractPartContext/ModifierDefinitionContext"):
+                body = fn.find("./BlockContext")
+                text = (body.text or "") if body is not None else ""
+                if not text:
                     continue
-                pat = r"(?<![A-Za-z0-9_$.])" + re.escape(n) + r"(?![A-Za-z0-9_$])"
-                if not re.search(pat, text):
-                    continue
-                read.add(n)
-                if re.search(pat + r"(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*"
-                             r"(?:=(?!=)|\+=|-=|\*=|/=|\|=|&=|\+\+|--)", text) or \
-                        re.search(r"(?:\+\+|--|delete)" + pat, text):
-                    written.add(n)
-            fid = fn.find("./IdentifierContext")
-            mods = fn.find("./ModifierListContext")
-            is_init = fn.tag == "ConstructorDefinitionContext" or \
-                (fid is not None and fid.text in (cname, "initialize")) or \
-                (mods is not None and re.search(r"(^|[^A-Za-z])initializer", mods.text or ""))
-            for a, b in pairs:
-                if a in written and b in written:
-                    feats["co_written_init" if is_init else "co_written"] = True
-                if a in read and b in read:
-                    feats["co_read"] = True
-        return feats
+                fid = fn.find("./IdentifierContext")
+                name = (fid.text or "") if fid is not None else ""
+                cid = c.find("./IdentifierContext")
+                mods = fn.find("./ModifierListContext")
+                init = fn.tag == "ConstructorDefinitionContext" or \
+                    name == ((cid.text or "") if cid is not None else "") or \
+                    name == "initialize" or (mods is not None and bool(
+                        re.search(r"(^|[^A-Za-z])initializer", mods.text or "")))
+                rec = {"text": text, "init": init, "name": name, "contract": c,
+                       "locals": self._local_names_of(fn)}
+                callables.append(rec)
+                bodies.setdefault(name, rec)       # most derived definition
+        for rec in [r for r in callables if r["init"]]:
+            # internal functions called by a constructor or initializer also run at deployment
+            for callee in set(re.findall(r"(?<![A-Za-z0-9_$.])([A-Za-z_$][A-Za-z0-9_$]*)\(",
+                                         rec["text"])):
+                if callee in bodies and not bodies[callee]["init"]:
+                    callables.append(dict(bodies[callee], init=True))
+
+        def uses(rec, name):
+            """(accessed, set to a value other than zero, set to zero) in one callable."""
+            if name in rec["locals"]:
+                return False, False, False
+            pat = r"(?<![A-Za-z0-9_$.])" + re.escape(name) + r"(?![A-Za-z0-9_$])"
+            if not re.search(pat, rec["text"]):
+                return False, False, False
+            member = r"(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*"
+            rhs = re.findall(pat + member + r"=(?!=)([^;]*)", rec["text"])
+            zero = [bool(self._ZERO_VALUE.match(x)) for x in rhs]
+            other = re.search(pat + member + r"(?:[+*/|&^-]=|\+\+|--)", rec["text"]) or \
+                re.search(r"(?:\+\+|--)" + pat, rec["text"])
+            deleted = re.search(r"delete" + pat, rec["text"])
+            return True, bool(other) or (bool(rhs) and not all(zero)), \
+                any(zero) or bool(deleted)
+
+        own = [r for r in callables if r["contract"] is contract or r["init"]]
+        joined = collections.defaultdict(set)
+        for v in small:
+            joined[v["bin"]].add(v["slot"])
+        at_init, later, cleared = [], [], False
+        touched, written = collections.defaultdict(list), collections.defaultdict(list)
+        for v in small:
+            got = [(r, uses(r, v["name"])) for r in own]
+            if v.get("initial_nonzero") or any(u[1] for r, u in got if r["init"]):
+                at_init.append(v)
+            elif any(u[1] for r, u in got if not r["init"]):
+                later.append(v)
+            cleared = cleared or (len(joined[v["bin"]]) > 1 and
+                                  any(u[2] for r, u in got if not r["init"]))
+            for r, u in got:
+                if u[0] and not r["init"]:
+                    touched[r["text"]].append(v)
+                    if u[1] or u[2]:
+                        written[r["text"]].append(v)
+        init = max(saved(at_init), 0)
+        apart = max(saved(at_init + later) - saved(at_init), 0)
+        both = max([saved(vs) for vs in written.values()] or [0])
+        read = max([saved(vs) for vs in touched.values()] or [0])
+        return [{"co_written_init": j < init, "co_set_apart": init <= j < init + apart,
+                 "co_written": j < both, "co_read": j < read, "cleared": cleared}
+                for j in range(total)]
 
     @staticmethod
     def _local_names_of(fn):
@@ -678,8 +739,10 @@ class GasWise:
                 tname, size = "contract", 20
             else:
                 tname, size = "reference", 32
-            out.append({"name": name_node.text, "type": tname,
-                        "size": size, "line": var.sourceline})
+            init = var.find("./ExpressionContext")
+            out.append({"name": name_node.text, "type": tname, "size": size,
+                        "line": var.sourceline, "initial_nonzero": init is not None and
+                        not self._ZERO_VALUE.match(init.text or "")})
         return out
 
     def _detect_storage_packing(self, tree):
@@ -704,9 +767,10 @@ class GasWise:
             variables = self._storage_vars(contract)
             if len(variables) < 2:
                 continue
-            inherited = []
+            inherited_vars = []
             for base in sem.linearized_bases(contract, self.index):
-                inherited += [v["size"] for v in self._storage_vars(base)]
+                inherited_vars += self._storage_vars(base)
+            inherited = [v["size"] for v in inherited_vars]
 
             sizes = [v["size"] for v in variables]
             current = self._pack(inherited + sizes) - self._pack(inherited)
@@ -717,16 +781,17 @@ class GasWise:
 
             reasons = sem.layout_sensitivity(contract, self.index)
             app = sem.CONDITIONAL if reasons else sem.SAFE
-            feats = self._co_access(contract, variables, inherited)
+            feats = self._slot_contexts(contract, variables, inherited_vars)
             packable = [v for v in variables if v["size"] < 32]
             line = packable[0]["line"] if packable else variables[0]["line"]
-            for _ in range(saveable):
+            for j in range(saveable):
                 self._record("inefficient_storage_slots", line,
                              "state variables of contract %s (%d slots -> %d)"
                              % (contract_name, current, optimal),
                              contract_name,
                              "reorder state variables to pack into fewer slots",
-                             app, "; ".join(reasons), features=feats)
+                             app, "; ".join(reasons),
+                             features=feats[j] if j < len(feats) else {})
 
     # -- driver ---------------------------------------------------------------
 
@@ -956,6 +1021,10 @@ class GasWise:
                     self._record("post_increment", el.sourceline, t, self._contract_of(el),
                                  "use pre-increment (++i) instead of post-increment (i++)",
                                  features={"counter": "storage" if storage else "local",
+                                           "position": "loop update" if parent.tag ==
+                                           "ForStatementContext" else "statement",
+                                           "checked": sem.checked_arithmetic(
+                                               self.version_range, el),
                                            "in_loop": in_loop})
                 continue
 

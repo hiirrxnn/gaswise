@@ -5,6 +5,10 @@ Reads detections.csv written by run_corpus.py and, for every detection, looks up
 saving for its own context (estimator.py), under optimizer off and on. Writes
 estimates.csv (one row per detection) and estimates_summary.json / .md (per pattern).
 
+One-time savings (per deployment, or when a variable is first set) and recurring savings (every
+execution) are summed separately: a contract is deployed once but called many times, so one
+total would hide which kind it is made of.
+
     python3 estimate_corpus.py --run OUTDIR [--fork CANCUN] [--loop-iterations 1]
                                [--calldata-words 1]
 """
@@ -49,6 +53,7 @@ def main():
             tag = "on" if opt else "off"
             row.update({"est_%s" % tag: e["value"], "low_%s" % tag: e["low"],
                         "high_%s" % tag: e["high"], "scenario_%s" % tag: e["scenario"],
+                        "once_%s" % tag: e["one_time"], "recurring_%s" % tag: e["recurring"],
                         "unit": e["unit"]})
         out.append(row)
     with open(os.path.join(a.run, "estimates.csv"), "w", newline="") as fh:
@@ -87,6 +92,11 @@ def main():
              "positive_off": sum(1 for x in off if x > 0),
              "positive_on": sum(1 for x in on if x > 0),
              "scenarios_off": {}}
+        for part in ("once", "recurring"):
+            for tag in ("off", "on"):
+                vals = [float(r["%s_%s" % (part, tag)]) for r in xs]
+                s["%s_sum_%s" % (part, tag)] = sum(vals)
+                s["%s_median_%s" % (part, tag)] = statistics.median(vals)
         for r in xs:
             s["scenarios_off"][r["scenario_off"]] = s["scenarios_off"].get(r["scenario_off"], 0) + 1
         summary[key] = s
@@ -103,6 +113,10 @@ def main():
         tot[name] = {"fixed": sum(PATTERN_SAVINGS[r["pattern"]] for r in xs),
                      "off": sum(float(r["est_off"]) for r in xs),
                      "on": sum(float(r["est_on"]) for r in xs)}
+        for part in ("once", "recurring"):
+            for tag in ("off", "on"):
+                tot[name]["%s_%s" % (part, tag)] = sum(
+                    float(r["%s_%s" % (part, tag)]) for r in xs)
     md += ["", "| Pattern | Share of potential saving: fixed constants | context-aware, off | "
            "context-aware, on |", "|---|---|---|---|"]
     for p in PATTERN_NAMES:
@@ -121,6 +135,19 @@ def main():
     md.append("| Informational, not counted: %s | %.0f | %.0f | %.0f |" % (
         ", ".join(DISPLAY_NAMES[p] for p in sorted(INFORMATIONAL_PATTERNS)),
         tot["informational"]["fixed"], tot["informational"]["off"], tot["informational"]["on"]))
+    md += ["", "| Pattern | One-time saving, median and total (off / on) | "
+           "Recurring saving per execution, median and total (off / on) |", "|---|---|---|"]
+    for p in PATTERN_NAMES:
+        s = summary.get(p) or {}
+        if not s.get("instances"):
+            continue
+        md.append("| %s%s | %g / %g; %.0f / %.0f | %g / %g; %.0f / %.0f |" % (
+            (DISPLAY_NAMES[p], " (informational)" if p in INFORMATIONAL_PATTERNS else "") +
+            tuple(s["%s_%s_%s" % (part, what, tag)] for part in ("once", "recurring")
+                  for what in ("median", "sum") for tag in ("off", "on"))))
+    t = tot["potential"]
+    md.append("| **Potential, total** | %.0f / %.0f | %.0f / %.0f |" % (
+        t["once_off"], t["once_on"], t["recurring_off"], t["recurring_on"]))
     summary["_totals"] = tot
     summary["_context"] = {"fork": a.fork, "loop_iterations": a.loop_iterations,
                            "calldata_words": a.calldata_words}

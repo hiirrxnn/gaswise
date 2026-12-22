@@ -243,20 +243,24 @@ def P2_calldata(version, kind):
         # Before 0.6.9 external parameters MUST be calldata (0.5.0-0.6.8) or are implicitly so
         # (< 0.5.0): an external `memory` parameter does not compile, so there is no "before".
         return None
-    t = {"bytes": "bytes", "uint[]": "uint256[]"}[kind]
-    body_len = "return d.length;"
-    body_sum = ("uint256 s; for (uint256 i = 0; i < d.length; ++i) { s += uint256(%s); } return s;"
-                % ("uint8(d[i])" if kind == "bytes" else "d[i]"))
-    src = hdr(version) + """
-contract Before {
-    function len(%(t)s memory d) external pure returns (uint256) { %(bl)s }
-    function sum(%(t)s memory d) external pure returns (uint256) { %(bs)s }
-}
-contract After {
-    function len(%(t)s calldata d) external pure returns (uint256) { %(bl)s }
-    function sum(%(t)s calldata d) external pure returns (uint256) { %(bs)s }
-}
-""" % {"t": t, "bl": body_len, "bs": body_sum}
+    # address[] stands for the element types the compiler validates on every calldata read
+    # (address, bool, enums, contracts, integers and bytesN narrower than a word)
+    t = {"bytes": "bytes", "uint[]": "uint256[]", "address[]": "address[]"}[kind]
+    elem = {"bytes": "uint256(uint8(d[i]))", "uint[]": "uint256(d[i])",
+            "address[]": "uint256(uint160(d[i]))"}[kind]
+    loop = "uint256 s; for (uint256 i = 0; i < d.length; ++i) { s += %s; } return s;"
+    fns = [("len", "return d.length;", " pure returns (uint256)"),
+           ("sum", loop % elem, " pure returns (uint256)")]
+    if kind == "bytes":
+        fns.append(("store", "st = d;", ""))
+    else:
+        fns.append(("twice", loop % (elem + " + " + elem), " pure returns (uint256)"))
+    src = hdr(version)
+    for cname, loc in (("Before", "memory"), ("After", "calldata")):
+        src += "contract %s {\n%s" % (cname, "    bytes st;\n" if kind == "bytes" else "")
+        for name, body, mut in fns:
+            src += "    function %s(%s %s d) external%s { %s }\n" % (name, t, loc, mut, body)
+        src += "}\n"
     return src
 
 
@@ -265,6 +269,20 @@ def P3_postinc(version, where):
         loop_b = "for (uint256 i = 0; i < n; i++) { %s }" % uncheck(version, "s += 1;")
         loop_a = "for (uint256 i = 0; i < n; ++i) { %s }" % uncheck(version, "s += 1;")
         decl, mut = "", " pure"
+    elif where == "statement":
+        # e.g. `digits++;` in a loop body: the compiler keeps the overflow check there
+        loop_b = "uint256 c; for (uint256 i = 0; i < n; ++i) { c++; %s }" % uncheck(version, "s += c;")
+        loop_a = "uint256 c; for (uint256 i = 0; i < n; ++i) { ++c; %s }" % uncheck(version, "s += c;")
+        decl, mut = "", " pure"
+    elif where.startswith("unchecked"):
+        # `unchecked { c++; }`, e.g. the owner search of ERC721A: no overflow check to begin with
+        if vt(version) < (0, 8, 0):
+            return None                          # every increment wraps: same as the cases above
+        var = "c" if where == "unchecked local" else "i"
+        init = "uint256 c; " if var == "c" else ""
+        loop_b = init + "for (uint256 j = 0; j < n; ++j) { unchecked { %s++; s += 1; } }" % var
+        loop_a = init + "for (uint256 j = 0; j < n; ++j) { unchecked { ++%s; s += 1; } }" % var
+        decl, mut = ("", " pure") if var == "c" else ("uint256 public i;", "")
     else:
         loop_b = "for (i = 0; i < n; i++) { %s }" % uncheck(version, "s += 1;")
         loop_a = "for (i = 0; i < n; ++i) { %s }" % uncheck(version, "s += 1;")
@@ -320,6 +338,7 @@ def P6_packing(version):
     function initBoth(uint128 x, uint128 y)%(p)s { a = x; c = y; }
     function updBoth(uint128 x, uint128 y)%(p)s { a = x; c = y; }
     function updOne(uint128 x)%(p)s { a = x; }
+    function setC(uint128 y)%(p)s { c = y; }
     function readBoth()%(p)s view returns (uint256) { return uint256(a) + uint256(c); }
     function setB(uint256 x)%(p)s { b = x; }
 """
@@ -369,7 +388,7 @@ def measure_all():
                 version, opt, fork, g["DerivedBefore"] - g["DerivedAfterBase"])
 
         # P2 ------------------------------------------------------------------
-        for kind in ("bytes", "uint[]"):
+        for kind in ("bytes", "uint[]", "address[]"):
             src = P2_calldata(version, kind)
             if src is None:
                 continue
@@ -377,7 +396,7 @@ def measure_all():
             for fork in forks:
                 ch = Chain(fork)
                 addr = {c: ch.deploy(b[c]["bytecode"])[0] for c in ("Before", "After")}
-                for fn in ("len", "sum"):
+                for fn in ("len", "sum", "store" if kind == "bytes" else "twice"):
                     pts = {}
                     for c in ("Before", "After"):
                         s = sel(b, c, fn)
@@ -388,20 +407,31 @@ def measure_all():
                             else:
                                 payload = abi_word(32) + abi_word(words) + \
                                     "".join(abi_word(i + 1) for i in range(words))
+                            if fn == "store":      # overwrite a value of the same length
+                                ch.call(addr[c], s + abi_word(32) + abi_word(32 * words) +
+                                        "22" * (32 * words))
                             series.append((words, ch.call(addr[c], s + payload)))
                         pts[c] = series
                     diffs = [(w, gb - ga) for (w, gb), (_, ga) in zip(pts["Before"], pts["After"])]
                     per_word, fixed, resid = slope(diffs)
                     rec("inefficient_memory_usage", "%s param, function %s" %
-                        (kind, "reads length only" if fn == "len" else "reads every element"),
+                        (kind, {"len": "reads length only", "sum": "reads every element",
+                                "twice": "reads every element twice",
+                                "store": "copies it to storage"}[fn]),
                         "per call: fixed + per 32-byte word", version, opt, fork,
                         diffs[0][1], {"fixed": round(fixed, 2), "per_word": round(per_word, 2),
                                       "fit_max_residual": round(resid, 2),
                                       "at_1_word": diffs[0][1], "at_32_words": diffs[-1][1]})
 
         # P3 ------------------------------------------------------------------
-        for where in ("local", "storage"):
-            b = compile_src(P3_postinc(version, where), version, opt)
+        p3_names = {"statement": "local counter, separate statement",
+                    "unchecked local": "local counter, unchecked",
+                    "unchecked storage": "storage counter, unchecked"}
+        for where in ("local", "statement", "storage", "unchecked local", "unchecked storage"):
+            src = P3_postinc(version, where)
+            if src is None:
+                continue
+            b = compile_src(src, version, opt)
             for fork in forks:
                 ch = Chain(fork)
                 s = {}
@@ -412,7 +442,8 @@ def measure_all():
                         ch.call(addr, sel(b, c, "run") + abi_word(1))   # counter now nonzero
                         pts.append((n, ch.call(addr, sel(b, c, "run") + abi_word(n))))
                     s[c] = slope(pts)
-                rec("post_increment", "%s loop counter" % where, "per loop iteration", version,
+                rec("post_increment", p3_names.get(where, "%s loop counter" % where),
+                    "per loop iteration", version,
                     opt, fork, s["Before"][0] - s["After"][0],
                     {"fit_max_residual": round(max(s["Before"][2], s["After"][2]), 2)})
 
@@ -463,6 +494,7 @@ def measure_all():
                     g["Before"] - g["After"])
 
         # P6 ------------------------------------------------------------------
+        # (gas_used is net of the refund that clearing earns)
         b = compile_src(P6_packing(version), version, opt)
         for fork in forks:
             for scen, calls in (
@@ -471,6 +503,12 @@ def measure_all():
                 ("update both (nonzero->nonzero)", [("initBoth", [5, 6]), ("updBoth", [7, 8])]),
                 ("update one variable only", [("initBoth", [5, 6]), ("updOne", [9])]),
                 ("read both", [("initBoth", [5, 6]), ("readBoth", [])]),
+                # found by the validation on real contracts (exp7): one variable is set long
+                # after its slot neighbour, e.g. openTrading() next to an owner address
+                ("first write of one variable, neighbour already set (zero->nonzero)",
+                 [("updOne", [5]), ("setC", [6])]),
+                ("clear one variable, neighbour stays set (nonzero->zero)",
+                 [("initBoth", [5, 6]), ("setC", [0])]),
             ):
                 g = {}
                 for c in ("Before", "After"):

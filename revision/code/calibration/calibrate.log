@@ -12,4 +12,8 @@ solc 0.8.26 optimizer=False forks=CANCUN,PRAGUE
 solc 0.8.26 optimizer=True forks=CANCUN,PRAGUE
 solc 0.8.30 optimizer=False forks=PRAGUE
 solc 0.8.30 optimizer=True forks=PRAGUE
-900 records -> calibration.json
+1240 records -> calibration.json
+
+real	3m37.396s
+user	3m19.030s
+sys	0m4.594s

@@ -9,15 +9,20 @@ for the execution context that applies to it:
                      user), the optimizer setting, and the EVM revision (hard fork);
   static context     facts GasWise extracts from the source for each detection: local vs
                      storage loop counter, checked vs unchecked arithmetic, whether a cleared
-                     slot is already accessed in the same function (warm vs cold), whether a
-                     calldata parameter is only measured or iterated, whether the variables a
-                     repacking would co-locate are written or read together, and where;
+                     slot is already accessed in the same function (warm vs cold), the element
+                     type of a calldata parameter and how often its elements are read, whether
+                     the variables a repacking would co-locate are set at deployment, set later,
+                     or written or read together;
   dynamic context    quantities no static analysis can know, exposed as parameters with
                      documented defaults: loop trip count and calldata size.
 
 Every estimate carries a unit (per deployment / per call / per loop iteration / per executed
 operation / per transaction) and a [low, high] range over the contexts the static analysis could
 not decide, instead of a single number. Estimates in different units are never summed.
+
+Two components are kept apart: `one_time` (earned once per deployment, or once when a variable is
+first set) and `recurring` (earned by every execution). `value` is the larger of the two: the
+largest saving of a single transaction.
 """
 
 import json
@@ -43,7 +48,7 @@ def _bucket(v):
         return "0.6.12"
     if v < (0, 8, 0):
         return "0.7.6"
-    if v < (0, 8, 26):
+    if v < (0, 8, 22):       # from 0.8.22 the overflow check of a loop counter is removed
         return "0.8.20"
     if v < (0, 8, 30):
         return "0.8.26"
@@ -109,6 +114,10 @@ class Estimator:
         res = [self._estimate_one(det, v, optimizer, fork, loop_iterations, calldata_words,
                                   has_bases) for v in vs]
         out = dict(res[-1])
+        # packing states both components; elsewhere the unit decides
+        once = out["unit"] == "gas per deployment"
+        out.setdefault("one_time", out["value"] if once else 0)
+        out.setdefault("recurring", 0 if once else out["value"])
         out["low"] = min(r["low"] for r in res)
         out["high"] = max(r["high"] for r in res)
         out["solc"] = vs[-1]
@@ -130,19 +139,40 @@ class Estimator:
             return dict(value=x, low=x, high=x, unit="gas per deployment", scenario=sc)
 
         if p == "inefficient_memory_usage":
-            kind = "bytes" if f.get("kind") == "bytes" else "uint[]"
-            reads = "reads every element" if f.get("reads_elements") else "reads length only"
-            sc = "%s param, function %s" % (kind, reads)
-            r = self._value(p, sc, v, o, fork)
-            x = r["fixed"] + r["per_word"] * calldata_words
-            lo = r["fixed"] + r["per_word"] * 1
-            hi = r["fixed"] + r["per_word"] * 32
+            kind = {"bytes": "bytes", "validated": "address[]"}.get(f.get("kind"), "uint[]")
+            k = max(int(f.get("element_reads") or 0), 1 if f.get("reads_elements") else 0)
+            what = "reads every element" if k else "reads length only"
+            if kind == "bytes" and f.get("stored"):
+                what = "copies it to storage"
+            r = self._value(p, "%s param, function %s" % (kind, what), v, o, fork)
+            fixed, per_word = r["fixed"], r["per_word"]
+            if f.get("kind") == "nested":
+                # elements are decoded one by one on access: only the fixed part is certain
+                per_word, what = 0.0, what + " (nested elements, fixed part only)"
+            elif k > 1 and kind != "bytes":
+                # An element read more than once. Several reads in the source are often in
+                # different branches, so the value assumes two and the range allows for all.
+                r2 = self._value(p, "%s param, function reads every element twice" % kind,
+                                 v, o, fork)
+                more = r2["per_word"] - r["per_word"]
+                fixed, per_word = r2["fixed"], r2["per_word"]
+                what = "reads every element twice"
+            x = fixed + per_word * calldata_words
+            ends = [fixed + per_word, fixed + per_word * 32]
+            if f.get("kind") != "nested" and k > 2 and kind != "bytes":
+                ends.append(fixed + (per_word + (k - 2) * more) * 32)
+            lo, hi = min(ends), max(ends)
             return dict(value=round(x, 1), low=round(min(lo, hi), 1), high=round(max(lo, hi), 1),
-                        unit="gas per call (%d-word argument)" % calldata_words, scenario=sc,
-                        per_word=r["per_word"])
+                        unit="gas per call (%d-word argument)" % calldata_words,
+                        scenario="%s param, function %s" % (kind, what),
+                        per_word=round(per_word, 2))
 
         if p == "post_increment":
             sc = "%s loop counter" % f.get("counter", "local")
+            if f.get("counter", "local") == "local" and f.get("position") == "statement":
+                sc = "local counter, separate statement"
+            if f.get("checked") == "no" and _vt(v) >= (0, 8, 0):       # in an unchecked block
+                sc = "%s counter, unchecked" % f.get("counter", "local")
             x = val(sc)
             n = loop_iterations if f.get("in_loop", True) else 1
             return dict(value=x * n, low=x * n, high=x * n,
@@ -178,19 +208,24 @@ class Estimator:
                         scenario=warm if f.get("slot_accessed_in_function") else cold)
 
         if p == "inefficient_storage_slots":
-            sc_init = "initialise both co-located variables (zero->nonzero)"
-            sc_upd = "update both (nonzero->nonzero)"
-            sc_read = "read both"
-            sc_one = "update one variable only"
-            cands = {sc_one: val(sc_one)}
-            if f.get("co_read"):
-                cands[sc_read] = val(sc_read)
-            if f.get("co_written"):
-                cands[sc_upd] = val(sc_upd)
-            if f.get("co_written_init"):
-                cands[sc_init] = val(sc_init)
-            sc = max(cands, key=cands.get)
-            return dict(value=cands[sc], low=min(cands.values()), high=max(cands.values()),
+            once = {
+                "co_written_init": "initialise both co-located variables (zero->nonzero)",
+                "co_set_apart": "first write of one variable, neighbour already set "
+                                "(zero->nonzero)"}
+            every = {"co_read": "read both", "co_written": "update both (nonzero->nonzero)"}
+            one = "update one variable only"
+            c1 = {sc: val(sc) for k, sc in once.items() if f.get(k)}
+            c2 = {sc: val(sc) for k, sc in every.items() if f.get(k)}
+            c2[one] = val(one)
+            both = dict(c2, **c1)
+            sc = max(both, key=both.get)
+            low, high = min(both.values()), max(both.values())
+            if f.get("cleared"):
+                # clearing loses its refund, but setting the variable again is then cheap
+                low = min(low, val("clear one variable, neighbour stays set (nonzero->zero)"))
+                high = max(high, val(once["co_set_apart"]))
+            return dict(value=both[sc], low=low, high=high,
+                        one_time=max(c1.values(), default=0), recurring=max(c2.values()),
                         unit="gas per transaction that touches the co-located variables",
                         scenario=sc)
 

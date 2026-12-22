@@ -196,6 +196,56 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.4.26",
@@ -572,6 +622,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -13300
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
@@ -617,6 +685,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
@@ -662,6 +748,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
@@ -707,6 +811,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
@@ -749,6 +871,24 @@
   "optimizer": false,
   "fork": "PRAGUE",
   "saving": 1950
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -956,6 +1096,56 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.4.26",
@@ -1332,12 +1522,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 17098
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -13213
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
   "optimizer": true,
   "fork": "BERLIN",
-  "saving": -6534
+  "saving": -6546
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -1377,12 +1585,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 17098
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -4802
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
   "optimizer": true,
   "fork": "LONDON",
-  "saving": -6534
+  "saving": -6546
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -1422,12 +1648,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 17098
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -4802
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": -6536
+  "saving": -6548
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -1467,12 +1711,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17098
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4802
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": -6536
+  "saving": -6548
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -1512,12 +1774,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17098
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.4.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4802
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.4.26",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": -6536
+  "saving": -6548
  },
  {
   "pattern": "non_payable_constructor",
@@ -1707,6 +1987,56 @@
  {
   "pattern": "post_increment",
   "scenario": "local loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
   "unit": "per loop iteration",
   "solc": "0.5.17",
   "optimizer": false,
@@ -1992,6 +2322,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -13307
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
@@ -2037,6 +2385,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
@@ -2082,6 +2448,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
@@ -2127,6 +2511,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
@@ -2169,6 +2571,24 @@
   "optimizer": false,
   "fork": "PRAGUE",
   "saving": 1950
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -2376,6 +2796,56 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.5.17",
@@ -2652,12 +3122,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -13239
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
   "optimizer": true,
   "fork": "BERLIN",
-  "saving": -1296
+  "saving": -636
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -2697,12 +3185,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
   "optimizer": true,
   "fork": "LONDON",
-  "saving": -1296
+  "saving": -636
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -2742,12 +3248,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": -1296
+  "saving": -636
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -2787,12 +3311,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": -1296
+  "saving": -636
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -2832,12 +3374,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.5.17",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.5.17",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": -1296
+  "saving": -636
  },
  {
   "pattern": "non_payable_constructor",
@@ -3014,6 +3574,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3039,6 +3613,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 41,
   "at_32_words": -3739
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -3070,6 +3658,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3095,6 +3697,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 41,
   "at_32_words": -3739
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -3126,6 +3742,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3151,6 +3781,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 156,
   "at_32_words": 220
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -3182,6 +3826,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3210,6 +3868,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3235,6 +3907,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 156,
   "at_32_words": 220
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -3265,6 +3951,230 @@
   "at_32_words": 0
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 102,
+  "fixed": 53.59,
+  "per_word": -2.28,
+  "fit_max_residual": 50.69,
+  "at_1_word": 102,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 53,
+  "fixed": 16.35,
+  "per_word": -0.72,
+  "fit_max_residual": 37.37,
+  "at_1_word": 53,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 136,
+  "fixed": 96.04,
+  "per_word": -3.94,
+  "fit_max_residual": 64.52,
+  "at_1_word": 136,
+  "at_32_words": 0
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -3307,6 +4217,56 @@
  {
   "pattern": "post_increment",
   "scenario": "local loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
   "unit": "per loop iteration",
   "solc": "0.6.12",
   "optimizer": false,
@@ -3592,12 +4552,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -13307
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": false,
   "fork": "BERLIN",
-  "saving": 192
+  "saving": 204
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -3637,12 +4615,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": false,
   "fork": "LONDON",
-  "saving": 192
+  "saving": 204
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -3682,12 +4678,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": false,
   "fork": "SHANGHAI",
-  "saving": 192
+  "saving": 204
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -3727,12 +4741,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": false,
   "fork": "CANCUN",
-  "saving": 192
+  "saving": 204
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -3772,12 +4804,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 192
+  "saving": 204
  },
  {
   "pattern": "non_payable_constructor",
@@ -3954,6 +5004,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -3979,6 +5043,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 87,
   "at_32_words": -1709
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -4010,6 +5088,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -4035,6 +5127,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 87,
   "at_32_words": -1709
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -4066,6 +5172,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -4091,6 +5211,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 146,
   "at_32_words": 458
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -4122,6 +5256,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -4150,6 +5298,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.6.12",
@@ -4175,6 +5337,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 146,
   "at_32_words": 458
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -4205,6 +5381,230 @@
   "at_32_words": 0
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 40,
+  "fixed": 14.69,
+  "per_word": -0.64,
+  "fit_max_residual": 25.95,
+  "at_1_word": 40,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 3,
+  "fixed": 0.93,
+  "per_word": -0.04,
+  "fit_max_residual": 2.12,
+  "at_1_word": 3,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 98,
+  "fixed": 131.68,
+  "per_word": -24.76,
+  "fit_max_residual": 8.92,
+  "at_1_word": 98,
+  "at_32_words": -662
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -4247,6 +5647,56 @@
  {
   "pattern": "post_increment",
   "scenario": "local loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
   "unit": "per loop iteration",
   "solc": "0.6.12",
   "optimizer": true,
@@ -4532,12 +5982,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -13239
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": true,
   "fork": "BERLIN",
-  "saving": -1296
+  "saving": -642
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -4577,12 +6045,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": true,
   "fork": "LONDON",
-  "saving": -1296
+  "saving": -642
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -4622,12 +6108,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -4667,12 +6171,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -4712,12 +6234,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.6.12",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.6.12",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "non_payable_constructor",
@@ -4894,6 +6434,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -4919,6 +6473,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 41,
   "at_32_words": -3739
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -4950,6 +6518,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -4975,6 +6557,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 41,
   "at_32_words": -3739
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -5006,6 +6602,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 192,
+  "fixed": 185.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 192,
+  "at_32_words": 380
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5031,6 +6641,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 156,
   "at_32_words": 220
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -5062,6 +6686,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5090,6 +6728,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5115,6 +6767,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 156,
   "at_32_words": 220
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 157,
+  "fixed": 153.69,
+  "per_word": 3.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 157,
+  "at_32_words": 252
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -5145,6 +6811,230 @@
   "at_32_words": 0
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 102,
+  "fixed": 53.59,
+  "per_word": -2.28,
+  "fit_max_residual": 50.69,
+  "at_1_word": 102,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 160,
+  "fixed": 153.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 160,
+  "at_32_words": 348
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 150,
+  "fixed": 153.69,
+  "per_word": -3.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 150,
+  "at_32_words": 28
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 145,
+  "fixed": 153.69,
+  "per_word": -8.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 145,
+  "at_32_words": -132
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 53,
+  "fixed": 16.35,
+  "per_word": -0.72,
+  "fit_max_residual": 37.37,
+  "at_1_word": 53,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 136,
+  "fixed": 96.04,
+  "per_word": -3.94,
+  "fit_max_residual": 64.52,
+  "at_1_word": 136,
+  "at_32_words": 0
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -5187,6 +7077,56 @@
  {
   "pattern": "post_increment",
   "scenario": "local loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
   "unit": "per loop iteration",
   "solc": "0.7.6",
   "optimizer": false,
@@ -5472,6 +7412,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "BERLIN",
+  "saving": -13307
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
@@ -5517,6 +7475,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "LONDON",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
@@ -5562,6 +7538,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
@@ -5607,6 +7601,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
@@ -5649,6 +7661,24 @@
   "optimizer": false,
   "fork": "PRAGUE",
   "saving": 1950
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -5834,6 +7864,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5859,6 +7903,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 87,
   "at_32_words": -1709
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -5890,6 +7948,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5915,6 +7987,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 87,
   "at_32_words": -1709
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -5946,6 +8032,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 172,
+  "fixed": 165.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 172,
+  "at_32_words": 360
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -5971,6 +8071,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 146,
   "at_32_words": 458
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -6002,6 +8116,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -6030,6 +8158,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.7.6",
@@ -6055,6 +8197,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 146,
   "at_32_words": 458
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 147,
+  "fixed": 135.69,
+  "per_word": 11.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 490
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -6085,6 +8241,230 @@
   "at_32_words": 0
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 40,
+  "fixed": 14.69,
+  "per_word": -0.64,
+  "fit_max_residual": 25.95,
+  "at_1_word": 40,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 139,
+  "fixed": 132.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 139,
+  "at_32_words": 327
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 128,
+  "fixed": 135.69,
+  "per_word": -7.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 128,
+  "at_32_words": -118
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 111,
+  "fixed": 135.69,
+  "per_word": -24.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 111,
+  "at_32_words": -662
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 3,
+  "fixed": 0.93,
+  "per_word": -0.04,
+  "fit_max_residual": 2.12,
+  "at_1_word": 3,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 98,
+  "fixed": 131.68,
+  "per_word": -24.76,
+  "fit_max_residual": 8.92,
+  "at_1_word": 98,
+  "at_32_words": -662
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -6127,6 +8507,56 @@
  {
   "pattern": "post_increment",
   "scenario": "local loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
   "unit": "per loop iteration",
   "solc": "0.7.6",
   "optimizer": true,
@@ -6412,12 +8842,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "BERLIN",
+  "saving": -13239
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
   "optimizer": true,
   "fork": "BERLIN",
-  "saving": -1296
+  "saving": -642
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -6457,12 +8905,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "LONDON",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
   "optimizer": true,
   "fork": "LONDON",
-  "saving": -1296
+  "saving": -642
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -6502,12 +8968,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -6547,12 +9031,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -6592,12 +9094,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17104
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.7.6",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4796
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.7.6",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": -1296
+  "saving": -644
  },
  {
   "pattern": "non_payable_constructor",
@@ -6716,6 +9236,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 461,
+  "fixed": 454.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 461,
+  "at_32_words": 649
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.20",
@@ -6741,6 +9275,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 324,
   "at_32_words": -3456
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 461,
+  "fixed": 454.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 461,
+  "at_32_words": 649
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -6772,6 +9320,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 461,
+  "fixed": 454.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 461,
+  "at_32_words": 649
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.20",
@@ -6800,6 +9362,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 608,
+  "fixed": 384.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 608,
+  "at_32_words": 7523
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.20",
@@ -6825,6 +9401,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 607,
   "at_32_words": 7491
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 608,
+  "fixed": 384.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 608,
+  "at_32_words": 7523
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -6833,12 +9423,12 @@
   "solc": "0.8.20",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 555,
-  "fixed": 538.69,
+  "saving": 577,
+  "fixed": 560.69,
   "per_word": 16.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 555,
-  "at_32_words": 1053
+  "at_1_word": 577,
+  "at_32_words": 1075
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -6855,6 +9445,146 @@
   "at_32_words": 7491
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 608,
+  "fixed": 384.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 608,
+  "at_32_words": 7523
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 659,
+  "fixed": 384.69,
+  "per_word": 274.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 659,
+  "at_32_words": 9155
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 362,
+  "fixed": 384.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 362,
+  "at_32_words": -349
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 70,
+  "fixed": 384.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 70,
+  "at_32_words": -9693
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 659,
+  "fixed": 384.69,
+  "per_word": 274.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 659,
+  "at_32_words": 9155
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 362,
+  "fixed": 384.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 362,
+  "at_32_words": -349
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 70,
+  "fixed": 384.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 70,
+  "at_32_words": -9693
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 581,
+  "fixed": 516.69,
+  "per_word": 64.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 581,
+  "at_32_words": 2567
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 362,
+  "fixed": 384.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 362,
+  "at_32_words": -349
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 70,
+  "fixed": 384.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 70,
+  "at_32_words": -9693
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -6886,6 +9616,36 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.8.20",
@@ -6907,6 +9667,66 @@
  {
   "pattern": "post_increment",
   "scenario": "storage loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
   "unit": "per loop iteration",
   "solc": "0.8.20",
   "optimizer": false,
@@ -7126,12 +9946,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "SHANGHAI",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": false,
   "fork": "SHANGHAI",
-  "saving": 0
+  "saving": -12
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -7171,12 +10009,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": false,
   "fork": "CANCUN",
-  "saving": 0
+  "saving": -12
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -7216,12 +10072,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 0
+  "saving": -12
  },
  {
   "pattern": "non_payable_constructor",
@@ -7331,12 +10205,26 @@
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": 258,
-  "fixed": 123.69,
+  "saving": 270,
+  "fixed": 135.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 258,
-  "at_32_words": 4414
+  "at_1_word": 270,
+  "at_32_words": 4426
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 147,
+  "fixed": 140.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 335
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -7359,12 +10247,26 @@
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": 258,
-  "fixed": 123.69,
+  "saving": 270,
+  "fixed": 135.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 258,
-  "at_32_words": 4414
+  "at_1_word": 270,
+  "at_32_words": 4426
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 147,
+  "fixed": 140.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 335
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -7387,12 +10289,26 @@
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 258,
-  "fixed": 123.69,
+  "saving": 270,
+  "fixed": 135.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 258,
-  "at_32_words": 4414
+  "at_1_word": 270,
+  "at_32_words": 4426
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 147,
+  "fixed": 140.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 147,
+  "at_32_words": 335
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -7424,6 +10340,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 208,
+  "fixed": 126.69,
+  "per_word": 81.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 208,
+  "at_32_words": 2721
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.20",
@@ -7449,6 +10379,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 207,
   "at_32_words": 2689
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 208,
+  "fixed": 126.69,
+  "per_word": 81.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 208,
+  "at_32_words": 2721
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -7479,6 +10423,146 @@
   "at_32_words": 2689
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 208,
+  "fixed": 126.69,
+  "per_word": 81.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 208,
+  "at_32_words": 2721
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 262,
+  "fixed": 109.69,
+  "per_word": 152.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 262,
+  "at_32_words": 4976
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 158,
+  "fixed": 130.69,
+  "per_word": 27.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 158,
+  "at_32_words": 997
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 24,
+  "fixed": 130.69,
+  "per_word": -106.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 24,
+  "at_32_words": -3291
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 262,
+  "fixed": 109.69,
+  "per_word": 152.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 262,
+  "at_32_words": 4976
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 158,
+  "fixed": 130.69,
+  "per_word": 27.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 158,
+  "at_32_words": 997
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 24,
+  "fixed": 130.69,
+  "per_word": -106.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 24,
+  "at_32_words": -3291
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 158,
+  "fixed": 130.69,
+  "per_word": 27.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 158,
+  "at_32_words": 997
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 24,
+  "fixed": 130.69,
+  "per_word": -106.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 24,
+  "at_32_words": -3291
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -7510,6 +10594,36 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 8.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 8.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 8.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.8.20",
@@ -7536,6 +10650,66 @@
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 9.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
   "fit_max_residual": 0.0
  },
  {
@@ -7750,12 +10924,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "SHANGHAI",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "SHANGHAI",
-  "saving": 2376
+  "saving": 3260
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -7795,12 +10987,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": 2376
+  "saving": 3260
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -7840,12 +11050,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.20",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.20",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 2376
+  "saving": 3260
  },
  {
   "pattern": "non_payable_constructor",
@@ -7935,6 +11163,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 461,
+  "fixed": 454.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 461,
+  "at_32_words": 649
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "bytes param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.26",
@@ -7960,6 +11202,20 @@
   "fit_max_residual": 0.67,
   "at_1_word": 324,
   "at_32_words": -3456
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 461,
+  "fixed": 454.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 461,
+  "at_32_words": 649
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -7991,17 +11247,31 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 608,
+  "fixed": 384.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 608,
+  "at_32_words": 7523
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.26",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 555,
-  "fixed": 538.69,
+  "saving": 577,
+  "fixed": 560.69,
   "per_word": 16.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 555,
-  "at_32_words": 1053
+  "at_1_word": 577,
+  "at_32_words": 1075
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -8018,6 +11288,104 @@
   "at_32_words": 7491
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 608,
+  "fixed": 384.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 608,
+  "at_32_words": 7523
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 659,
+  "fixed": 384.69,
+  "per_word": 274.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 659,
+  "at_32_words": 9155
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 362,
+  "fixed": 384.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 362,
+  "at_32_words": -349
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 70,
+  "fixed": 384.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 70,
+  "at_32_words": -9693
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 581,
+  "fixed": 516.69,
+  "per_word": 64.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 581,
+  "at_32_words": 2567
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 362,
+  "fixed": 384.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 362,
+  "at_32_words": -349
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 70,
+  "fixed": 384.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 70,
+  "at_32_words": -9693
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -8039,6 +11407,26 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.8.26",
@@ -8050,6 +11438,46 @@
  {
   "pattern": "post_increment",
   "scenario": "storage loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
   "unit": "per loop iteration",
   "solc": "0.8.26",
   "optimizer": false,
@@ -8211,12 +11639,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "CANCUN",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.26",
   "optimizer": false,
   "fork": "CANCUN",
-  "saving": 0
+  "saving": -12
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -8256,12 +11702,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.26",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 0
+  "saving": -12
  },
  {
   "pattern": "non_payable_constructor",
@@ -8342,12 +11806,26 @@
   "solc": "0.8.26",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": 253,
-  "fixed": 118.69,
+  "saving": 265,
+  "fixed": 130.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 253,
-  "at_32_words": 4409
+  "at_1_word": 265,
+  "at_32_words": 4421
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 141,
+  "fixed": 134.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 141,
+  "at_32_words": 329
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -8370,12 +11848,26 @@
   "solc": "0.8.26",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 253,
-  "fixed": 118.69,
+  "saving": 265,
+  "fixed": 130.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 253,
-  "at_32_words": 4409
+  "at_1_word": 265,
+  "at_32_words": 4421
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 141,
+  "fixed": 134.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 141,
+  "at_32_words": 329
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -8407,6 +11899,20 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 213,
+  "fixed": 126.69,
+  "per_word": 86.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 213,
+  "at_32_words": 2881
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.26",
@@ -8434,6 +11940,104 @@
   "at_32_words": 1739
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 213,
+  "fixed": 126.69,
+  "per_word": 86.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 213,
+  "at_32_words": 2881
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 256,
+  "fixed": 109.69,
+  "per_word": 146.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 256,
+  "at_32_words": 4784
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 152,
+  "fixed": 130.69,
+  "per_word": 21.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 152,
+  "at_32_words": 805
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 18,
+  "fixed": 130.69,
+  "per_word": -112.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 18,
+  "at_32_words": -3483
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 152,
+  "fixed": 130.69,
+  "per_word": 21.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 152,
+  "at_32_words": 805
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 18,
+  "fixed": 130.69,
+  "per_word": -112.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 18,
+  "at_32_words": -3483
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -8455,6 +12059,26 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.8.26",
@@ -8471,6 +12095,46 @@
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 9.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
   "fit_max_residual": 0.0
  },
  {
@@ -8627,12 +12291,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "CANCUN",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.26",
   "optimizer": true,
   "fork": "CANCUN",
-  "saving": 2376
+  "saving": 3260
  },
  {
   "pattern": "inefficient_storage_slots",
@@ -8672,12 +12354,30 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.26",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 2376
+  "saving": 3260
  },
  {
   "pattern": "non_payable_constructor",
@@ -8738,17 +12438,31 @@
  },
  {
   "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 463,
+  "fixed": 456.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 463,
+  "at_32_words": 651
+ },
+ {
+  "pattern": "inefficient_memory_usage",
   "scenario": "uint[] param, function reads length only",
   "unit": "per call: fixed + per 32-byte word",
   "solc": "0.8.30",
   "optimizer": false,
   "fork": "PRAGUE",
-  "saving": 555,
-  "fixed": 538.69,
+  "saving": 577,
+  "fixed": 560.69,
   "per_word": 16.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 555,
-  "at_32_words": 1053
+  "at_1_word": 577,
+  "at_32_words": 1075
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -8765,6 +12479,62 @@
   "at_32_words": 7493
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 610,
+  "fixed": 386.69,
+  "per_word": 223.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 610,
+  "at_32_words": 7525
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 581,
+  "fixed": 516.69,
+  "per_word": 64.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 581,
+  "at_32_words": 2567
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 364,
+  "fixed": 386.69,
+  "per_word": -22.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 364,
+  "at_32_words": -347
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 72,
+  "fixed": 386.69,
+  "per_word": -314.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 72,
+  "at_32_words": -9691
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -8776,7 +12546,37 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 6.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
   "unit": "per loop iteration",
   "solc": "0.8.30",
   "optimizer": false,
@@ -8880,6 +12680,24 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": 17050
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.30",
+  "optimizer": false,
+  "fork": "PRAGUE",
+  "saving": -4850
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.30",
@@ -8937,12 +12755,26 @@
   "solc": "0.8.30",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 254,
-  "fixed": 119.69,
+  "saving": 266,
+  "fixed": 131.69,
   "per_word": 134.06,
   "fit_max_residual": 0.67,
-  "at_1_word": 254,
-  "at_32_words": 4410
+  "at_1_word": 266,
+  "at_32_words": 4422
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "bytes param, function copies it to storage",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 142,
+  "fixed": 135.69,
+  "per_word": 6.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 142,
+  "at_32_words": 330
  },
  {
   "pattern": "inefficient_memory_usage",
@@ -8973,6 +12805,62 @@
   "at_32_words": 1740
  },
  {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "uint[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 214,
+  "fixed": 127.69,
+  "per_word": 86.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 214,
+  "at_32_words": 2882
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads length only",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0,
+  "fixed": 0.0,
+  "per_word": 0.0,
+  "fit_max_residual": 0.0,
+  "at_1_word": 0,
+  "at_32_words": 0
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 153,
+  "fixed": 131.69,
+  "per_word": 21.06,
+  "fit_max_residual": 0.67,
+  "at_1_word": 153,
+  "at_32_words": 806
+ },
+ {
+  "pattern": "inefficient_memory_usage",
+  "scenario": "address[] param, function reads every element twice",
+  "unit": "per call: fixed + per 32-byte word",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 19,
+  "fixed": 131.69,
+  "per_word": -112.94,
+  "fit_max_residual": 0.67,
+  "at_1_word": 19,
+  "at_32_words": -3482
+ },
+ {
   "pattern": "post_increment",
   "scenario": "local loop counter",
   "unit": "per loop iteration",
@@ -8984,12 +12872,42 @@
  },
  {
   "pattern": "post_increment",
+  "scenario": "local counter, separate statement",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 5.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
   "scenario": "storage loop counter",
   "unit": "per loop iteration",
   "solc": "0.8.30",
   "optimizer": true,
   "fork": "PRAGUE",
   "saving": 10.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "local counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
+  "fit_max_residual": 0.0
+ },
+ {
+  "pattern": "post_increment",
+  "scenario": "storage counter, unchecked",
+  "unit": "per loop iteration",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 0.0,
   "fit_max_residual": 0.0
  },
  {
@@ -9088,11 +13006,29 @@
  },
  {
   "pattern": "inefficient_storage_slots",
+  "scenario": "first write of one variable, neighbour already set (zero->nonzero)",
+  "unit": "per transaction",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": 17105
+ },
+ {
+  "pattern": "inefficient_storage_slots",
+  "scenario": "clear one variable, neighbour stays set (nonzero->zero)",
+  "unit": "per transaction",
+  "solc": "0.8.30",
+  "optimizer": true,
+  "fork": "PRAGUE",
+  "saving": -4795
+ },
+ {
+  "pattern": "inefficient_storage_slots",
   "scenario": "deployment (variables not initialised)",
   "unit": "per deployment",
   "solc": "0.8.30",
   "optimizer": true,
   "fork": "PRAGUE",
-  "saving": 2376
+  "saving": 3260
  }
 ]
