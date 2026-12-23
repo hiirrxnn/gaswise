@@ -175,7 +175,7 @@ def prevalence_table(runs):
 def mgas(x):
     """Total in millions of gas."""
     x = x / 1e6
-    return "%.0f" % x if abs(x) >= 100 else "%.1f" % x if abs(x) >= 10 else "%.2f" % x
+    return n(x, 0 if abs(x) >= 100 else 1 if abs(x) >= 10 else 2)
 
 
 def impact_table(runs):
@@ -731,7 +731,7 @@ def calibration_numbers(v, path):
 
 def validation_numbers(v, run, k):
     s = json.load(open(os.path.join(run, "summary.json")))
-    two = lambda x: "--" if x is None else "%.2f" % x                        # noqa: E731
+    two = lambda x: "--" if x is None else ("%.2f" % x).replace("-", "$-$")  # noqa: E731
     v[k + "V_FILES"], v[k + "V_CON"] = n(s["files"]), n(s["contracts"].get("measured", 0))
     v[k + "V_NOTCOMP"] = n(s["skipped"].get("does not compile", 0))
     for i, p in enumerate(PATTERN_NAMES, 1):
@@ -742,10 +742,17 @@ def validation_numbers(v, run, k):
             r, q = d[o], "%sV_P%d_%s" % (k, i, o.upper())
             v[q + "_CON"], v[q + "_TX"] = n(r["contracts"]), n(r["transactions"])
             v[q + "_EST"], v[q + "_FIX"] = two(r["estimate_ratio"]), two(r["fixed_ratio"])
+            if r["fixed_ratio"] is not None:
+                v[q + "_FIX_PCT"] = "%.0f\\%%" % (100 * r["fixed_ratio"])
             if r["transactions"]:
                 v[q + "_W10"] = "%.0f\\%%" % (100 * r["within10"])
                 v[q + "_FW10"] = "%.0f\\%%" % (100 * r["fixed_within10"])
                 v[q + "_MED"], v[q + "_FMED"] = n(r["median_error"]), n(r["fixed_median_error"])
+                v[q + "_SUM"], v[q + "_MEAS"] = n(r["estimate"]), n(r["measured"])
+                w = r["largest_error"]                 # the transaction with the largest error
+                v[q + "_WEXEC"] = n(w["executions"])
+                v[q + "_WEST"], v[q + "_WMEAS"] = n(w["estimate"]), n(w["measured"])
+                v[q + "_REST"] = two(r["estimate_ratio_without_largest_error"])
     for o, c in s["constructor_parts"].items():     # shares of the measured constructor saving
         for part, tag in (("check", "CHECK"), ("deployed_code", "CODE"), ("other", "OTHER")):
             v["%sV_P1_%s_%s" % (k, o.upper(), tag)] = "%.0f\\%%" % (
@@ -757,7 +764,12 @@ def validation_numbers(v, run, k):
         for key, tag in (("estimate_ratio", "EST"), ("fixed_ratio", "FIX")):
             xs = [r[key] for r in rs if r[key] is not None]
             for f, end in ((min, "MIN"), (max, "MAX")):
-                v["%sV_%s_%s_%s" % (k, tag, o.upper(), end)] = "%.2f" % f(xs)
+                v["%sV_%s_%s_%s" % (k, tag, o.upper(), end)] = two(f(xs))
+            if o == "on":                             # the same without post increment
+                xs = [d[o][key] for p, d in s["patterns"].items() if p != "post_increment" and
+                      d[o]["transactions"] >= 10 and d[o][key] is not None]
+                v["%sV_%s_ON4_MIN" % (k, tag)] = two(min(xs))
+                v["%sV_%s_ON4_MAX" % (k, tag)] = two(max(xs))
     pk = s["patterns"][PATTERN_NAMES[-1]]
     v[k + "V_PACK_STORAGE_ON"] = two(pk["on"]["storage_only_ratio"])
     size = pk["on"]["code_bytes_added"] or {}
@@ -775,6 +787,8 @@ def validation_numbers(v, run, k):
         b = s["behaviour"].get(verdict, {})
         v["%sV_BEH_%s" % (k, verdict.upper())] = n(sum(b.values()))
         v["%sV_BEH_%s_DIFF" % (k, verdict.upper())] = n(b.get("different", 0))
+        v["%sV_BEH_%s_RUN" % (k, verdict.upper())] = n(
+            s["behaviour_rewrite_executed"].get(verdict, 0))
     # transactions left out because they read values that differ between the two contracts
     v[k + "V_EXCL"] = n(sum(x["transactions"] for x in s["excluded"].values()))
     v[k + "V_EXCL_CON"] = n(len({c for x in s["excluded"].values() for c in x["contracts"]}))
@@ -837,6 +851,16 @@ def paper_numbers(a):
     for run, k in ((a.validation_historical, "H"), (a.validation_modern, "M")):
         if run:
             validation_numbers(v, run, k)
+    if a.validation_historical and a.validation_modern:         # both samples together
+        num = lambda key: sum(int(v[k + key].replace(",", "")) for k in "HM")  # noqa: E731
+        for key in ("V_CON", "V_BEH_SAFE", "V_BEH_SAFE_DIFF", "V_BEH_SAFE_RUN",
+                    "V_BEH_CONDITIONAL", "V_BEH_CONDITIONAL_DIFF", "V_BEH_CONDITIONAL_RUN",
+                    "V_EXCL"):
+            v["ALL" + key] = n(num(key))
+        v["ALLV_BEH_REST"] = n(num("V_BEH_SAFE") + num("V_BEH_CONDITIONAL") -
+                               num("V_BEH_SAFE_RUN") - num("V_BEH_CONDITIONAL_RUN"))
+        for key in ("FIRST_EXP", "FIRST_OBS", "REC_EXP", "REC_OBS"):
+            v["V_" + key] = n(num("V_" + key))
     # recall (held-out) and calldata verdicts (held-out + development)
     if a.oracle:
         rj = json.load(open(os.path.join(a.oracle, "recall.json")))

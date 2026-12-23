@@ -40,6 +40,9 @@ def compare(rows):
     """Totals and error statistics of rows with measured, estimate and fixed."""
     m, e, f = (sum(r[k] for r in rows) for k in ("measured", "estimate", "fixed"))
     k = len(rows)
+    # sensitivity: the transaction with the largest error, and the ratio without it
+    worst = max(rows, key=lambda r: abs(r["estimate"] - r["measured"])) if rows else None
+    rest = m - worst["measured"] if rows else 0
     return {"transactions": k, "contracts": len({(r["file"], r["contract"]) for r in rows}),
             "measured": m, "estimate": round(e, 1), "fixed": f,
             "estimate_ratio": round(e / m, 3) if m else None,
@@ -47,6 +50,10 @@ def compare(rows):
             "within10": sum(near(r["estimate"], r["measured"]) for r in rows) / k if k else None,
             "fixed_within10": sum(near(r["fixed"], r["measured"]) for r in rows) / k
             if k else None,
+            "largest_error": {x: worst.get(x) for x in ("contract", "tx", "executions", "estimate",
+                                                        "measured")} if rows else None,
+            "estimate_ratio_without_largest_error":
+                round((e - worst["estimate"]) / rest, 3) if rest else None,
             "median_error": st.median(abs(r["estimate"] - r["measured"]) for r in rows)
             if k else None,
             "fixed_median_error": st.median(abs(r["fixed"] - r["measured"]) for r in rows)
@@ -135,7 +142,7 @@ def summarise(run):
                     "q3": q[3 * len(q) // 4], "min": q[0], "max": q[-1],
                     "median_code_bytes": st.median(b)}
     # behaviour: every pair of transactions, by the verdict of the rewrites involved
-    beh = collections.defaultdict(collections.Counter)
+    beh, reached = collections.defaultdict(collections.Counter), collections.Counter()
     diffs = []
     out["excluded"] = {}
     for why in EXCLUDED:
@@ -150,10 +157,16 @@ def summarise(run):
         if r["tx"] == "deployment" and r["pattern"] in (P2, P3, P4) and r["status"] == "ok":
             continue                                       # counted with the calls below
         beh[v]["same" if r["status"] == "ok" else "different"] += 1
+        # Did the transaction run rewritten code? Known from the trace for increments and shifts
+        # and from the called function for calldata. A payable constructor runs once, at
+        # deployment. For packing, a changed gas use shows that a moved variable was accessed.
+        reached[v] += bool(r["pattern"] == P1 or r.get("executions") or
+                           (r["pattern"] == P6 and (r.get("measured") or r["status"] != "ok")))
         if r["status"] != "ok":
             diffs.append({k: r.get(k) for k in ("contract", "pattern", "optimizer", "tx",
                                                 "status", "verdict")})
     out["behaviour"] = {k: dict(v) for k, v in beh.items()}
+    out["behaviour_rewrite_executed"] = dict(reached)
     out["behaviour_differences"] = diffs
     return out
 
@@ -177,6 +190,17 @@ def markdown(name, s):
                 r["transactions"], r["measured"], x(r["estimate_ratio"]), x(r["fixed_ratio"]),
                 100 * r["within10"], 100 * r["fixed_within10"], r["median_error"],
                 r["fixed_median_error"]))
+    md += ["", "| Largest error of a single transaction | Optimizer | Contract, transaction | "
+           "Executions | Estimated | Measured | Ratio of the totals with / without it |",
+           "|---|---|---|---|---|---|---|"]
+    for p, c in s["patterns"].items():
+        for o in ("off", "on"):
+            w = c[o]["largest_error"]
+            if w:
+                md.append("| %s | %s | %s, %s | %s | %.0f | %.0f | %s / %s |" % (
+                    NAMES[p], o, w["contract"], w["tx"].split("(")[0], w["executions"] or "-",
+                    w["estimate"], w["measured"], x(c[o]["estimate_ratio"]),
+                    x(c[o]["estimate_ratio_without_largest_error"])))
     pk = s["patterns"][P6]
     cb = pk["on"]["code_bytes_added"] or {}
     for o, c in s["constructor_parts"].items():
@@ -202,8 +226,8 @@ def markdown(name, s):
             NAMES[p], a["contracts"], a["median"], b["median"], a["q1"], a["q3"], b["q1"],
             b["q3"]))
     md += ["", "Behaviour (status, return data, logs): %s." % "; ".join(
-        "%s rewrites: %d transactions, %d different" % (k, sum(v.values()),
-                                                        v.get("different", 0))
+        "%s rewrites: %d transactions, %d of which ran rewritten code, %d different" % (
+            k, sum(v.values()), s["behaviour_rewrite_executed"].get(k, 0), v.get("different", 0))
         for k, v in sorted(s["behaviour"].items()))]
     for why, g in s["excluded"].items():
         if g["transactions"]:

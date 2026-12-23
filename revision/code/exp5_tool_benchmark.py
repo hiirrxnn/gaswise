@@ -38,6 +38,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -76,11 +77,35 @@ NALYZER_MAP = [("Use calldata instead of memory", "inefficient_memory_usage"),
 
 # ---------------------------------------------------------------------------------- tools
 
+def timed(cmd, cwd=None, stdout=subprocess.PIPE):
+    """Runs one tool to its exit: (seconds, exit code, stdout, stderr), or None at the time limit.
+    The tool gets its own process group, so that the limit also stops the processes it started; a
+    child that survives would slow down every later measurement."""
+    t = time.time()
+    p = subprocess.Popen(cmd, cwd=cwd, stdout=stdout, stderr=subprocess.PIPE, text=True,
+                         start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
+        return None
+    return time.time() - t, p.returncode, out, err
+
+
 def run_gaswise(path, _version, _tmp):
+    # timed like the other tools: one process per contract, from its start to its exit
+    r = timed([sys.executable, os.path.join(HERE, "gaswise.py"), path, "--json"])
+    if not r:
+        return dict(ok=False, seconds=TIMEOUT, error="timeout", lines={}, other=0, total=0)
+    dt, code, _, err = r
+    if code:
+        return dict(ok=False, seconds=dt, error=err[-200:], lines={}, other=0, total=0)
+    # the same analysis in this process, for the contexts that value the findings
     g = GasWise()
     t = time.time()
     g.analyze_file(path)
-    dt = time.time() - t
+    inner = time.time() - t
     lines = collections.defaultdict(set)
     safe_lines = collections.defaultdict(set)
     packing = safe_packing = 0
@@ -93,7 +118,8 @@ def run_gaswise(path, _version, _tmp):
             lines[d["pattern"]].add(int(d["line"]))
             if safe:
                 safe_lines[d["pattern"]].add(int(d["line"]))
-    return dict(ok=True, seconds=dt, lines={k: sorted(v) for k, v in lines.items()},
+    return dict(ok=True, seconds=dt, analysis_seconds=inner,
+                lines={k: sorted(v) for k, v in lines.items()},
                 packing=packing, other=0, total=len(g.detections),
                 safe=dict(lines={k: sorted(v) for k, v in safe_lines.items()},
                           packing=safe_packing),
@@ -106,13 +132,11 @@ def run_slither(path, version, tmp):
     out = os.path.join(tmp, "slither.json")
     if os.path.exists(out):
         os.unlink(out)
-    t = time.time()
-    try:
-        subprocess.run([SLITHER, path, "--solc", os.path.join(SOLC_DIR, "solc-" + version),
-                        "--json", out], cwd=tmp, capture_output=True, timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
+    r = timed([SLITHER, path, "--solc", os.path.join(SOLC_DIR, "solc-" + version), "--json", out],
+              cwd=tmp)
+    if not r:
         return dict(ok=False, seconds=TIMEOUT, error="timeout", lines={}, other=0, total=0)
-    dt = time.time() - t
+    dt = r[0]
     try:
         d = json.load(open(out))
     except (OSError, ValueError):
@@ -132,19 +156,20 @@ def run_solhint(path, _version, tmp):
     src = open(path, encoding="utf-8", errors="replace").read().split("\n")
     # solhint accepts only paths relative to its working directory
     shutil.copy(path, os.path.join(tmp, "C.sol"))
-    t = time.time()
-    try:
-        p = subprocess.run([SOLHINT, "-c", cfg, "-f", "json", "C.sol"], cwd=tmp,
-                           capture_output=True, text=True, timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
+    # to a file: solhint exits before a pipe has taken more than 64 KiB of its output
+    out = os.path.join(tmp, "solhint_out.json")
+    with open(out, "w") as f:
+        r = timed([SOLHINT, "-c", cfg, "-f", "json", "C.sol"], cwd=tmp, stdout=f)
+    if not r:
         return dict(ok=False, seconds=TIMEOUT, error="timeout", lines={}, other=0, total=0)
-    dt = time.time() - t
+    dt, _, _, err = r
+    text = open(out, encoding="utf-8", errors="replace").read()
     try:
-        if not p.stdout.strip():
+        if not text.strip():
             raise ValueError("no output")
-        items = [x for x in json.loads(p.stdout) if x.get("ruleId")]
+        items = [x for x in json.loads(text) if x.get("ruleId")]
     except ValueError:
-        return dict(ok=False, seconds=dt, error=(p.stdout + p.stderr)[:200], lines={},
+        return dict(ok=False, seconds=dt, error=(text + err)[:200], lines={},
                     other=0, total=0)
     if any(x.get("ruleId") == "parse-error" or x.get("severity") == "Error" and
            "Parse error" in (x.get("message") or "") for x in items):
@@ -180,15 +205,12 @@ def run_4naly3er(path, version, tmp):
     report = os.path.join(ANALYZER, "report.md")
     if os.path.exists(report):
         os.unlink(report)
-    t = time.time()
-    try:
-        p = subprocess.run(["npx", "ts-node", "src/index.ts", base + "/"], cwd=ANALYZER,
-                           capture_output=True, text=True, timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
+    r = timed(["npx", "ts-node", "src/index.ts", base + "/"], cwd=ANALYZER)
+    if not r:
         return dict(ok=False, seconds=TIMEOUT, error="timeout", lines={}, other=0, total=0)
-    dt = time.time() - t
+    dt, _, stdout, err = r
     if not os.path.exists(report):
-        return dict(ok=False, seconds=dt, error=(p.stderr or p.stdout)[-200:], lines={},
+        return dict(ok=False, seconds=dt, error=(err or stdout)[-200:], lines={},
                     other=0, total=0)
     lines = collections.defaultdict(set)
     other = collections.Counter()
@@ -209,7 +231,7 @@ def run_4naly3er(path, version, tmp):
             else:
                 lines[pattern].add(int(m.group(1)))
     # compiled AST available? (AST-based rules such as calldata need it)
-    ast = "Compilation failed" not in (p.stdout or "") and "Error" not in (p.stderr or "")[:500]
+    ast = "Compilation failed" not in (stdout or "") and "Error" not in (err or "")[:500]
     return dict(ok=True, seconds=dt, lines={k: sorted(v) for k, v in lines.items()},
                 other=sum(other.values()), total=total, other_by_rule=dict(other), ast=ast)
 
