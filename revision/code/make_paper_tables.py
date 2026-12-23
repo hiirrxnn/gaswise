@@ -1,28 +1,30 @@
 """
-Regenerate every table and figure series of the revised paper from the experiment outputs.
+Regenerate every table and figure of the revised paper from the experiment outputs.
 
+    python3 make_paper_tables.py --results ../results --out OUTDIR      # the published results
     python3 make_paper_tables.py --modern RUN --historical RUN \
         --oracle HOLDOUT_RUN --oracle-dev DEV_RUN --validation-modern EXP7_DIR \
-        --validation-historical EXP7_DIR --benchmark EXP5_DIR --gasaver EXP6_DIR \
-        --bytecode bytecode_size.json --compiler compiler_study.json \
-        --scalability scalability.json --historical-tools EXP5B/summary.json \
-        --adjudicated adjudicated_sample.json \
-        --template text.in.tex --filled text.tex \
-        --out ../paper/generated
+        --validation-historical EXP7_DIR --fixed-block-hash EXP7C/fixed_block_hash.json \
+        --benchmark EXP5_DIR --gassaver EXP6_DIR --bytecode bytecode_size.json \
+        --compiler compiler_study.json --scalability scalability.json \
+        --historical-tools EXP5B/summary.json --adjudicated adjudicated_sample.json \
+        --out OUTDIR [--fill TEMPLATE OUTPUT]...
 
 RUN directories come from run_corpus.py followed by estimate_corpus.py; the oracle runs from
 recall/oracle_solc.py followed by recall/summarize_recall.py; the validation runs from
-exp7_validate_estimates.py followed by exp7_report.py; EXP5_DIR from exp5_tool_benchmark.py
---report and exp5_fp_categories.py; EXP6_DIR from exp6_gasaver_pecatch.py; the remaining files
-from exp3b, exp3, exp4, exp5b and exp1b. Every table is written as a LaTeX fragment (standard
-tabular plus \\resizebox from graphicx) and the figure series as CSV. Numbers cited in the text
-are written to numbers.json and substituted for the @@PLACEHOLDERS@@
-of the two templates. The script stops if a placeholder has no value or if a statement that the
-text makes in words does not hold in the data (check_claims).
+exp7_validate_estimates.py followed by exp7_report.py, and fixed_block_hash.json from
+exp7c_fixed_block_hash.py; EXP5_DIR from exp5_tool_benchmark.py --report and
+exp5_fp_categories.py; EXP6_DIR from exp6_gassaver_pecatch.py; the remaining files from exp3b,
+exp3, exp4, exp5b and exp1b. Tables and figures are written as LaTeX fragments (they need graphicx
+and pgfplots), the numbers cited in the text as numbers.json. --fill replaces the @@NAME@@
+placeholders of a text by these numbers; a .md file gets them as plain text. The script stops if a
+placeholder has no value, or if a statement made in words does not hold in the data
+(check_claims).
 """
 
 import argparse
 import csv
+import gzip
 import json
 import math
 import os
@@ -73,16 +75,23 @@ SCENARIO_SHORT = {                       # also the row order of the calibration
     "clear a nonzero slot that is not otherwise accessed (cold)": "cold slot",
     "initialise both co-located variables (zero->nonzero)": "first write of both together",
     "first write of one variable, neighbour already set (zero->nonzero)":
-        "first write of one, neighbour set",
+        "first write of one, neighbor set",
     "update both (nonzero->nonzero)": "update both",
     "read both": "read both",
     "update one variable only": "update one",
-    "clear one variable, neighbour stays set (nonzero->zero)": "clear one, neighbour set",
+    "clear one variable, neighbour stays set (nonzero->zero)": "clear one, neighbor set",
     "deployment (variables not initialised)": "deployment, neither set",
 }
 SCENARIO_ORDER = list(SCENARIO_SHORT)
 SHARED = ["inefficient_memory_usage", "post_increment", "potential_bitshift_optimization"]
 VERSIONS = ["0.4.26", "0.5.17", "0.6.12", "0.7.6", "0.8.20", "0.8.26", "0.8.30"]
+
+
+def read(path):
+    """Open a result file. The published results keep the large CSV files compressed (.gz)."""
+    if not os.path.exists(path) and os.path.exists(path + ".gz"):
+        return gzip.open(path + ".gz", "rt", newline="")
+    return open(path)
 
 
 def n(x, d=0):
@@ -107,21 +116,29 @@ def pct_ci(k, m):
     return "%.1f [%.1f, %.1f]" % (100 * k / m, 100 * lo, 100 * hi)
 
 
-def table(caption, label, cols, header, rows, notes="", wide=False):
-    env = "table*" if wide else "table"
-    width = "\\textwidth" if wide else "\\columnwidth"
-    out = ["\\begin{%s}[t]" % env, "\\centering", "\\caption{%s}" % caption,
-           "\\label{%s}" % label, "\\footnotesize",
-           # scale down only if wider than the text block (needs graphicx)
-           "\\resizebox{\\ifdim\\width>%s %s\\else\\width\\fi}{!}{%%" % (width, width),
-           "\\begin{tabular}{%s}" % cols, "\\hline"]
-    out += [" & ".join(header) + " \\\\", "\\hline"]
+def table(caption, label, cols, header, rows, notes="", wide=False, spanner="", place="t",
+          width=None):
+    """A ruled table with bold headers. A header cell may hold several lines, separated by a
+    newline; `spanner` is an optional row above the header; "---" in `rows` draws a rule. `width`
+    sets the text to that width instead of shrinking the table only when it is too wide."""
+    env, col = ("table*", "\\textwidth") if wide else ("table", "\\columnwidth")
+    lines = [h.split("\n") for h in header]
+    depth = max(len(x) for x in lines)
+    head = [" & ".join("\\textbf{%s}" % x[i] if i < len(x) and x[i] else "" for x in lines) +
+            " \\\\" for i in range(depth)]
+    out = ["\\begin{%s}[%s]" % (env, place), "\\centering", "\\caption{%s}" % caption,
+           "\\label{%s}" % label, "\\renewcommand{\\arraystretch}{1.2}",
+           "\\resizebox{%s}{!}{%%" % width if width else
+           # shrink the table only if it is wider than the text block
+           "\\resizebox{\\ifdim\\width>%s %s\\else\\width\\fi}{!}{%%" % (col, col),
+           "\\begin{tabular}{|%s|}" % "|".join(cols), "\\hline"]
+    out += ([spanner + " \\\\", "\\hline"] if spanner else []) + head + ["\\hline"]
     for r in rows:
         out.append("\\hline" if r == "---" else " & ".join(r) + " \\\\")
     out += ["\\hline", "\\end{tabular}}"]
     if notes:
-        out += ["\\par\\smallskip", "\\begin{minipage}{%s}\\scriptsize %s\\end{minipage}" % (
-            "0.95\\textwidth" if wide else "0.95\\columnwidth", notes)]
+        out += ["\\par\\smallskip", "\\begin{minipage}{%s}\\footnotesize %s\\end{minipage}" % (
+            col, notes)]
     out.append("\\end{%s}" % env)
     return "\n".join(out) + "\n"
 
@@ -159,17 +176,15 @@ def prevalence_table(runs):
         row += ["%s (%.1f)" % (n(st["with_pattern"]), 100 * st["with_pattern"] / st["contracts"]),
                 n(st["instances"]), "%s / %s / %s" % (n(st["instances"] - cond), n(cond), n(rej))]
     rows.append(row)
-    head = "\\multicolumn{1}{l}{}" + "".join(
-        " & \\multicolumn{3}{c}{%s corpus (%s contracts)}" % (label, n(data[c]["contracts"]))
-        for c, label, _ in used) + " \\\\\n" + "Pattern"
-    header = [head] + ["Contracts (\\%)", "Instances", "SAFE / COND. / rejected"] * len(used)
-    return table("Prevalence of the six patterns and verdicts of the applicability checks",
-                 "tab:prevalence", "l" + "rrr" * len(used), header, rows,
-                 "Contracts: number (\\%) of contracts with at least one reported instance. "
-                 "SAFE / COND. / rejected: verdicts of the applicability checks; rejected "
-                 "candidates are not counted as instances. $^{\\dagger}$Storage reset reports "
-                 "existing clears for information; it is not an optimization opportunity.",
-                 wide=True)
+    top = "".join(" & \\multicolumn{3}{c|}{\\textbf{%s corpus (%s contracts)}}" % (
+        label, n(data[c]["contracts"])) for c, label, _ in used)
+    return table("Prevalence of the Six Patterns and Verdicts of the Applicability Checks",
+                 "tab:prevalence", "l" + "rrr" * len(used),
+                 ["Pattern"] + ["Contracts (\\%)", "Instances", "Safe / cond. / rejected"] *
+                 len(used), rows,
+                 "Contracts: number (\\%) of contracts with at least one reported instance. Rejected "
+                 "candidates are not counted as instances. $^{\\dagger}$Reports existing clears for "
+                 "information; not an optimization opportunity.", wide=True, spanner=top)
 
 
 def mgas(x):
@@ -186,8 +201,8 @@ def impact_table(runs):
             continue
         st, es = load_run(runs[c])
         pot = es["_totals"]["potential"]
-        rows.append(["\\multicolumn{7}{l}{\\emph{%s corpus (%s contracts)}}" % (
-            label, n(st["contracts"]))])
+        rows += [["\\multicolumn{7}{|l|}{\\emph{%s corpus (%s contracts)}}" % (
+            label, n(st["contracts"]))], "---"]
         for p in PATTERN_NAMES:
             e = es.get(p) or {}
             if p in INFORMATIONAL_PATTERNS or not e.get("instances"):
@@ -207,16 +222,17 @@ def impact_table(runs):
         rows.append("---")
     if rows and rows[-1] == "---":
         rows.pop()
-    header = ["Pattern", "Constant", "Total, constants (M)", "One-time: median",
-              "total (M)", "Recurring: median", "total (M)"]
-    return table("Potential saving of the reported instances: fixed constants against "
-                 "context-aware estimates (gas)", "tab:impact", "lrrrrrr", header, rows,
-                 "Context-aware estimates for the newest compiler each pragma admits, Cancun, "
+    header = ["Pattern", "Per instance", "Total (M)"] + ["Median", "Total (M)"] * 2
+    return table("Potential Saving of the Reported Instances: Fixed Constants and Context-Aware "
+                 "Estimates (Gas)", "tab:impact", "lrrrrrr", header, rows,
+                 "Context-aware estimates for the newest compiler that each pragma admits, Cancun, "
                  "optimizer off / on. One-time savings are earned at deployment or when a "
-                 "variable is first set; recurring savings by every execution, counted once per "
-                 "instance with one loop iteration and a one-word argument. Medians per "
-                 "instance; totals in millions of gas. Constant: the fixed saving per instance "
-                 "used by a constant-based estimate.", wide=True)
+                 "variable is first set; recurring savings are earned by every execution and counted "
+                 "once per instance, with one loop iteration and a one-word argument. Medians are "
+                 "per instance; totals are in millions of gas.", wide=True,
+                 spanner=" & \\multicolumn{2}{c|}{\\textbf{Constants}} & "
+                 "\\multicolumn{2}{c|}{\\textbf{Context-aware, one-time}} & "
+                 "\\multicolumn{2}{c|}{\\textbf{Context-aware, recurring}}")
 
 
 def prevalence_series(run):
@@ -231,7 +247,7 @@ def threshold_counts(run):
     cols = {"fixed": None, "once_off": "once_off", "once_on": "once_on",
             "recurring_off": "recurring_off", "recurring_on": "recurring_on"}
     tot = {k: {} for k in cols}
-    for r in csv.DictReader(open(os.path.join(run, "estimates.csv"))):
+    for r in csv.DictReader(read(os.path.join(run, "estimates.csv"))):
         if r["pattern"] in INFORMATIONAL_PATTERNS:
             continue
         for k, col in cols.items():
@@ -255,17 +271,13 @@ def recall_table(oracle):
             if r.get("conditional_n") else "--"
         rows.append([SHORT[p].replace("$^{\\dagger}$", ""), n(tp + fn), n(tp + fp),
                      pct_ci(tp, tp + fn), pct_ci(tp, tp + fp), safe, cond])
-    notes = ("Held-out sample of %d modern contracts that compile as single files, disjoint from "
-             "the sample used during development. The oracle re-implements each pattern on the "
-             "solc typed AST and storage layout and shares no code with GasWise; a memory-to-"
-             "calldata candidate counts only if the rewritten contract compiles, and packing is "
-             "compared with the exact optimum. Recall and agreement with 95\\%% Wilson "
-             "intervals. SAFE and CONDITIONAL columns: GasWise detections of that class that "
-             "the oracle confirms." % sm["_files"])
-    return table("Recall and agreement of GasWise against an independent compiler-based oracle",
-                 "tab:recall", "lrrrrrr",
-                 ["Pattern", "Oracle", "GasWise", "Recall \\% [CI]", "Agreement \\% [CI]",
-                  "SAFE", "COND."], rows, notes, wide=True)
+    return table("Recall and Precision of GasWise Against the Compiler-Based Oracle (%d Held-Out "
+                 "Modern Contracts)" % sm["_files"], "tab:recall", "lrrrrrr",
+                 ["Pattern", "Oracle\ninstances", "GasWise\nfindings", "Recall (\\%)\n[95\\% CI]",
+                  "Precision (\\%)\n[95\\% CI]", "Safe\nconfirmed", "Conditional\nconfirmed"], rows,
+                 "Precision: share of GasWise's findings that are oracle instances. Safe and "
+                 "conditional confirmed: findings with that verdict that are oracle instances. "
+                 "Wilson intervals.", wide=True)
 
 
 # ------------------------------------------------------------------------------- calibration
@@ -303,21 +315,19 @@ def calibration_table(path, fork="CANCUN"):
                      .replace("<<", "$\\ll$").replace(">>", "$\\gg$").replace("_", "\\_")]
                     + vals)
         last = p
-    notes = ("Measured with anvil (Foundry 1.5.1), %s hard fork, one transaction per call; "
-             "receipt gas is net of refunds and the EIP-3529 cap. Each cell: optimizer off / on "
-             "(200 runs). Memory to calldata: per call with a one-word argument; storage-slot "
-             "packing and storage reset: per transaction; post increment and bit shifting: per "
-             "executed operation; constructor: per deployment. Negative: the rewrite costs gas. "
-             "-- = rewrite not expressible in that version. solc 0.8.30 targets Prague by default "
-             "and is shown on Prague, where the EIP-7623 calldata floor absorbs most calldata "
-             "savings. All %s measurements (Berlin to Prague) are in the replication package." % (
-                 fork.capitalize(), n(len(json.load(open(path))))))
-    return table("Measured saving of each rewrite by compiler version, optimizer setting and "
-                 "execution context (gas)", "tab:calibration", "ll" + "r" * len(VERSIONS),
+    notes = ("Measured with anvil (Foundry 1.5.1) on the %s hard fork, one transaction per call; gas "
+             "use is net of refunds and of the EIP-3529 cap. Each cell: optimizer off / on (200 "
+             "runs). Memory to calldata: per call with a one-word argument. Storage-slot packing and "
+             "storage reset: per transaction. Post increment and bit shifting: per executed "
+             "operation. Constructor: per deployment. Negative values: the rewrite costs gas. "
+             "--: not expressible in that version. Version 0.8.30 targets Prague by default and is "
+             "shown on Prague, where the EIP-7623 calldata floor absorbs most calldata savings." %
+             fork.capitalize())
+    return table("Measured Saving of Each Rewrite by Compiler Version, Optimizer Setting, and "
+                 "Execution Context (Gas)", "tab:calibration", "ll" + "r" * len(VERSIONS),
                  ["Pattern", "Context"] + ["solc %s%s" % (v, "" if use[v] == fork else
                                                           " (%s)" % use[v].capitalize())
-                                            for v in VERSIONS], rows, notes,
-                 wide=True)
+                                            for v in VERSIONS], rows, notes, wide=True)
 
 
 # ----------------------------------------------------------------------------- tool benchmark
@@ -333,6 +343,18 @@ def vsum(vs):
     return [sum(v[i] for v in vs) for i in range(4)] if vs else [0.0] * 4
 
 
+def pair(c, d=1):
+    """'precision / recall' in percent of one tool on one pattern."""
+    if not c["covered"]:
+        return "n/a"
+    return " / ".join("%.*f" % (d, 100 * c["tp"] / (c["tp"] + c[x])) if c["tp"] + c[x] else "--"
+                      for x in ("fp", "fn"))
+
+
+def tool_name(t):
+    return t.replace("SAFE only", "safe only")
+
+
 def benchmark_tables(exp5):
     b = json.load(open(os.path.join(exp5, "benchmark.json")))
     tools = [t for t in b["all"] if not t.startswith("_")]
@@ -341,48 +363,37 @@ def benchmark_tables(exp5):
     rows = []
     for p in PATTERN_NAMES:
         g = b["all"]["GasWise"]["per_pattern"][p]
-        row = [SHORT[p].replace("$^{\\dagger}$", ""), n(g["tp"] + g["fn"])]
-        for t in tools:
-            c = b["all"][t]["per_pattern"][p]
-            if not c["covered"]:
-                row.append("n/a")
-            else:
-                prec = "%.1f" % (100 * c["tp"] / (c["tp"] + c["fp"])) if c["tp"] + c["fp"] else "--"
-                rec = "%.1f" % (100 * c["tp"] / (c["tp"] + c["fn"])) if c["tp"] + c["fn"] else "--"
-                row.append("%s / %s" % (prec, rec))
-        rows.append(row)
-    pr = table("Precision / recall (\\%%) of each tool against the oracle on the shared benchmark "
-               "(%d held-out contracts)" % b["all"]["GasWise"]["files"], "tab:benchmark-pr",
-               "lr" + "r" * len(tools), ["Pattern", "Oracle lines"] + tools, rows,
-               "Scored per (pattern, source line); packing per contract. n/a: the tool has no "
-               "rule for the pattern. A failed or timed-out analysis counts as missed instances; "
-               "the scores restricted to the %d contracts every tool analysed are in the "
+        rows.append([SHORT[p].replace("$^{\\dagger}$", ""), n(g["tp"] + g["fn"])] +
+                    [pair(b["all"][t]["per_pattern"][p]) for t in tools])
+    pr = table("Precision / Recall (\\%%) of Each Tool Against the Oracle on the Shared Benchmark "
+               "(%d Contracts)" % b["all"]["GasWise"]["files"], "tab:benchmark-pr",
+               "lr" + "r" * len(tools), ["Pattern", "Oracle lines"] + [tool_name(t) for t in tools],
+               rows, "Scored per pattern and source line; packing per contract. n/a: the tool has no "
+               "rule for the pattern. A contract that a tool fails to analyze counts as missed "
+               "instances. The scores on the %d contracts that every tool analyzed are in the "
                "replication package." % b["common_files"], wide=True)
     tot = b["potential"]
     rows = []
     for t in tools:
         r = b["all"][t]
         cov = sum(1 for c in r["per_pattern"].values() if c["covered"])
-        fails = r["failures"] or {}
         own = vsum(r["per_pattern"][x]["impact"] for x in SHARED)
-        rows.append([t, "%d/6" % cov, "%d/%d" % (r["analysed"], r["files"]),
-                     ", ".join("%s %d" % kv for kv in sorted(fails.items())) or "--",
+        rows.append([tool_name(t), "%d of %d" % (cov, len(PATTERN_NAMES)),
+                     "%d/%d" % (r["analysed"], r["files"]),
                      "%.2f / %.2f" % (r["mean_seconds"], r["median_seconds"])
                      if r["mean_seconds"] is not None else "--",
-                     n(r["other_findings"]), share_pair(r["impact"], tot, 0),
-                     share_pair(r["impact"], tot, 2), share_pair(own, sh, 2)])
-    eff = table("Coverage, efficiency and optimization impact on the shared benchmark",
-                "tab:benchmark-impact", "lrrrrrrrr",
-                ["Tool", "Patterns", "Analysed", "Failures", "Runtime s (mean / median)",
-                 "Other gas findings", "One-time impact \\%", "Recurring impact \\%",
-                 "Recurring, shared patterns \\%"], rows,
-                "Impact: measured saving of the tool's correct findings as a share of the saving "
-                "of all oracle instances, each valued in its context by the estimator (Cancun; "
-                "optimizer off / on). The benchmark's potential is %s / %s gas one-time and "
-                "%s / %s gas recurring per execution of every instance. Shared patterns: the "
-                "three that another tool also covers (memory to calldata, post increment, bit "
-                "shifting; %s / %s gas). Other gas findings fall outside the six patterns and "
-                "were not adjudicated. Every tool had the same 60 s limit per contract." % (
+                     share_pair(r["impact"], tot, 0), share_pair(r["impact"], tot, 2),
+                     share_pair(own, sh, 2), n(r["other_findings"])])
+    eff = table("Coverage, Runtime, and Optimization Impact on the Shared Benchmark",
+                "tab:benchmark-impact", "lrrrrrrr",
+                ["Tool", "Patterns\ncovered", "Contracts\nanalyzed", "Runtime (s),\nmean / median",
+                 "One-time\nimpact (\\%)", "Recurring\nimpact (\\%)",
+                 "Recurring impact,\nshared patterns (\\%)", "Other gas\nfindings"], rows,
+                "Impact: measured saving of the tool's correct findings as a share of the saving of all "
+                "oracle instances, optimizer off / on. All instances together offer %s / %s gas once "
+                "and %s / %s gas with every execution. Shared patterns: memory to calldata, post "
+                "increment, and bit shifting (%s / %s gas), which another tool also covers. Other gas "
+                "findings lie outside the six patterns and were not adjudicated." % (
                     tuple(n(x) for x in tot) + (n(sh[2]), n(sh[3]))), wide=True)
     return pr, eff
 
@@ -391,14 +402,14 @@ def benchmark_tables(exp5):
 
 def validation_table(runs):
     """runs: corpus -> exp7 output directory with summary.json (exp7_report.py)."""
-    x = lambda v, f="%.2f": "--" if v is None else f % v                     # noqa: E731
+    x = lambda v, f="%.2f": "--" if v is None else (f % v).replace("-", "$-$")   # noqa: E731
     rows = []
     for c, label, _ in CORPORA:
         if c not in runs:
             continue
         s = json.load(open(os.path.join(runs[c], "summary.json")))
-        rows.append(["\\multicolumn{8}{l}{\\emph{%s corpus (%s contracts measured)}}" % (
-            label, n(s["contracts"].get("measured", 0)))])
+        rows += [["\\multicolumn{10}{|l|}{\\emph{%s corpus (%s contracts)}}" % (
+            label, n(s["contracts"].get("measured", 0)))], "---"]
         for p, d in s["patterns"].items():
             for o in ("off", "on"):
                 r = d[o]
@@ -409,26 +420,26 @@ def validation_table(runs):
                     if o == "off" else "", o, "%s / %s" % (n(r["contracts"]),
                                                           n(r["transactions"])),
                     n(r["measured"]), x(r["estimate_ratio"]), x(r["fixed_ratio"]),
-                    "%.0f / %.0f" % (100 * r["within10"], 100 * r["fixed_within10"]),
-                    "%s / %s" % (n(r["median_error"]), n(r["fixed_median_error"]))])
+                    x(100 * r["within10"], "%.0f"), x(100 * r["fixed_within10"], "%.0f"),
+                    n(r["median_error"]), n(r["fixed_median_error"])])
         rows.append("---")
     if rows and rows[-1] == "---":
         rows.pop()
-    return table("Estimated against measured saving on real contracts", "tab:validation",
-                 "llrrrrrr", ["Pattern", "Opt.", "Contracts / transactions", "Measured (gas)",
-                              "Context-aware / measured", "Constant / measured",
-                              "Within 10\\% (\\%)", "Median error (gas)"], rows,
-                 "All rewrites of a pattern applied to a contract; the original and the "
-                 "rewritten contract deployed to the same address and called with identical "
-                 "transactions. Transactions that execute at least one rewritten instance. "
-                 "Context-aware / measured and constant / measured: ratio of the totals "
-                 "(1.00 = exact). Within 10\\%: share of transactions whose estimate lies "
-                 "within 10\\% of the measured saving, context-aware / constant. Median "
-                 "error: median absolute error per transaction, context-aware / constant.",
-                 wide=True)
+    return table("Estimated and Measured Savings on Real Contracts", "tab:validation",
+                 "llrrrrrrrr", ["Pattern", "Opt.", "Contracts /\ntransactions",
+                                "Measured\nsaving (gas)"] + ["Context-\naware", "Constant"] * 3,
+                 rows,
+                 "All rewrites of a pattern applied to a contract at once. Transactions: those that "
+                 "execute at least one rewritten instance. Estimate / measured: ratio of the totals "
+                 "(1.00 is exact). Within 10\\%: share of the transactions whose estimate lies within "
+                 "10\\% of the measured saving. Median error: median absolute error per transaction.",
+                 wide=True, spanner="\\multicolumn{4}{|c|}{} & "
+                 "\\multicolumn{2}{c|}{\\textbf{Estimate / measured}} & "
+                 "\\multicolumn{2}{c|}{\\textbf{Within 10\\% (\\%)}} & "
+                 "\\multicolumn{2}{c|}{\\textbf{Median error (gas)}}")
 
 
-def gasaver_table(exp6):
+def gassaver_table(exp6):
     s = json.load(open(os.path.join(exp6, "summary.json")))
     rc = s["recompile_check"]
 
@@ -436,27 +447,24 @@ def gasaver_table(exp6):
         return rc.get("%s: %s, %s" % (o, a, oc), 0)
 
     rows = []
-    for o, label in (("also reported by GaSaver", "Reported by GaSaver and GasWise"),
-                     ("GasWise only", "Reported by GasWise only")):
+    for o, label in (("also reported by GasSaver", "GasSaver and GasWise"),
+                     ("GasWise only", "GasWise only")):
         nc = sum(v for k, v in rc.items() if k.startswith(o + ":") and
                  ("standalone" in k or "pragma" in k or "rewritable" in k))
         rows.append([label, n(g(o, "safe", "compiles")), n(g(o, "safe", "fails")),
                      n(g(o, "conditional", "compiles")), n(g(o, "conditional", "fails")), n(nc)])
-    notes = ("Nine open-source projects of the PeCatch benchmark (%d source files without tests "
-             "and mocks). GaSaver reported %d memory parameters (external-function findings), all "
-             "adjudicated true by the PeCatch authors; GasWise reports %d of them (%d SAFE) and "
-             "%d further candidates. Each candidate was checked by recompiling the project file "
-             "with that single parameter changed to calldata." % (
-                 s["files_analysed"], s["gasaver_memory_params"], s["gaswise_found_of_gasaver"],
-                 s["gaswise_found_of_gasaver_safe"], s["gaswise_extra_candidates"]))
-    return table("Memory-to-calldata candidates of GasWise and GaSaver on the PeCatch benchmark: "
-                 "does the rewrite compile?", "tab:gasaver", "lrrrrr",
-                 ["Candidates", "SAFE: compiles", "SAFE: fails", "COND.: compiles",
-                  "COND.: fails", "Not checkable"], rows, notes)
+    return table("Memory-to-Calldata Candidates on the PeCatch Benchmark: Does the Rewrite Compile?",
+                 "tab:gassaver", "lrrrrr",
+                 ["Reported by", "Safe,\ncompiles", "Safe,\nfails", "Conditional,\ncompiles",
+                  "Conditional,\nfails", "Not\nchecked"], rows,
+                 "Nine open-source projects, %d source files without tests and mocks. Safe and "
+                 "conditional: GasWise's verdict. Each candidate was changed to calldata on its own and "
+                 "the project file recompiled. Not checked: the file itself does not compile outside "
+                 "its project." % s["files_analysed"])
 
 
 def bytecode_table(path):
-    """Table 5: bytecode sizes of the paper's example pairs (exp3b_bytecode_size.py)."""
+    """Bytecode sizes of the paper's example pairs (exp3b_bytecode_size.py)."""
     recs = json.load(open(path))
     rows = []
     for o in (False, True):
@@ -471,52 +479,58 @@ def bytecode_table(path):
             rows.append([str(r["pattern"]), name, "on" if o else "off"] + cells)
         rows.append("---")
     rows.pop()
-    return table("Creation and runtime bytecode sizes before and after each rewrite (bytes, solc "
-                 "%s)" % recs[0]["solc"], "tab:bytecode", "llrrrrrrr",
-                 ["Pattern", "Rewrite", "Opt.", "Creation before", "after", "change",
-                  "Runtime before", "after", "change"], rows,
-                 "The pairs are the examples of Figs.~3--8 with exactly the rewrite GasWise "
-                 "suggests, compiled without the metadata trailer.", wide=True)
+    return table("Creation and Runtime Bytecode Sizes Before and After Each Rewrite (Bytes, "
+                 "\\texttt{solc} %s)" % recs[0]["solc"], "tab:bytecode_usage", "clcrrrrrr",
+                 ["Pattern", "Rewrite", "Opt."] + ["Before", "After", "$\\Delta$"] * 2, rows,
+                 "The pairs are the examples of Figs.~\\ref{fig:p1}--\\ref{fig:p6}, compiled without "
+                 "the metadata trailer.", wide=True,
+                 spanner="\\multicolumn{3}{|c|}{} & \\multicolumn{3}{c|}{\\textbf{Creation code}} & "
+                 "\\multicolumn{3}{c|}{\\textbf{Runtime code}}")
 
 
 def compiler_table(path):
-    """Table 6: compiler version, optimizer and bytecode size (exp3_compiler_study.py)."""
+    """Compiler version, optimizer and bytecode size (exp3_compiler_study.py)."""
     d = json.load(open(path))
-    rows = [[k.split()[0], k.split()[1], n(v[0], 1), n(v[1], 1)] for k, v in d["mean"].items()]
-    return table("Effect of compiler version and optimizer on emitted bytecode (%d contracts of "
-                 "the shared benchmark)" % d["measured"], "tab:compiler", "llrr",
-                 ["Compiler (solc)", "Optimizer", "Mean creation bytecode (B)",
-                  "Mean runtime bytecode (B)"], rows,
-                 "Contracts of the benchmark whose pragma admits both versions; sizes are summed "
-                 "over the contracts of a file. Optimizer on: 200 runs.")
+    rows = [["solc " + k.split()[0], k.split()[1], n(v[0], 1), n(v[1], 1)]
+            for k, v in d["mean"].items()]
+    return table("Effect of Compiler Version and Optimizer on Emitted Bytecode (%d Contracts)" %
+                 d["measured"], "tab:compiler", "lcrr",
+                 ["Compiler", "Optimizer", "Mean creation\nbytecode (B)",
+                  "Mean runtime\nbytecode (B)"], rows,
+                 "Contracts of the shared benchmark whose pragma admits both versions. Sizes are "
+                 "summed over the contracts of a file. Optimizer on: 200 runs.")
 
 
 def scalability_table(path):
-    """Table 9 (exp4_scalability.py)."""
+    """Runtime and memory use by corpus size (exp4_scalability.py)."""
     rows = [[n(r["contracts"]), n(r["seconds"], 2), n(r["ms_per_contract"], 1),
              n(r["peak_rss_mb"], 1)] for r in json.load(open(path))]
-    return table("Runtime scalability of GasWise", "tab:scalability", "rrrr",
-                 ["Contracts", "Total runtime (s)", "Average per contract (ms)",
-                  "Peak RSS (MB)"], rows)
+    return table("Runtime Scalability of GasWise", "tab:scalability", "rrrr",
+                 ["Contracts", "Total\nruntime (s)", "Average per\ncontract (ms)",
+                  "Peak RSS\n(MB)"], rows)
+
+
+COLORS = ("%% needs pgfplots (compat=1.18) and the colors\n"
+          "%% \\definecolor{corpusHistorical}{RGB}{49,105,163}\n"
+          "%% \\definecolor{corpusModern}{RGB}{224,135,57}\n")
 
 
 def scalability_figure(path):
-    """Fig. 11 in the style of the other figures (pgfplots)."""
+    """Total runtime against corpus size, in the style of the other figures (pgfplots)."""
     d = json.load(open(path))
     pts = " ".join("(%d, %.1f)" % (r["contracts"], r["seconds"]) for r in d)
     last = d[-1]
     top = int(last["seconds"] * 1.1 / 100 + 1) * 100
-    return ("%% requires: \\usepackage{pgfplots} \\pgfplotsset{compat=1.18} and the colour\n"
-            "%% \\definecolor{corpusHistorical}{HTML}{4169E1}\n"
-            "\\begin{figure}[t]\n\\centering\n\\begin{tikzpicture}\n\\begin{axis}[\n"
+    return (COLORS + "\\begin{figure}[t]\n\\centering\n\\begin{tikzpicture}\n\\begin{axis}[\n"
             "    width=\\columnwidth, height=5.6cm, xmin=0, ymin=0, xmax=2600, ymax=%d,\n"
             "    xlabel={Number of contracts analyzed}, ylabel={Total runtime (s)},\n"
             "    label style={font=\\footnotesize}, tick label style={font=\\footnotesize},\n"
-            "    /pgf/number format/1000 sep={{,}}, scaled ticks=false,\n"
-            "    ymajorgrids=true, major grid style={dashed, gray!30},\n"
-            "    axis line style={gray!55}, tick style={gray!55},\n"
+            "    %s, /pgfplots/.cd, scaled ticks=false,\n"
+            "    ymajorgrids=true, major grid style={gray!25},\n"
+            "    axis x line*=bottom, axis y line*=left, axis line style={gray!55},\n"
+            "    tick style={gray!55},\n"
             "    legend style={at={(0.03,0.97)}, anchor=north west, font=\\footnotesize,\n"
-            "                  draw=gray!40}, legend cell align=left]\n"
+            "                  draw=none}, legend cell align=left]\n"
             "\\addplot[gray, dashed] coordinates {(0, 0) (%d, %.1f)};\n"
             "\\addlegendentry{Perfectly linear reference}\n"
             "\\addplot[corpusHistorical, thick, mark=*, mark size=1.6pt] coordinates {%s};\n"
@@ -524,24 +538,23 @@ def scalability_figure(path):
             "\\caption{Total analysis runtime against corpus size, with a perfectly linear "
             "reference through the origin and the full-corpus point.}\n"
             "\\label{fig:scalability}\n\\end{figure}\n" % (
-                top, last["contracts"], last["seconds"], pts))
+                top, TEXT_DIGITS, last["contracts"], last["seconds"], pts))
 
 
 def historical_tools_table(path):
-    """Table 8: coverage and runtime on 100 legacy contracts (exp5b_historical_tools.py)."""
+    """Coverage and runtime on 100 legacy contracts (exp5b_historical_tools.py)."""
     d = json.load(open(path))
-    rows = []
-    for t, r in d.items():
-        rows.append([t, "%d/%d" % (r["analysed"], r["contracts"]),
-                     ", ".join("%s %d" % kv for kv in sorted(r["failures"].items())) or "--",
-                     "%.2f / %.2f" % (r["mean_seconds"], r["median_seconds"]),
-                     n(r["findings_six_patterns"]), n(r["other_gas_findings"])])
-    return table("Analysis coverage and runtime on 100 historical contracts",
-                 "tab:historical-tools", "lrrrrr",
-                 ["Tool", "Analyzed", "Failures", "Runtime s (mean / median)",
-                  "Findings, six patterns", "Other gas findings"], rows,
-                 "Random sample of the historical corpus, one analysis at a time, limit of 60 s "
-                 "per contract and tool. Findings were not adjudicated.")
+    sec = lambda x: "--" if x is None else "%.2f" % x                        # noqa: E731
+    rows = [[t, "%d/%d" % (r["analysed"], r["contracts"]),
+             "%s / %s" % (sec(r["mean_seconds"]), sec(r["median_seconds"])) if r["analysed"]
+             else "--", n(r["findings_six_patterns"]) if r["analysed"] else "--",
+             n(r["other_gas_findings"]) if r["analysed"] else "--"] for t, r in d.items()]
+    return table("Coverage and Runtime of the Four Tools on 100 Historical Contracts",
+                 "tab:measured_comparison", "lrrrr",
+                 ["Tool", "Contracts\nanalyzed", "Runtime (s),\nmean / median",
+                  "Findings,\nsix patterns", "Other gas\nfindings"], rows,
+                 "One analysis at a time, limit of 60 s per contract and tool. The findings were not "
+                 "adjudicated.")
 
 
 FIG_LABEL = {
@@ -554,41 +567,56 @@ FIG_LABEL = {
 }
 
 
-def figure(series, key, ylabel, ymax, caption, label, pct=False):
-    """pgfplots grouped bar chart in the style of the submitted Figs. 9 and 10. `series` maps
+TEXT_DIGITS = "/pgf/number format/.cd, assume math mode=true, fixed, 1000 sep={,}"
+
+
+def bar_panel(series, key, order, xlabel, caption, label, pct=False):
+    """Half-width panel: horizontal bars, one pair (historical, modern) per pattern. `series` maps
     corpus name -> {pattern: (instances, contracts_pct)}; key 0 = instances, 1 = percent."""
-    order = sorted(PATTERN_NAMES, key=lambda p: series.get("historical", series["modern"])[p][key])
-    coords = ", ".join(FIG_LABEL[p] for p in order)
-    fmt = (lambda v: "%.1f" % v) if pct else (lambda v: "%d" % v)
-    plots = []
-    style = {"historical": ("corpusHistorical", "Historical corpus ($N=2{,}503$)"),
-             "modern": ("corpusModern", "Modern corpus ($N=2{,}831$)")}
-    for c in ("historical", "modern"):
-        if c not in series:
-            continue
-        pts = " ".join("(%s, %s)" % (FIG_LABEL[p], fmt(series[c][p][key])) for p in order)
-        plots.append("        \\addplot[fill=%s, draw=none] coordinates { %s };\n"
-                     "        \\addlegendentry{%s}" % (style[c][0], pts, style[c][1]))
-    return ("%% requires: \\usepackage{pgfplots} \\pgfplotsset{compat=1.18}\n"
-            "%% \\definecolor{corpusHistorical}{HTML}{4169E1} "
-            "\\definecolor{corpusModern}{HTML}{C2410C}\n"
-            "\\begin{figure*}[t]\n\\centering\n\\resizebox{\\linewidth}{!}{%%\n"
-            "\\begin{tikzpicture}\n\\begin{axis}[\n"
-            "    width=17.4cm, height=7.6cm, ybar=6pt, bar width=9pt, ymin=0, ymax=%s,\n"
-            "    enlarge x limits=0.14, symbolic x coords={%s}, xtick=data,\n"
-            "    x tick label style={rotate=20, anchor=north east, align=right, font=\\footnotesize},\n"
-            "    ylabel={%s}, ylabel style={font=\\footnotesize},\n"
-            "    y tick label style={font=\\footnotesize}, scaled y ticks=false,\n"
-            "    yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={{,}}},\n"
-            "    ymajorgrids=true, major grid style={dashed, gray!30},\n"
-            "    axis line style={gray!55}, tick style={gray!55},\n"
-            "    legend style={at={(0.02,0.97)}, anchor=north west, font=\\footnotesize,\n"
-            "                  draw=gray!40, fill=white, fill opacity=0.9, text opacity=1},\n"
-            "    legend cell align=left, nodes near coords,\n"
-            "    nodes near coords style={font=\\tiny, inner sep=2pt, rotate=90, anchor=west,\n"
-            "        /pgf/number format/fixed, /pgf/number format/1000 sep={}, color=black!70},\n"
-            "]\n%s\n\\end{axis}\n\\end{tikzpicture}\n}\n\\caption{%s}\n\\label{%s}\n"
-            "\\end{figure*}\n" % (ymax, coords, ylabel, "\n".join(plots), caption, label))
+    top = max(series[c][p][key] for c in series for p in order)
+    style = {"historical": ("corpusHistorical", "Historical ($N=2{,}503$)"),
+             "modern": ("corpusModern", "Modern ($N=2{,}831$)")}
+    digits = TEXT_DIGITS + (", fixed zerofill, precision=1" if pct else "")
+    plots = "\n".join(
+        "\\addplot[fill=%s, draw=none] coordinates {%s};\n\\addlegendentry{%s}" % (
+            style[c][0], " ".join(("(%.1f,%s)" if pct else "(%d,%s)") %
+                                  (series[c][p][key], FIG_LABEL[p]) for p in order), style[c][1])
+        for c in ("modern", "historical") if c in series)       # the first one is drawn lowest
+    return ("\\begin{minipage}[t]{0.485\\textwidth}\n\\centering\n\\begin{tikzpicture}\n"
+            "\\begin{axis}[\n"
+            "    xbar=1pt, bar width=6pt, scale only axis, width=5.25cm, height=5.3cm,\n"
+            "    xmin=0, xmax=%d, enlarge y limits=0.1, ytick=data,\n"
+            "    symbolic y coords={%s},\n"
+            "    xlabel={%s}, label style={font=\\footnotesize},\n"
+            "    tick label style={font=\\footnotesize}, scaled ticks=false,\n"
+            "    xticklabel style={%s},\n"
+            "    xmajorgrids=true, major grid style={gray!25}, axis on top=false,\n"
+            "    axis x line*=bottom, axis y line*=left, axis line style={gray!55},\n"
+            "    tick style={gray!55}, ytick style={draw=none},\n"
+            "    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none,\n"
+            "        font=\\footnotesize, /tikz/every even column/.append style={column sep=8pt}},\n"
+            "    reverse legend, legend image code/.code={\\fill[#1] (0cm,-0.09cm) rectangle (0.3cm,0.11cm);},\n"
+            "    nodes near coords, every node near coord/.append style={\n"
+            "        font=\\fontsize{6.2}{7}\\selectfont,\n"
+            "        inner sep=1.5pt, color=black!75, %s},\n"
+            "]\n%s\n\\end{axis}\n\\end{tikzpicture}\n\\caption{%s}\n\\label{%s}\n"
+            "\\end{minipage}" % (
+                100 if pct else int(top * 1.14 / 500 + 1) * 500,
+                ",".join(FIG_LABEL[p] for p in reversed(order)), xlabel, TEXT_DIGITS, digits, plots, caption,
+                label))
+
+
+def corpora_figure(series):
+    """Occurrences and prevalence side by side, with the patterns in the same order."""
+    order = sorted(PATTERN_NAMES, key=lambda p: -series.get("historical", series["modern"])[p][0])
+    return (COLORS + "\\begin{figure*}[t]\n%s\\hfill\n%s\n\\end{figure*}\n" % (
+        bar_panel(series, 0, order, "Reported occurrences",
+                  "Reported occurrences of the six patterns in both corpora. Rejected candidates "
+                  "are excluded, and storage resets are reported for information only.",
+                  "fig:gas_cases"),
+        bar_panel(series, 1, order, "Contracts affected (\\%)",
+                  "Percentage of contracts with at least one reported occurrence of each pattern.",
+                  "fig:corpora", pct=True)))
 
 
 def fmt_pct(x, d=1):
@@ -597,7 +625,7 @@ def fmt_pct(x, d=1):
 
 def contracts_with(run, keep):
     """Contracts with at least one non-informational instance for which keep(row) holds."""
-    return len({r["file"] for r in csv.DictReader(open(os.path.join(run, "detections.csv")))
+    return len({r["file"] for r in csv.DictReader(read(os.path.join(run, "detections.csv")))
                 if r["pattern"] not in INFORMATIONAL_PATTERNS and keep(r)})
 
 
@@ -652,7 +680,7 @@ def corpus_numbers(v, run, k):
         v["%s_OVER1K_%s" % (k, name)] = fmt_pct(d[1000] / N)
     # instances whose estimate is positive / a cost of more than 10 gas
     sign = {}
-    for r in csv.DictReader(open(os.path.join(run, "estimates.csv"))):
+    for r in csv.DictReader(read(os.path.join(run, "estimates.csv"))):
         i = PATTERN_NAMES.index(r["pattern"]) + 1
         for part, tag in (("once", "ONCE"), ("recurring", "REC")):
             for o in ("off", "on"):
@@ -758,6 +786,10 @@ def validation_numbers(v, run, k):
             v["%sV_P1_%s_%s" % (k, o.upper(), tag)] = "%.0f\\%%" % (
                 100 * c[part] / c["measured"] if c["measured"] else 0)
         v["%sV_P1_%s_ABOVE" % (k, o.upper())] = n(c["more_than_100_above_estimate"])
+        v["%sV_P1_%s_BELOW" % (k, o.upper())] = n(c["more_than_10_below_estimate"])
+        v["%sV_P1_%s_NEG" % (k, o.upper())] = n(c["costs_gas"])
+        v["%sV_P1_%s_N" % (k, o.upper())] = n(c["contracts"])
+        v["%sV_P1_%s_WORST" % (k, o.upper())] = n(max(0, -c["min"]))
     # smallest and largest ratio of the totals over the patterns with at least 10 transactions
     for o in ("off", "on"):
         rs = [d[o] for d in s["patterns"].values() if d[o]["transactions"] >= 10]
@@ -782,7 +814,9 @@ def validation_numbers(v, run, k):
         d = s["deployment_side_effect"].get(p)
         if d:
             for o in ("off", "on"):
-                v["%sV_P%d_DEP_%s" % (k, i, o.upper())] = rng([d[o]["median"]])
+                q = "%sV_P%d_DEP_%s" % (k, i, o.upper())
+                v[q], v[q + "_N"] = rng([d[o]["median"]]), n(d[o]["contracts"])
+                v[q + "_NEG"], v[q + "_WORST"] = n(d[o]["costs_gas"]), n(max(0, -d[o]["min"]))
     for verdict in ("safe", "conditional"):
         b = s["behaviour"].get(verdict, {})
         v["%sV_BEH_%s" % (k, verdict.upper())] = n(sum(b.values()))
@@ -792,6 +826,31 @@ def validation_numbers(v, run, k):
     # transactions left out because they read values that differ between the two contracts
     v[k + "V_EXCL"] = n(sum(x["transactions"] for x in s["excluded"].values()))
     v[k + "V_EXCL_CON"] = n(len({c for x in s["excluded"].values() for c in x["contracts"]}))
+
+
+def validation_comparison(v, runs):
+    """Context-aware estimates against constants, over every pattern, corpus and optimizer
+    setting with measured transactions."""
+    two = lambda x: ("%.2f" % x).replace("-", "$-$")                         # noqa: E731
+    cells = {}
+    for k, run in runs.items():
+        for p, d in json.load(open(os.path.join(run, "summary.json")))["patterns"].items():
+            cells.update({(k, p, o): d[o] for o in ("off", "on") if d[o]["transactions"]})
+    err = {c: (abs(r["estimate"] - r["measured"]), abs(r["fixed"] - r["measured"]))
+           for c, r in cells.items()}
+    closer = [c for c, (e, f) in err.items() if e < f]
+    rest = [c for c in cells if c not in closer]
+    v["V_CELLS"], v["V_CLOSER"], v["V_REST"] = n(len(cells)), n(len(closer)), n(len(rest))
+    # where the constants are closer: by how much, relative to the measured saving
+    v["V_REST_GAP"] = "%.1f\\%%" % max(
+        [100 * (err[c][0] - err[c][1]) / abs(cells[c]["measured"]) for c in rest] or [0])
+    off = [r["estimate_ratio"] for (_, _, o), r in cells.items() if o == "off"]
+    v["V_OFF_MIN"], v["V_OFF_MAX"] = two(min(off)), two(max(off))
+    # effect of the single transaction with the largest error on the ratio of the totals
+    shift = {c: abs(r["estimate_ratio"] - r["estimate_ratio_without_largest_error"])
+             for c, r in cells.items() if r["estimate_ratio_without_largest_error"] is not None}
+    shift.pop(("M", "post_increment", "on"))                  # discussed separately in the text
+    v["V_MAX_SHIFT"] = two(max(shift.values()))
 
 
 def benchmark_numbers(v, exp5):
@@ -837,6 +896,19 @@ def benchmark_numbers(v, exp5):
         v["FP_%s_LINE" % tag] = n(sum(c.get("line attribution", 0) for c in mine))
 
 
+def failing_conditional(oracle, run):
+    """Conditional calldata findings that do not compile after the rewrite, and those among them
+    whose stated reason includes that the public function is also called internally."""
+    p2 = "inefficient_memory_usage"
+    fail = {(os.path.basename(r["file"]), r["key"]) for r in
+            csv.DictReader(read(os.path.join(oracle, "comparison.csv")))
+            if r["pattern"] == p2 and int(r["fp"] or 0)}
+    inner = {(os.path.basename(d["file"]), d["line"]) for d in
+             csv.DictReader(read(os.path.join(run, "detections.csv")))
+             if d["pattern"] == p2 and "also called internally" in d["reason"]}
+    return len(fail), len(fail & inner)
+
+
 def paper_numbers(a):
     """Every number the replacement text cites, keyed by its @@PLACEHOLDER@@ name."""
     v = {}
@@ -857,10 +929,12 @@ def paper_numbers(a):
                     "V_BEH_CONDITIONAL", "V_BEH_CONDITIONAL_DIFF", "V_BEH_CONDITIONAL_RUN",
                     "V_EXCL"):
             v["ALL" + key] = n(num(key))
+        v["ALLV_BEH"] = n(num("V_BEH_SAFE") + num("V_BEH_CONDITIONAL"))
         v["ALLV_BEH_REST"] = n(num("V_BEH_SAFE") + num("V_BEH_CONDITIONAL") -
                                num("V_BEH_SAFE_RUN") - num("V_BEH_CONDITIONAL_RUN"))
         for key in ("FIRST_EXP", "FIRST_OBS", "REC_EXP", "REC_OBS"):
             v["V_" + key] = n(num("V_" + key))
+        validation_comparison(v, {"H": a.validation_historical, "M": a.validation_modern})
     # recall (held-out) and calldata verdicts (held-out + development)
     if a.oracle:
         rj = json.load(open(os.path.join(a.oracle, "recall.json")))
@@ -874,6 +948,9 @@ def paper_numbers(a):
         c = rj["inefficient_memory_usage"]
         v["HO_SAFE_P2"] = "%d/%d" % (c["safe_agree"], c["safe_n"])
         v["HO_COND_P2"] = "%d/%d" % (c["conditional_agree"], c["conditional_n"])
+        fail, inner = failing_conditional(a.oracle, a.modern)
+        assert fail == c["conditional_n"] - c["conditional_agree"], "reasons not matched"
+        v["HO_COND_FAIL"], v["HO_COND_FAIL_INT"] = n(fail), n(inner)
         v["HO_SAFE_N"] = n(c["safe_n"])
         k, m = c["safe_agree"], c["safe_n"]
         if a.oracle_dev:
@@ -910,25 +987,30 @@ def paper_numbers(a):
         v["SC_FACTOR"] = n(d[-1]["seconds"] / d[0]["seconds"], 1)
         v["SC_MS"], v["SC_RSS"] = rng(ms), rng(rss)
         v["SC_FULL"] = n(d[-1]["seconds"])
+        v["SC_RSS_FIRST"], v["SC_RSS_LAST"] = n(rss[0]), n(rss[-1])
     if a.historical_tools:
         d = json.load(open(a.historical_tools))
         for t, tag in (("GasWise", "GW"), ("Slither", "SL"), ("solhint", "SH"),
                        ("4naly3er", "AN")):
-            v["HT_%s_DONE" % tag] = n(d[t]["analysed"])
-            v["HT_%s_TIME" % tag] = "%.2f" % d[t]["mean_seconds"]
-    if a.gasaver:
-        sg = json.load(open(os.path.join(a.gasaver, "summary.json")))
-        dg = json.load(open(os.path.join(a.gasaver, "details.json")))
+            v["HT_%s_DONE" % tag], x = n(d[t]["analysed"]), d[t]["mean_seconds"]
+            v["HT_%s_TIME" % tag] = "--" if x is None else "%.2f" % x
+    if a.fixed_block_hash:
+        d = json.load(open(a.fixed_block_hash))
+        v["FBH_FILES"], v["FBH_TX"] = n(len(d)), n(sum(x["transactions"] for x in d))
+        v["FBH_DIFF"] = n(sum(x["different"] for x in d))
+    if a.gassaver:
+        sg = json.load(open(os.path.join(a.gassaver, "summary.json")))
+        dg = json.load(open(os.path.join(a.gassaver, "details.json")))
         byt = {}
-        for key, cnt in sg["gasaver_findings_by_type"].items():
+        for key, cnt in sg["gassaver_findings_by_type"].items():
             t = key.split(" / ")[1]
             byt[t] = byt.get(t, 0) + cnt
         v["GS_TOTAL"] = n(sum(byt.values()))
         v["GS_EXT"] = n(byt.get("external-function", 0))
-        v["GS_PARAMS"] = n(sg["gasaver_memory_params"])
-        v["GS_SAFE"] = n(sg["gaswise_found_of_gasaver_safe"])
+        v["GS_PARAMS"] = n(sg["gassaver_memory_params"])
+        v["GS_SAFE"] = n(sg["gaswise_found_of_gassaver_safe"])
         v["GS_EXTRA"] = n(sg["gaswise_extra_candidates"])
-        both = [c for c in dg["gaswise_memory_to_calldata"] if c.get("also_gasaver")]
+        both = [c for c in dg["gaswise_memory_to_calldata"] if c.get("also_gassaver")]
         fails = [c for c in both if c.get("compiles") is False]
         v["GS_FAILS"] = n(len(fails))
         v["GS_COMPILES"] = n(sum(1 for c in both if c.get("compiles") is True))
@@ -939,13 +1021,12 @@ def paper_numbers(a):
     return v
 
 
-def letter_tables(v, a):
-    """The same tables in Markdown."""
+def markdown_tables(v, a):
+    """Recall and benchmark tables in Markdown."""
     name = {p: x.replace("$^{\\dagger}$", "") for p, x in SHORT.items()}
     if a.oracle:
         rj = json.load(open(os.path.join(a.oracle, "recall.json")))
-        md = ["| Pattern | Oracle instances | Recall % | Agreement of GasWise's findings with the "
-              "oracle % |", "|---|---|---|---|"]
+        md = ["| Pattern | Oracle instances | Recall % | Precision % |", "|---|---|---|---|"]
         for p in PATTERN_NAMES:
             tp, fn, fp = rj[p]["tp"], rj[p]["fn"], rj[p]["fp"]
             agree = pct_ci(tp, tp + fp)
@@ -958,7 +1039,7 @@ def letter_tables(v, a):
     if a.benchmark:
         b = json.load(open(os.path.join(a.benchmark, "benchmark.json")))
         tools = [t for t in b["all"] if not t.startswith("_")]
-        md = ["| Pattern | Oracle lines | " + " | ".join(tools) + " |",
+        md = ["| Pattern | Oracle lines | " + " | ".join(map(tool_name, tools)) + " |",
               "|---|---|" + "---|" * len(tools)]
         for p in PATTERN_NAMES:
             g = b["all"]["GasWise"]["per_pattern"][p]
@@ -969,12 +1050,12 @@ def letter_tables(v, a):
                     100 * c["tp"] / (c["tp"] + c["fp"]), 100 * c["tp"] / (c["tp"] + c["fn"])))
             md.append("| " + " | ".join(row) + " |")
         v["BENCH_PR_MD"] = "\n".join(md)
-        md = ["| Tool | Analysed | Mean runtime (s) | One-time impact % | Recurring impact % | "
+        md = ["| Tool | Analyzed | Mean runtime (s) | One-time impact % | Recurring impact % | "
               "Other gas findings |", "|---|---|---|---|---|---|"]
         for t in tools:
             r = b["all"][t]
             md.append("| %s | %d/%d | %.2f | %s | %s | %s |" % (
-                t, r["analysed"], r["files"], r["mean_seconds"],
+                tool_name(t), r["analysed"], r["files"], r["mean_seconds"],
                 share_pair(r["impact"], b["potential"], 0),
                 share_pair(r["impact"], b["potential"], 2), n(r["other_findings"])))
         v["BENCH_EFF_MD"] = "\n".join(md)
@@ -1004,16 +1085,51 @@ def check_claims(a):
         for p in PATTERN_NAMES:
             c, g = b["GasWise (SAFE only)"]["per_pattern"][p], b["GasWise"]["per_pattern"][p]
             claim(c["fp"] == 0, "SAFE findings have full precision on " + p)
-            others = [b[t]["per_pattern"][p]["tp"] for t in b
-                      if not t.startswith(("_", "GasWise"))]
-            claim(g["tp"] > max(others), "GasWise has the highest recall on " + p)
-        fast = b["GasWise"]["mean_seconds"]
-        claim(all(fast < b[t]["mean_seconds"] for t in ("Slither", "solhint", "4naly3er")),
-              "GasWise has the lowest mean runtime")
+            others = {t: b[t]["per_pattern"][p]["tp"] for t in b
+                      if not t.startswith(("_", "GasWise"))}
+            claim(g["tp"] >= max(others.values()), "no tool has a higher recall on " + p)
+            claim([t for t, tp in others.items() if tp == g["tp"]] ==
+                  (["solhint"] if p == "post_increment" else []),
+                  "only solhint matches the recall of GasWise, and only on post increment: " + p)
+        secs = [b[t]["mean_seconds"] for t in ("GasWise", "Slither", "solhint")]
+        claim(max(secs) < 1.75 * min(secs) and max(secs) < 1,
+              "GasWise, Slither and solhint need similar times, less than a second on average")
+        claim(b["4naly3er"]["mean_seconds"] > 2.5 * max(secs), "4naly3er takes the longest")
         claim(not any(c["covered"] for c in b["Slither"]["per_pattern"].values()),
               "Slither covers none of the patterns")
-    if a.gasaver:
-        d = json.load(open(os.path.join(a.gasaver, "details.json")))["gaswise_memory_to_calldata"]
+    if a.historical_tools:
+        d = json.load(open(a.historical_tools))
+        claim([d[t]["analysed"] for t in ("GasWise", "Slither", "solhint", "4naly3er")] ==
+              [100, 100, 99, 0], "coverage of the four tools on the historical contracts")
+    runs = {k: r for k, r in (("H", a.validation_historical), ("M", a.validation_modern)) if r}
+    data = {k: json.load(open(os.path.join(r, "summary.json"))) for k, r in runs.items()}
+    if len(data) == 2:
+        worse = [(k, p, o) for k, d in data.items() for p, x in d["patterns"].items()
+                 for o in ("off", "on") if x[o]["transactions"] and
+                 abs(x[o]["estimate"] - x[o]["measured"]) >= abs(x[o]["fixed"] - x[o]["measured"])]
+        claim(sorted(worse) == [("H", "non_payable_constructor", "on"),
+                                ("H", "post_increment", "off")],
+              "the two cases in which the constants are at least as close")
+        claim(all(not d["behaviour"].get("conditional", {}).get("different") for d in
+                  data.values()) and not data["M"]["behaviour"]["safe"].get("different"),
+              "behaviour differs only for safe rewrites in the historical sample")
+        claim(data["H"]["constructor_parts"]["on"]["costs_gas"] == 0 and
+              all(d["constructor_parts"]["off"]["costs_gas"] == 0 for d in data.values()) and
+              all(d["constructor_parts"]["on"]["other"] > 0 for d in data.values()),
+              "a payable constructor costs gas only in modern contracts with the optimizer")
+        dep = data["M"]["deployment_side_effect"]["inefficient_memory_usage"]
+        claim(dep["off"]["min"] < dep["on"]["min"] < 0 and
+              dep["off"]["contracts"] == dep["on"]["contracts"],
+              "largest increase of the deployment cost by a calldata rewrite")
+    if a.fixed_block_hash:
+        claim(not any(x["different"] for x in json.load(open(a.fixed_block_hash))),
+              "no behaviour difference is left with a fixed block hash")
+    share = load_run(a.modern)[1]
+    claim(all(share["post_increment"]["recurring_sum_" + o] <
+              0.01 * share["_totals"]["potential"]["recurring_" + o] for o in ("off", "on")),
+          "post increment contributes less than 1% of the recurring saving in modern contracts")
+    if a.gassaver:
+        d = json.load(open(os.path.join(a.gassaver, "details.json")))["gaswise_memory_to_calldata"]
         claim(not any(c.get("compiles") is False and c["applicability"] == "safe" for c in d),
               "no SAFE candidate of the PeCatch benchmark fails to compile")
     if bad:
@@ -1027,7 +1143,8 @@ def plain(x):
     return x.replace("\\%", "%").replace("--", "\u2013")
 
 
-def fill_template(template, out, values, text_only=False):
+def fill_template(template, out, values):
+    text_only = template.endswith(".md")
     text = open(template, encoding="utf-8").read()
     missing = sorted(set(re.findall(r"@@([A-Z0-9_]+)@@", text)) - set(values))
     if missing:
@@ -1037,20 +1154,35 @@ def fill_template(template, out, values, text_only=False):
     open(out, "w", encoding="utf-8").write(text)
 
 
+# where revision/results keeps the input of each option
+PUBLISHED = {
+    "modern": "modern_corpus_results", "historical": "historical_corpus_results",
+    "oracle": "recall_holdout", "oracle_dev": "recall",
+    "validation_modern": "validation/modern", "validation_historical": "validation/historical",
+    "fixed_block_hash": "validation/fixed_block_hash.json",
+    "benchmark": "tool_benchmark", "historical_tools": "historical_tools/summary.json",
+    "gassaver": "gassaver_pecatch", "adjudicated": "adjudicated_sample/adjudicated_sample.json",
+    "bytecode": "bytecode_size/bytecode_size.json",
+    "compiler": "compiler_study/compiler_study.json",
+    "scalability": "scalability/scalability.json",
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--modern", required=True)
+    ap.add_argument("--results", help="folder with the published results: sets every option "
+                                      "below that is not given")
+    ap.add_argument("--modern")
     ap.add_argument("--historical")
     ap.add_argument("--oracle")
     ap.add_argument("--oracle-dev", help="development oracle run (calldata verdicts)")
     ap.add_argument("--validation-modern", help="exp7 output directory, modern corpus")
     ap.add_argument("--validation-historical", help="exp7 output directory, historical corpus")
-    ap.add_argument("--template", help="LaTeX text to fill")
-    ap.add_argument("--filled", help="where to write the filled text")
-    ap.add_argument("--letter", help="a second text to fill")
-    ap.add_argument("--letter-filled", help="where to write the filled letter")
+    ap.add_argument("--fixed-block-hash", help="fixed_block_hash.json of exp7c")
+    ap.add_argument("--fill", nargs=2, action="append", default=[], metavar=("TEMPLATE", "OUTPUT"),
+                    help="text whose @@NAME@@ placeholders are to be filled (repeatable)")
     ap.add_argument("--benchmark")
-    ap.add_argument("--gasaver")
+    ap.add_argument("--gassaver")
     ap.add_argument("--bytecode", help="bytecode_size.json of exp3b_bytecode_size.py")
     ap.add_argument("--compiler", help="compiler_study.json of exp3_compiler_study.py")
     ap.add_argument("--scalability", help="scalability.json of exp4_scalability.py")
@@ -1060,6 +1192,12 @@ def main():
                                                           "calibration.json"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.results:
+        for option, where in PUBLISHED.items():
+            if getattr(a, option) is None:
+                setattr(a, option, os.path.join(a.results, *where.split("/")))
+    if not a.modern:
+        ap.error("--results or --modern is required")
     os.makedirs(a.out, exist_ok=True)
 
     def w(name, text):
@@ -1081,17 +1219,7 @@ def main():
         for p in PATTERN_NAMES:
             wr.writerow([p] + [x for c in series for x in
                                (series[c][p][0], "%.1f" % series[c][p][1])])
-    top = max(v[0] for c in series.values() for v in c.values())
-    w("fig_occurrences.tex", figure(
-        series, 0, "Reported occurrences", int(top * 1.25 / 500 + 1) * 500,
-        "Occurrences of the six patterns reported by GasWise (\\textsc{safe} and "
-        "\\textsc{conditional}; rejected candidates excluded) in the historical and modern "
-        "corpora. Storage reset is informational and not credited with a saving.",
-        "fig:occurrences"))
-    w("fig_prevalence.tex", figure(
-        series, 1, "Contracts affected (\\%)", 100,
-        "Percentage of contracts with at least one reported instance of each pattern, "
-        "normalized by corpus size.", "fig:prevalence", pct=True))
+    w("fig_corpora.tex", corpora_figure(series))
     w("tab_calibration.tex", calibration_table(a.calibration))
     if a.oracle:
         w("tab_recall.tex", recall_table(a.oracle))
@@ -1099,8 +1227,8 @@ def main():
         pr, eff = benchmark_tables(a.benchmark)
         w("tab_benchmark_pr.tex", pr)
         w("tab_benchmark_impact.tex", eff)
-    if a.gasaver:
-        w("tab_gasaver.tex", gasaver_table(a.gasaver))
+    if a.gassaver:
+        w("tab_gassaver.tex", gassaver_table(a.gassaver))
     if a.bytecode:
         w("tab_bytecode.tex", bytecode_table(a.bytecode))
     if a.compiler:
@@ -1116,15 +1244,12 @@ def main():
         w("tab_validation.tex", validation_table(val))
     check_claims(a)
     values = paper_numbers(a)
-    letter_tables(values, a)
+    markdown_tables(values, a)
     json.dump(values, open(os.path.join(a.out, "numbers.json"), "w"), indent=2, sort_keys=True)
     print("wrote numbers.json (%d values)" % len(values))
-    if a.template and a.filled:
-        fill_template(a.template, a.filled, values)
-        print("wrote", a.filled)
-    if a.letter and a.letter_filled:
-        fill_template(a.letter, a.letter_filled, values, text_only=True)
-        print("wrote", a.letter_filled)
+    for template, out in a.fill:
+        fill_template(template, out, values)
+        print("wrote", out)
 
 
 if __name__ == "__main__":

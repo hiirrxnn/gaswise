@@ -1,28 +1,29 @@
 """
-Experiment 6: GasWise against GaSaver on a shared, independently adjudicated
-benchmark.
+Experiment 6: GasWise against GasSaver on a shared, independently adjudicated benchmark.
 
-GaSaver (Zhao et al. 2023) has no public release. The artifact of the PeCatch study (He et al.,
-"How to Save My Gas Fees: Understanding and Detecting Real-World Gas Issues in Solidity
-Programs", https://github.com/PeCatch-Artifact/PeCatch-Artifact) contains (i) the source of the
-nine open-source projects used as its benchmark, (ii) the raw output of the tool it calls
-GasSaver on those projects (results/gassaver-output.txt), and (iii) the authors' true/false
-positive adjudication of that output (results/results.xlsx, sheet GasSaver-Result).
+GasSaver (Nguyen et al., "GasSaver: A Tool for Solidity Smart Contract Optimization", BSCI 2022)
+is not GaSaver (Zhao et al., "GaSaver: A Static Analysis Tool for Saving Gas", IEEE Transactions on
+Sustainable Computing 2023). We found no public copy of either tool, but the artifact of the PeCatch
+study (He et al., "How to Save My Gas Fees: Understanding and Detecting Real-World Gas Issues in
+Solidity Programs", https://github.com/PeCatch-Artifact/PeCatch-Artifact) contains (i) the source of
+the nine open-source projects used as its benchmark, (ii) the raw output of GasSaver on those
+projects (results/gassaver-output.txt), and (iii) the authors' true/false positive adjudication of
+that output (results/results.xlsx, sheet GasSaver-Result).
 
 This script runs GasWise on the same source trees (each project's main contract folder,
 without tests, mocks and vendored libraries) and compares, pattern by pattern:
 
-    GaSaver external-function (public -> external with memory -> calldata parameters)
+    GasSaver external-function (public -> external with memory -> calldata parameters)
         <-> GasWise memory to calldata                     (unit: memory parameter)
-    GaSaver state-data-arrangement  <-> GasWise storage slot packing
-    GaSaver struct-data-arrangement     (no GasWise counterpart: struct fields)
-    GaSaver constant-restrict-modification (no GasWise counterpart)
+    GasSaver state-data-arrangement  <-> GasWise storage slot packing
+    GasSaver struct-data-arrangement     (no GasWise counterpart: struct fields)
+    GasSaver constant-restrict-modification (no GasWise counterpart)
 
-A GasWise memory-to-calldata candidate that GaSaver does not report is checked by applying the
+A GasWise memory-to-calldata candidate that GasSaver does not report is checked by applying the
 rewrite and recompiling the project file with solc (imports resolved from the project), the same
 criterion the recall oracle uses.
 
-    python3 exp6_gasaver_pecatch.py --artifact /path/to/PeCatch-Artifact --out OUTDIR
+    python3 exp6_gassaver_pecatch.py --artifact /path/to/PeCatch-Artifact --out OUTDIR
 """
 
 import argparse
@@ -55,11 +56,11 @@ PROJECTS = {
     "v3-periphery-main": ("v3-periphery", "contracts"),
 }
 # tests and mocks are not production code; a project's own `contracts/lib/` (Seaport) and
-# `contracts/examples/` (Uniswap) are kept, as GaSaver reported findings in both
+# `contracts/examples/` (Uniswap) are kept, as GasSaver reported findings in both
 EXCLUDE = re.compile(r"/(test|tests|mocks|mock|node_modules)/")
 
 
-def parse_gasaver(path):
+def parse_gassaver(path):
     """Every result object in gassaver-output.txt, with the project it belongs to."""
     out, project = [], None
     dec = json.JSONDecoder()
@@ -164,7 +165,7 @@ def compiles(project_dir, rel, text, version):
 
 
 def origin(r):
-    return "also reported by GaSaver" if r.get("also_gasaver") else "GasWise only"
+    return "also reported by GasSaver" if r.get("also_gassaver") else "GasWise only"
 
 
 def main():
@@ -174,10 +175,10 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
-    gs = parse_gasaver(os.path.join(a.artifact, "results", "gassaver-output.txt"))
+    gs = parse_gassaver(os.path.join(a.artifact, "results", "gassaver-output.txt"))
     gas_types = collections.Counter((g["project"], g["type"]) for g in gs)
 
-    # GaSaver memory parameters per (project, function name)
+    # GasSaver memory parameters per (project, function name)
     gas_params = collections.Counter()
     for g in gs:
         if g["type"] == "external-function":
@@ -218,7 +219,7 @@ def main():
         got = gw_by_fn.get(key, [])
         matched[key] = min(n, len(got))
         if n > len(got):
-            missed.append({"project": key[0], "function": key[1], "gasaver_params": n,
+            missed.append({"project": key[0], "function": key[1], "gassaver_params": n,
                            "gaswise_params": len(got)})
     gas_total = sum(gas_params.values())
     hit = sum(matched.values())
@@ -227,16 +228,16 @@ def main():
         rs = sorted(gw_by_fn[key], key=lambda r: r["applicability"] != "safe")[:n]
         hit_safe += sum(1 for r in rs if r["applicability"] == "safe")
 
-    # GasWise candidates GaSaver did not report: recompile with calldata
+    # GasWise candidates GasSaver did not report: recompile with calldata
     extra = []
     used = collections.Counter()
     for r in gw_p2:
         key = (r["project"], r["function"])
         if used[key] < matched.get(key, 0):
             used[key] += 1
-            r["also_gasaver"] = True
+            r["also_gassaver"] = True
             continue
-        r["also_gasaver"] = False
+        r["also_gassaver"] = False
         extra.append(r)
     checked = collections.Counter()
     for r in gw_p2:
@@ -268,12 +269,12 @@ def main():
 
     summary = {
         "files_analysed": files,
-        "gasaver_findings_by_type": {"%s / %s" % k: v for k, v in sorted(gas_types.items())},
-        "gasaver_memory_params": gas_total,
+        "gassaver_findings_by_type": {"%s / %s" % k: v for k, v in sorted(gas_types.items())},
+        "gassaver_memory_params": gas_total,
         "gaswise_memory_params_in_scope": len(gw_p2),
-        "gaswise_found_of_gasaver": hit,
-        "gaswise_found_of_gasaver_safe": hit_safe,
-        "gasaver_params_missed_by_gaswise": missed,
+        "gaswise_found_of_gassaver": hit,
+        "gaswise_found_of_gassaver_safe": hit_safe,
+        "gassaver_params_missed_by_gaswise": missed,
         "gaswise_extra_candidates": len(extra),
         "recompile_check": dict(sorted(checked.items())),
         "gaswise_packing_in_scope": len(gw_p6),
@@ -284,16 +285,16 @@ def main():
     def cnt(orig, app, outcome):
         return checked.get("%s: %s, %s" % (orig, app, outcome), 0)
 
-    both, only = "also reported by GaSaver", "GasWise only"
-    md = ["# GasWise and GaSaver on the PeCatch benchmark", "",
-          "Nine open-source projects (%d source files after removing tests and mocks). GaSaver "
+    both, only = "also reported by GasSaver", "GasWise only"
+    md = ["# GasWise and GasSaver on the PeCatch benchmark", "",
+          "Nine open-source projects (%d source files after removing tests and mocks). GasSaver "
           "output and its true/false-positive adjudication come from the PeCatch artifact; "
           "GasWise was run on the same trees." % files, "",
           "| | Memory parameters |", "|---|---|",
-          "| GaSaver, adjudicated true (external-function) | %d |" % gas_total,
+          "| GasSaver, adjudicated true (external-function) | %d |" % gas_total,
           "| ... also reported by GasWise | %d (%d SAFE, %d CONDITIONAL) |" % (
               hit, hit_safe, hit - hit_safe),
-          "| GasWise candidates not reported by GaSaver | %d |" % len(extra), "",
+          "| GasWise candidates not reported by GasSaver | %d |" % len(extra), "",
           "Recompiling each project file with the single parameter changed to calldata:", "",
           "| Candidates | SAFE: compiles | SAFE: fails | CONDITIONAL: compiles | "
           "CONDITIONAL: fails | Not checkable |", "|---|---|---|---|---|---|"]
@@ -303,14 +304,14 @@ def main():
         md.append("| %s | %d | %d | %d | %d | %d |" % (
             o, cnt(o, "safe", "compiles"), cnt(o, "safe", "fails"),
             cnt(o, "conditional", "compiles"), cnt(o, "conditional", "fails"), nc))
-    md += ["", "Other GaSaver findings: %s. GasWise has no struct-field packing or "
+    md += ["", "Other GasSaver findings: %s. GasWise has no struct-field packing or "
            "constant-modification rule; it reports no state-variable packing in these "
-           "projects (GaSaver's single state-data-arrangement finding was adjudicated a false "
+           "projects (GasSaver's single state-data-arrangement finding was adjudicated a false "
            "positive)." % ", ".join("%s %d" % (k, v) for k, v in sorted(
                collections.Counter(g["type"] for g in gs).items()))]
     open(os.path.join(a.out, "summary.md"), "w").write("\n".join(md) + "\n")
     json.dump({"gaswise_memory_to_calldata": gw_p2, "gaswise_packing": gw_p6,
-               "gasaver": [{k: g[k] for k in ("project", "type", "before", "after")}
+               "gassaver": [{k: g[k] for k in ("project", "type", "before", "after")}
                            for g in gs]},
               open(os.path.join(a.out, "details.json"), "w"), indent=1)
     print(json.dumps(summary, indent=2))

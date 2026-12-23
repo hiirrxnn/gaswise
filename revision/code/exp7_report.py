@@ -125,7 +125,10 @@ def summarise(run):
         code = CODE_DEPOSIT * sum(r["code_bytes"] for r in v)
         out["constructor_parts"][o] = {
             "measured": total, "check": check, "deployed_code": code,
-            "other": total - check - code,
+            "other": total - check - code, "contracts": len(v),
+            "costs_gas": sum(r["measured"] < 0 for r in v),
+            "min": min((r["measured"] for r in v), default=None),
+            "more_than_10_below_estimate": sum(r["measured"] < r["estimate"] - 10 for r in v),
             "more_than_100_above_estimate": sum(r["measured"] - r["estimate"] > 100 for r in v)}
     # one-time side effect of the other rewrites: smaller or larger deployed code
     out["deployment_side_effect"] = {}
@@ -140,6 +143,7 @@ def summarise(run):
                 out["deployment_side_effect"].setdefault(p, {})[o] = {
                     "contracts": len(v), "median": st.median(v), "q1": q[len(q) // 4],
                     "q3": q[3 * len(q) // 4], "min": q[0], "max": q[-1],
+                    "costs_gas": sum(x < 0 for x in v),
                     "median_code_bytes": st.median(b)}
     # behaviour: every pair of transactions, by the verdict of the rewrites involved
     beh, reached = collections.defaultdict(collections.Counter), collections.Counter()
@@ -205,9 +209,11 @@ def markdown(name, s):
     cb = pk["on"]["code_bytes_added"] or {}
     for o, c in s["constructor_parts"].items():
         md += ["", "Constructor saving, optimizer %s: %d gas = %d for the check itself (estimate) + "
-               "%d for smaller deployed code + %d other; more than 100 gas above the estimate in "
-               "%d contracts." % (o, c["measured"], c["check"], c["deployed_code"], c["other"],
-                                  c["more_than_100_above_estimate"])]
+               "%d for smaller deployed code + %d other. Of %d contracts, %d are more than 100 gas "
+               "above the estimate, %d more than 10 gas below it, and %d cost gas." % (
+                   o, c["measured"], c["check"], c["deployed_code"], c["other"], c["contracts"],
+                   c["more_than_100_above_estimate"], c["more_than_10_below_estimate"],
+                   c["costs_gas"])]
     md += ["", "Packing, code added by the optimizer: median %s bytes per contract (quartiles %s, "
            "%s); %s gas in total, estimated %s. Without this term the estimate would be %s of "
            "the measured saving (optimizer on)." % (
@@ -219,12 +225,12 @@ def markdown(name, s):
            "Recurring saving of at least 1,000 gas (optimizer off): expected in %(expected)d "
            "contracts, observed in %(observed)d of them." % pk["off"]["recurring"], "",
            "| Deployment side effect (code size) | Contracts | Median off / on (gas) | "
-           "Interquartile range off | on |", "|---|---|---|---|---|"]
+           "Interquartile range off | on | More expensive off / on |", "|---|---|---|---|---|---|"]
     for p, c in s["deployment_side_effect"].items():
         a, b = c.get("off"), c.get("on")
-        md.append("| %s | %d | %.0f / %.0f | %d .. %d | %d .. %d |" % (
+        md.append("| %s | %d | %.0f / %.0f | %d .. %d | %d .. %d | %d / %d |" % (
             NAMES[p], a["contracts"], a["median"], b["median"], a["q1"], a["q3"], b["q1"],
-            b["q3"]))
+            b["q3"], a["costs_gas"], b["costs_gas"]))
     md += ["", "Behaviour (status, return data, logs): %s." % "; ".join(
         "%s rewrites: %d transactions, %d of which ran rewritten code, %d different" % (
             k, sum(v.values()), s["behaviour_rewrite_executed"].get(k, 0), v.get("different", 0))

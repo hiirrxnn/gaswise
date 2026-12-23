@@ -9,6 +9,7 @@ This repository holds the tool, the experiment scripts, their results and the pa
 | Path | Contents |
 |---|---|
 | `GasWise_Corrected/` | Corrected tool and experiments: `code/`, `results/`, `tables/`, `validation/`, plus notes on the paper corrections |
+| `revision/` | The revised tool with applicability checks and a calibrated gas estimator, the new experiments and their results; start with `revision/README.md` |
 | `submission/` | The submitted version: `code/`, `paper/`, `results/`, `validation/` and its own README with setup and reproduction steps |
 | `tool-code/` | The earlier tool: ANTLR grammar and generated parser, the optimiser and analysis scripts, and their CSV reports |
 | `paper/` | `GasWise_FINAL.tex`, the result tables (`TABLE_*.md`) and the manual validation CSVs (`task1_*`) |
