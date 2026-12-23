@@ -1,0 +1,122 @@
+[
+ {
+  "pattern": 1,
+  "transformation": "non-payable -> payable constructor",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 275,
+  "creation_after": 264,
+  "runtime_before": 185,
+  "runtime_after": 185
+ },
+ {
+  "pattern": 1,
+  "transformation": "non-payable -> payable constructor",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 130,
+  "creation_after": 119,
+  "runtime_before": 87,
+  "runtime_after": 87
+ },
+ {
+  "pattern": 2,
+  "transformation": "memory -> calldata",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 589,
+  "creation_after": 368,
+  "runtime_before": 561,
+  "runtime_after": 340
+ },
+ {
+  "pattern": 2,
+  "transformation": "memory -> calldata",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 308,
+  "creation_after": 207,
+  "runtime_before": 280,
+  "runtime_after": 181
+ },
+ {
+  "pattern": 3,
+  "transformation": "i++ -> ++i",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 693,
+  "creation_after": 691,
+  "runtime_before": 426,
+  "runtime_after": 424
+ },
+ {
+  "pattern": 3,
+  "transformation": "i++ -> ++i",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 475,
+  "creation_after": 475,
+  "runtime_before": 281,
+  "runtime_after": 281
+ },
+ {
+  "pattern": 4,
+  "transformation": "x*2, x/2 -> x<<1, x>>1",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 563,
+  "creation_after": 344,
+  "runtime_before": 535,
+  "runtime_after": 316
+ },
+ {
+  "pattern": 4,
+  "transformation": "x*2, x/2 -> x<<1, x>>1",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 238,
+  "creation_after": 152,
+  "runtime_before": 212,
+  "runtime_after": 126
+ },
+ {
+  "pattern": 5,
+  "transformation": "x = 0 -> delete x",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 224,
+  "creation_after": 221,
+  "runtime_before": 198,
+  "runtime_after": 195
+ },
+ {
+  "pattern": 5,
+  "transformation": "x = 0 -> delete x",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 173,
+  "creation_after": 173,
+  "runtime_before": 147,
+  "runtime_after": 147
+ },
+ {
+  "pattern": 6,
+  "transformation": "storage-slot packing",
+  "solc": "0.8.26",
+  "optimizer": false,
+  "creation_before": 701,
+  "creation_after": 704,
+  "runtime_before": 673,
+  "runtime_after": 676
+ },
+ {
+  "pattern": 6,
+  "transformation": "storage-slot packing",
+  "solc": "0.8.26",
+  "optimizer": true,
+  "creation_before": 355,
+  "creation_after": 332,
+  "runtime_before": 327,
+  "runtime_after": 304
+ }
+]

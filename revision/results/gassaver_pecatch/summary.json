@@ -1,0 +1,31 @@
+{
+  "files_analysed": 383,
+  "gassaver_findings_by_type": {
+    "openzeppelin / constant-restrict-modification": 1,
+    "openzeppelin / external-function": 27,
+    "openzeppelin / struct-data-arrangement": 1,
+    "seadrop / constant-restrict-modification": 1,
+    "seadrop / external-function": 2,
+    "seaport / external-function": 2,
+    "v2-periphery / state-data-arrangement": 1,
+    "v3-periphery / external-function": 2,
+    "v3-periphery / struct-data-arrangement": 4
+  },
+  "gassaver_memory_params": 58,
+  "gaswise_memory_params_in_scope": 79,
+  "gaswise_found_of_gassaver": 58,
+  "gaswise_found_of_gassaver_safe": 3,
+  "gassaver_params_missed_by_gaswise": [],
+  "gaswise_extra_candidates": 21,
+  "recompile_check": {
+    "GasWise only: conditional, compiles": 3,
+    "GasWise only: conditional, fails": 13,
+    "GasWise only: original does not compile standalone": 5,
+    "also reported by GasSaver: conditional, compiles": 34,
+    "also reported by GasSaver: conditional, fails": 20,
+    "also reported by GasSaver: original does not compile standalone": 3,
+    "also reported by GasSaver: safe, compiles": 1
+  },
+  "gaswise_packing_in_scope": 0,
+  "gaswise_packing_by_project": {}
+}

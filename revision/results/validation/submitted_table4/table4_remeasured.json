@@ -1,0 +1,381 @@
+[
+ {
+  "file": "587.sol",
+  "pattern": "non_payable_constructor",
+  "submitted_occurrences": 2,
+  "cost": "Deployment",
+  "submitted_estimate": 400,
+  "submitted_measured": 193,
+  "results": [
+   {
+    "contract": "Whitelist",
+    "tx": "deployment",
+    "profile": null,
+    "executions": 1,
+    "measured": 208,
+    "estimate": 206
+   },
+   {
+    "contract": "Token",
+    "tx": "deployment",
+    "profile": null,
+    "executions": 1,
+    "measured": 210,
+    "estimate": 210
+   }
+  ],
+  "solc": "0.4.26",
+  "measured_with": "0.4.26"
+ },
+ {
+  "file": "6811.sol",
+  "pattern": "non_payable_constructor",
+  "submitted_occurrences": 2,
+  "cost": "Deployment",
+  "submitted_estimate": 400,
+  "submitted_measured": 210,
+  "results": [
+   {
+    "contract": "XTVToken",
+    "tx": "deployment",
+    "profile": null,
+    "executions": 1,
+    "measured": 208,
+    "estimate": 210
+   }
+  ],
+  "solc": "0.4.26",
+  "measured_with": "0.4.26"
+ },
+ {
+  "file": "33501.sol",
+  "pattern": "post_increment",
+  "submitted_occurrences": 14,
+  "cost": "Deployment",
+  "submitted_estimate": 70,
+  "submitted_measured": 1022,
+  "results": [
+   {
+    "contract": "Gifto",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 3477,
+    "estimate": null
+   },
+   {
+    "contract": "Gifto",
+    "tx": "addInvestorList(address[])",
+    "profile": 0,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "Gifto",
+    "tx": "removeInvestorList(address[])",
+    "profile": 0,
+    "executions": 3,
+    "measured": 12,
+    "estimate": 15.0
+   },
+   {
+    "contract": "Gifto",
+    "tx": "addInvestorList(address[])",
+    "profile": 1,
+    "executions": 2,
+    "measured": 10,
+    "estimate": 10.0
+   },
+   {
+    "contract": "Gifto",
+    "tx": "removeInvestorList(address[])",
+    "profile": 1,
+    "executions": 2,
+    "measured": 8,
+    "estimate": 10.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 5673,
+    "estimate": null
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "confirmationCount(bytes32)",
+    "profile": 0,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "executeTransaction(bytes32)",
+    "profile": 0,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "isConfirmed(bytes32)",
+    "profile": 0,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "confirmationCount(bytes32)",
+    "profile": 1,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "executeTransaction(bytes32)",
+    "profile": 1,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "MultiSigWallet",
+    "tx": "isConfirmed(bytes32)",
+    "profile": 1,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   }
+  ],
+  "solc": "0.4.26",
+  "measured_with": "0.4.26"
+ },
+ {
+  "file": "571.sol",
+  "pattern": "post_increment",
+  "submitted_occurrences": 13,
+  "cost": "Deployment",
+  "submitted_estimate": 65,
+  "submitted_measured": 4329,
+  "results": [
+   {
+    "contract": "Token",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 5613,
+    "estimate": null
+   },
+   {
+    "contract": "Token",
+    "tx": "transferLocked(address,uint256[],uint256[])",
+    "profile": 0,
+    "executions": 3,
+    "measured": 15,
+    "estimate": 15.0
+   },
+   {
+    "contract": "Token",
+    "tx": "transferLocked(address,uint256[],uint256[])",
+    "profile": 1,
+    "executions": 2,
+    "measured": 10,
+    "estimate": 10.0
+   }
+  ],
+  "solc": "0.4.26",
+  "measured_with": "0.4.26"
+ },
+ {
+  "file": "31565.sol",
+  "pattern": "gas_refund",
+  "submitted_occurrences": 4,
+  "cost": "Execution",
+  "submitted_estimate": 19200,
+  "submitted_measured": 19393,
+  "results": [
+   {
+    "contract": "SafeMath",
+    "tx": "any",
+    "measured": 0,
+    "note": "identical bytecode"
+   },
+   {
+    "contract": "Telcoin",
+    "tx": "any",
+    "measured": null,
+    "note": "bytecode differs"
+   },
+   {
+    "contract": "TelcoinSale",
+    "tx": "any",
+    "measured": null,
+    "note": "bytecode differs"
+   },
+   {
+    "contract": "TelcoinSaleKYCEscrow",
+    "tx": "any",
+    "measured": null,
+    "note": "bytecode differs"
+   },
+   {
+    "contract": "TelcoinSaleToken",
+    "tx": "any",
+    "measured": 0,
+    "note": "identical bytecode"
+   }
+  ],
+  "solc": "0.4.18",
+  "lines_changed": 4,
+  "saving_per_clear": 5
+ },
+ {
+  "file": "1654.sol",
+  "pattern": "inefficient_storage_slots",
+  "submitted_occurrences": 1,
+  "cost": "Deployment",
+  "submitted_estimate": 20000,
+  "submitted_measured": 20980,
+  "results": [
+   {
+    "contract": "OwnerValidatorImpl",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 0,
+    "estimate": 0.0
+   },
+   {
+    "contract": "OwnerValidatorImpl",
+    "tx": "setTokenContract(address)",
+    "profile": 0,
+    "executions": null,
+    "measured": 19050,
+    "estimate": null
+   },
+   {
+    "contract": "OwnerValidatorImpl",
+    "tx": "tokenContract()",
+    "profile": 0,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "OwnerValidatorImpl",
+    "tx": "transferFromSender(address,uint256)",
+    "profile": 0,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "OwnerValidatorImpl",
+    "tx": "tokenContract()",
+    "profile": 1,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 45068,
+    "estimate": 43700.0
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "approve(address,uint256)",
+    "profile": 0,
+    "executions": null,
+    "measured": 2000,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "decimals()",
+    "profile": 0,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "ownerValidator()",
+    "profile": 0,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "approve(address,uint256)",
+    "profile": 1,
+    "executions": null,
+    "measured": 2000,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "decimals()",
+    "profile": 1,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "TokenContractImpl",
+    "tx": "ownerValidator()",
+    "profile": 1,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   }
+  ],
+  "solc": "0.4.11",
+  "measured_with": "0.4.26"
+ },
+ {
+  "file": "1155.sol",
+  "pattern": "inefficient_storage_slots",
+  "submitted_occurrences": 1,
+  "cost": "Deployment",
+  "submitted_estimate": 20000,
+  "submitted_measured": 20759,
+  "results": [
+   {
+    "contract": "ZethrBankroll",
+    "tx": "deployment",
+    "profile": null,
+    "executions": null,
+    "measured": 374,
+    "estimate": 0.0
+   },
+   {
+    "contract": "ZethrBankroll",
+    "tx": "receiveDividends()",
+    "profile": 0,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   },
+   {
+    "contract": "ZethrBankroll",
+    "tx": "receiveDividends()",
+    "profile": 1,
+    "executions": null,
+    "measured": -50,
+    "estimate": null
+   }
+  ],
+  "solc": "0.4.26",
+  "measured_with": "0.4.26"
+ }
+]

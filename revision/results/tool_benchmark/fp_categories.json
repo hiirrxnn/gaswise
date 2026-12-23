@@ -1,0 +1,26 @@
+{
+ "solhint: post_increment": {
+  "value used": 67
+ },
+ "solhint: inefficient_memory_usage": {
+  "parameter is written": 8
+ },
+ "4naly3er: inefficient_memory_usage": {
+  "does not compile": 94,
+  "no body": 30,
+  "internal or private": 3,
+  "other": 7,
+  "comment or string": 3,
+  "line attribution": 2,
+  "parameter is written": 1
+ },
+ "4naly3er: post_increment": {
+  "value used": 61,
+  "comment or string": 15
+ },
+ "4naly3er: potential_bitshift_optimization": {
+  "line attribution": 2,
+  "not a power of two": 3,
+  "comment or string": 5
+ }
+}

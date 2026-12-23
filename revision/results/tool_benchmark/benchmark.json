@@ -1,0 +1,962 @@
+{
+  "all": {
+    "GasWise": {
+      "analysed": 300,
+      "files": 300,
+      "failures": {},
+      "mean_seconds": 0.7369308718045553,
+      "median_seconds": 0.7124714851379395,
+      "other_findings": 0,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 268,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            54770.0,
+            56164.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 223,
+          "fn": 0,
+          "fp": 109,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            100373.30000000035,
+            35280.29999999994
+          ]
+        },
+        "post_increment": {
+          "tp": 657,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            3355.0,
+            1449.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 246,
+          "fn": 8,
+          "fp": 1,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            52998.0,
+            18336.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 455,
+          "fn": 3,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 220,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            4228000.0,
+            3418461.8000000003,
+            244349.0,
+            263363.0
+          ]
+        }
+      },
+      "impact": [
+        4282770.0,
+        3474625.8000000003,
+        401075.30000000034,
+        318428.29999999993
+      ]
+    },
+    "GasWise (SAFE only)": {
+      "analysed": 300,
+      "files": 300,
+      "failures": {},
+      "mean_seconds": 0.7369308718045553,
+      "median_seconds": 0.7124714851379395,
+      "other_findings": 0,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 268,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            54770.0,
+            56164.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 180,
+          "fn": 43,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            76355.70000000022,
+            27841.699999999917
+          ]
+        },
+        "post_increment": {
+          "tp": 657,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            3355.0,
+            1449.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 73,
+          "fn": 181,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            11721.0,
+            3663.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 448,
+          "fn": 10,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 211,
+          "fn": 9,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            4142750.0,
+            3355336.8000000003,
+            237650.0,
+            256138.0
+          ]
+        }
+      },
+      "impact": [
+        4197520.0,
+        3411500.8000000003,
+        329081.7000000002,
+        289091.6999999999
+      ]
+    },
+    "Slither": {
+      "analysed": 298,
+      "files": 300,
+      "failures": {
+        "error": 2
+      },
+      "mean_seconds": 0.9327070537029497,
+      "median_seconds": 0.8529469966888428,
+      "other_findings": 999,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 268,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 0,
+          "fn": 223,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "post_increment": {
+          "tp": 0,
+          "fn": 657,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 0,
+          "fn": 254,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 458,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 220,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "solhint": {
+      "analysed": 300,
+      "files": 300,
+      "failures": {},
+      "mean_seconds": 0.6660615571339925,
+      "median_seconds": 0.6621558666229248,
+      "other_findings": 27893,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 268,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 54,
+          "fn": 169,
+          "fp": 8,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            26641.59999999998,
+            8686.600000000004
+          ]
+        },
+        "post_increment": {
+          "tp": 657,
+          "fn": 0,
+          "fp": 67,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            3355.0,
+            1449.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 0,
+          "fn": 254,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 458,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 220,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        29996.59999999998,
+        10135.600000000004
+      ]
+    },
+    "4naly3er": {
+      "analysed": 285,
+      "files": 300,
+      "failures": {
+        "error": 14,
+        "timeout": 1
+      },
+      "mean_seconds": 2.4245096641674375,
+      "median_seconds": 2.39658522605896,
+      "other_findings": 27479,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 268,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 180,
+          "fn": 43,
+          "fp": 140,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            80812.30000000024,
+            28676.29999999992
+          ]
+        },
+        "post_increment": {
+          "tp": 573,
+          "fn": 84,
+          "fp": 76,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            2917.0,
+            1269.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 104,
+          "fn": 150,
+          "fp": 10,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            20634.27530364372,
+            6904.631578947367
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 458,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 220,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        104363.57530364396,
+        36849.93157894729
+      ]
+    },
+    "_potential_per_pattern": {
+      "inefficient_memory_usage": [
+        0.0,
+        0.0,
+        100373.30000000035,
+        35280.29999999994
+      ],
+      "post_increment": [
+        0.0,
+        0.0,
+        3355.0,
+        1449.0
+      ],
+      "non_payable_constructor": [
+        54770.0,
+        56164.0,
+        0.0,
+        0.0
+      ],
+      "potential_bitshift_optimization": [
+        0.0,
+        0.0,
+        54722.27530364372,
+        18932.631578947367
+      ],
+      "inefficient_storage_slots": [
+        4228000.0,
+        3418461.8000000003,
+        244349.0,
+        263363.0
+      ]
+    }
+  },
+  "common": {
+    "GasWise": {
+      "analysed": 284,
+      "files": 284,
+      "failures": {},
+      "mean_seconds": 0.7223924356447139,
+      "median_seconds": 0.7084741592407227,
+      "other_findings": 0,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 254,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            51908.0,
+            53232.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 194,
+          "fn": 0,
+          "fp": 97,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            87107.50000000028,
+            30926.499999999905
+          ]
+        },
+        "post_increment": {
+          "tp": 583,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            2975.0,
+            1346.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 225,
+          "fn": 8,
+          "fp": 1,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            49251.0,
+            17049.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 417,
+          "fn": 3,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 214,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            4133150.0,
+            3337654.8000000003,
+            242400.0,
+            261208.0
+          ]
+        }
+      },
+      "impact": [
+        4185058.0,
+        3390886.8000000003,
+        381733.5000000003,
+        310529.4999999999
+      ]
+    },
+    "GasWise (SAFE only)": {
+      "analysed": 284,
+      "files": 284,
+      "failures": {},
+      "mean_seconds": 0.7223924356447139,
+      "median_seconds": 0.7084741592407227,
+      "other_findings": 0,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 254,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            51908.0,
+            53232.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 165,
+          "fn": 29,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            70879.90000000018,
+            25937.899999999925
+          ]
+        },
+        "post_increment": {
+          "tp": 583,
+          "fn": 0,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            2975.0,
+            1346.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 66,
+          "fn": 167,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            11320.0,
+            3566.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 417,
+          "fn": 3,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 208,
+          "fn": 6,
+          "fp": 0,
+          "covered": true,
+          "impact": [
+            4082000.0,
+            3300739.8000000003,
+            237650.0,
+            256102.0
+          ]
+        }
+      },
+      "impact": [
+        4133908.0,
+        3353971.8000000003,
+        322824.9000000002,
+        286951.8999999999
+      ]
+    },
+    "Slither": {
+      "analysed": 284,
+      "files": 284,
+      "failures": {},
+      "mean_seconds": 0.9003857684807038,
+      "median_seconds": 0.8514952659606934,
+      "other_findings": 975,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 254,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 0,
+          "fn": 194,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "post_increment": {
+          "tp": 0,
+          "fn": 583,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 0,
+          "fn": 233,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 420,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 214,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "solhint": {
+      "analysed": 284,
+      "files": 284,
+      "failures": {},
+      "mean_seconds": 0.6592252649052043,
+      "median_seconds": 0.6620733737945557,
+      "other_findings": 25941,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 254,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 38,
+          "fn": 156,
+          "fp": 8,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            20059.99999999999,
+            6670.000000000005
+          ]
+        },
+        "post_increment": {
+          "tp": 583,
+          "fn": 0,
+          "fp": 63,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            2975.0,
+            1346.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 0,
+          "fn": 233,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 420,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 214,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        23034.99999999999,
+        8016.000000000005
+      ]
+    },
+    "4naly3er": {
+      "analysed": 284,
+      "files": 284,
+      "failures": {},
+      "mean_seconds": 2.4241768222459603,
+      "median_seconds": 2.39658522605896,
+      "other_findings": 27422,
+      "per_pattern": {
+        "non_payable_constructor": {
+          "tp": 0,
+          "fn": 254,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_memory_usage": {
+          "tp": 180,
+          "fn": 14,
+          "fp": 140,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            80812.30000000024,
+            28676.29999999992
+          ]
+        },
+        "post_increment": {
+          "tp": 573,
+          "fn": 10,
+          "fp": 76,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            2917.0,
+            1269.0
+          ]
+        },
+        "potential_bitshift_optimization": {
+          "tp": 102,
+          "fn": 131,
+          "fp": 10,
+          "covered": true,
+          "impact": [
+            0.0,
+            0.0,
+            20156.27530364372,
+            6734.631578947367
+          ]
+        },
+        "gas_refund": {
+          "tp": 0,
+          "fn": 420,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "inefficient_storage_slots": {
+          "tp": 0,
+          "fn": 214,
+          "fp": 0,
+          "covered": false,
+          "impact": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "impact": [
+        0.0,
+        0.0,
+        103885.57530364396,
+        36679.93157894729
+      ]
+    },
+    "_potential_per_pattern": {
+      "inefficient_memory_usage": [
+        0.0,
+        0.0,
+        87107.50000000028,
+        30926.499999999905
+      ],
+      "post_increment": [
+        0.0,
+        0.0,
+        2975.0,
+        1346.0
+      ],
+      "non_payable_constructor": [
+        51908.0,
+        53232.0,
+        0.0,
+        0.0
+      ],
+      "potential_bitshift_optimization": [
+        0.0,
+        0.0,
+        50975.27530364372,
+        17645.63157894737
+      ],
+      "inefficient_storage_slots": [
+        4133150.0,
+        3337654.8000000003,
+        242400.0,
+        261208.0
+      ]
+    }
+  },
+  "potential": [
+    4282770.0,
+    3474625.8000000003,
+    402799.57530364406,
+    319024.9315789473
+  ],
+  "common_files": 284
+}

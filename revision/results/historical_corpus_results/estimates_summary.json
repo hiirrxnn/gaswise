@@ -1,0 +1,372 @@
+{
+  "non_payable_constructor": {
+    "instances": 2553,
+    "unit": [
+      "gas per deployment"
+    ],
+    "fixed_constant": 200,
+    "median_off": 210.0,
+    "median_on": 198.0,
+    "sum_off": 533362.0,
+    "sum_on": 509658.0,
+    "min": 198.0,
+    "max": 222.0,
+    "positive_off": 2553,
+    "positive_on": 2553,
+    "scenarios_off": {
+      "standalone": 513,
+      "derived contract made payable": 2040
+    },
+    "once_sum_off": 533362.0,
+    "once_median_off": 210.0,
+    "once_sum_on": 509658.0,
+    "once_median_on": 198.0,
+    "recurring_sum_off": 0.0,
+    "recurring_median_off": 0.0,
+    "recurring_sum_on": 0.0,
+    "recurring_median_on": 0.0
+  },
+  "inefficient_memory_usage": {
+    "instances": 28,
+    "unit": [
+      "gas per call"
+    ],
+    "fixed_constant": 320,
+    "median_off": 159.8,
+    "median_on": 138.8,
+    "sum_off": 5189.200000000001,
+    "sum_on": 3956.2000000000003,
+    "min": -349.4,
+    "max": 996.6,
+    "positive_off": 28,
+    "positive_on": 28,
+    "scenarios_off": {
+      "bytes param, function reads length only": 8,
+      "uint[] param, function reads every element twice": 4,
+      "uint[] param, function reads every element (nested elements, fixed part only)": 2,
+      "uint[] param, function reads length only": 8,
+      "address[] param, function reads length only": 2,
+      "address[] param, function reads every element": 4
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": 5189.200000000001,
+    "recurring_median_off": 159.8,
+    "recurring_sum_on": 3956.2000000000003,
+    "recurring_median_on": 138.8
+  },
+  "post_increment": {
+    "instances": 6005,
+    "unit": [
+      "gas per call"
+    ],
+    "fixed_constant": 5,
+    "median_off": 5.0,
+    "median_on": 0.0,
+    "sum_off": 31077.0,
+    "sum_on": 786.0,
+    "min": 0.0,
+    "max": 9.0,
+    "positive_off": 6005,
+    "positive_on": 110,
+    "scenarios_off": {
+      "local loop counter": 3878,
+      "storage loop counter": 1052,
+      "local counter, separate statement": 995,
+      "local counter, unchecked": 80
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": 31077.0,
+    "recurring_median_off": 5.0,
+    "recurring_sum_on": 786.0,
+    "recurring_median_on": 0.0
+  },
+  "potential_bitshift_optimization": {
+    "instances": 1576,
+    "unit": [
+      "gas per call"
+    ],
+    "fixed_constant": 2,
+    "median_off": -46.0,
+    "median_on": -1.0,
+    "sum_off": -75403.0,
+    "sum_on": -28896.0,
+    "min": -72.0,
+    "max": 239.0,
+    "positive_off": 26,
+    "positive_on": 51,
+    "scenarios_off": {
+      "x/2 -> x>>1, unchecked/wrapping": 690,
+      "x/2 -> x>>1, unchecked/wrapping, operand computed by a call": 525,
+      "x*2 -> x<<1, unchecked/wrapping": 291,
+      "x*2 -> x<<1, unchecked/wrapping, operand computed by a call": 18,
+      "x*2 -> x<<1, checked or unchecked (pragma admits both)": 27,
+      "x/2 -> x>>1, checked or unchecked (pragma admits both)": 23,
+      "x*2 -> x<<1, checked": 2
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": -75403.0,
+    "recurring_median_off": -46.0,
+    "recurring_sum_on": -28896.0,
+    "recurring_median_on": -1.0
+  },
+  "potential_bitshift_optimization:safe": {
+    "instances": 1022,
+    "unit": [
+      "gas per call"
+    ],
+    "fixed_constant": 2,
+    "median_off": -46.0,
+    "median_on": -1.0,
+    "sum_off": -51704.0,
+    "sum_on": -3011.0,
+    "min": -72.0,
+    "max": 169.0,
+    "positive_off": 24,
+    "positive_on": 24,
+    "scenarios_off": {
+      "x/2 -> x>>1, unchecked/wrapping": 668,
+      "x*2 -> x<<1, unchecked/wrapping": 291,
+      "x*2 -> x<<1, unchecked/wrapping, operand computed by a call": 18,
+      "x/2 -> x>>1, unchecked/wrapping, operand computed by a call": 22,
+      "x/2 -> x>>1, checked or unchecked (pragma admits both)": 23
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": -51704.0,
+    "recurring_median_off": -46.0,
+    "recurring_sum_on": -3011.0,
+    "recurring_median_on": -1.0
+  },
+  "potential_bitshift_optimization:conditional": {
+    "instances": 554,
+    "unit": [
+      "gas per call"
+    ],
+    "fixed_constant": 2,
+    "median_off": -46.0,
+    "median_on": -52.0,
+    "sum_off": -23699.0,
+    "sum_on": -25885.0,
+    "min": -72.0,
+    "max": 239.0,
+    "positive_off": 2,
+    "positive_on": 27,
+    "scenarios_off": {
+      "x/2 -> x>>1, unchecked/wrapping": 22,
+      "x/2 -> x>>1, unchecked/wrapping, operand computed by a call": 503,
+      "x*2 -> x<<1, checked or unchecked (pragma admits both)": 27,
+      "x*2 -> x<<1, checked": 2
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": -23699.0,
+    "recurring_median_off": -46.0,
+    "recurring_sum_on": -25885.0,
+    "recurring_median_on": -52.0
+  },
+  "gas_refund": {
+    "instances": 3498,
+    "unit": [
+      "gas per transaction"
+    ],
+    "fixed_constant": 4800,
+    "median_off": 1886.0,
+    "median_on": 1888.0,
+    "sum_off": 5318521.0,
+    "sum_on": 5329837.0,
+    "min": -214.0,
+    "max": 1895.0,
+    "positive_off": 2889,
+    "positive_on": 2889,
+    "scenarios_off": {
+      "clear a nonzero slot that is already read in the transaction (warm)": 2889,
+      "clear a nonzero slot that is not otherwise accessed (cold)": 609
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": 5318521.0,
+    "recurring_median_off": 1886.0,
+    "recurring_sum_on": 5329837.0,
+    "recurring_median_on": 1888.0
+  },
+  "gas_refund:safe": {
+    "instances": 3277,
+    "unit": [
+      "gas per transaction"
+    ],
+    "fixed_constant": 4800,
+    "median_off": 1886.0,
+    "median_on": 1888.0,
+    "sum_off": 4966800.0,
+    "sum_on": 4977410.0,
+    "min": -214.0,
+    "max": 1895.0,
+    "positive_off": 2699,
+    "positive_on": 2699,
+    "scenarios_off": {
+      "clear a nonzero slot that is already read in the transaction (warm)": 2699,
+      "clear a nonzero slot that is not otherwise accessed (cold)": 578
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": 4966800.0,
+    "recurring_median_off": 1886.0,
+    "recurring_sum_on": 4977410.0,
+    "recurring_median_on": 1888.0
+  },
+  "gas_refund:conditional": {
+    "instances": 221,
+    "unit": [
+      "gas per transaction"
+    ],
+    "fixed_constant": 4800,
+    "median_off": 1886.0,
+    "median_on": 1888.0,
+    "sum_off": 351721.0,
+    "sum_on": 352427.0,
+    "min": -214.0,
+    "max": 1895.0,
+    "positive_off": 190,
+    "positive_on": 190,
+    "scenarios_off": {
+      "clear a nonzero slot that is already read in the transaction (warm)": 190,
+      "clear a nonzero slot that is not otherwise accessed (cold)": 31
+    },
+    "once_sum_off": 0.0,
+    "once_median_off": 0.0,
+    "once_sum_on": 0.0,
+    "once_median_on": 0.0,
+    "recurring_sum_off": 351721.0,
+    "recurring_median_off": 1886.0,
+    "recurring_sum_on": 352427.0,
+    "recurring_median_on": 1888.0
+  },
+  "inefficient_storage_slots": {
+    "instances": 1046,
+    "unit": [
+      "gas per transaction that touches the co-located variables"
+    ],
+    "fixed_constant": 20000,
+    "median_off": 17050.0,
+    "median_on": 17098.0,
+    "sum_off": 18310950.0,
+    "sum_on": 18417937.0,
+    "min": -52902.0,
+    "max": 22146.0,
+    "positive_off": 993,
+    "positive_on": 997,
+    "scenarios_off": {
+      "first write of one variable, neighbour already set (zero->nonzero)": 693,
+      "update one variable only": 53,
+      "initialise both co-located variables (zero->nonzero)": 297,
+      "read both": 3
+    },
+    "once_sum_off": 18305100.0,
+    "once_median_off": 17050.0,
+    "once_sum_on": 3593412.8,
+    "once_median_on": 3098.0,
+    "recurring_sum_off": 881499.0,
+    "recurring_median_off": 0.0,
+    "recurring_sum_on": 941473.0,
+    "recurring_median_on": 0.0
+  },
+  "inefficient_storage_slots:safe": {
+    "instances": 1018,
+    "unit": [
+      "gas per transaction that touches the co-located variables"
+    ],
+    "fixed_constant": 20000,
+    "median_off": 17050.0,
+    "median_on": 17098.0,
+    "sum_off": 18016300.0,
+    "sum_on": 18122274.0,
+    "min": -52902.0,
+    "max": 22146.0,
+    "positive_off": 976,
+    "positive_on": 980,
+    "scenarios_off": {
+      "first write of one variable, neighbour already set (zero->nonzero)": 677,
+      "update one variable only": 42,
+      "initialise both co-located variables (zero->nonzero)": 296,
+      "read both": 3
+    },
+    "once_sum_off": 18010450.0,
+    "once_median_off": 17050.0,
+    "once_sum_on": 3600549.8,
+    "once_median_on": 3098.0,
+    "recurring_sum_off": 866149.0,
+    "recurring_median_off": 0.0,
+    "recurring_sum_on": 925207.0,
+    "recurring_median_on": 0.0
+  },
+  "inefficient_storage_slots:conditional": {
+    "instances": 28,
+    "unit": [
+      "gas per transaction that touches the co-located variables"
+    ],
+    "fixed_constant": 20000,
+    "median_off": 17050.0,
+    "median_on": 17098.0,
+    "sum_off": 294650.0,
+    "sum_on": 295663.0,
+    "min": -18200.0,
+    "max": 22095.0,
+    "positive_off": 17,
+    "positive_on": 17,
+    "scenarios_off": {
+      "first write of one variable, neighbour already set (zero->nonzero)": 16,
+      "update one variable only": 11,
+      "initialise both co-located variables (zero->nonzero)": 1
+    },
+    "once_sum_off": 294650.0,
+    "once_median_off": 17050.0,
+    "once_sum_on": -7137.0,
+    "once_median_on": -1102.0,
+    "recurring_sum_off": 15350.0,
+    "recurring_median_off": 0.0,
+    "recurring_sum_on": 16266.0,
+    "recurring_median_on": 0.0
+  },
+  "_totals": {
+    "potential": {
+      "fixed": 21472737,
+      "off": 18805175.2,
+      "on": 18903441.2,
+      "once_off": 18838462.0,
+      "once_on": 4103070.8,
+      "recurring_off": 842362.2,
+      "recurring_on": 917319.2
+    },
+    "informational": {
+      "fixed": 16790400,
+      "off": 5318521.0,
+      "on": 5329837.0,
+      "once_off": 0.0,
+      "once_on": 0.0,
+      "recurring_off": 5318521.0,
+      "recurring_on": 5329837.0
+    }
+  },
+  "_context": {
+    "fork": "CANCUN",
+    "loop_iterations": 1,
+    "calldata_words": 1
+  }
+}

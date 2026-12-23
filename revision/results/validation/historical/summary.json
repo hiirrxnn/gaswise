@@ -1,0 +1,450 @@
+{
+ "files": 300,
+ "skipped": {
+  "does not compile": 25,
+  "no installed compiler for pragma": 23,
+  "measured": 230,
+  "no finding with a compiling rewrite": 22
+ },
+ "contracts": {
+  "measured": 268,
+  "deployment reverts": 5
+ },
+ "dropped": {
+  "non_payable_constructor: rewrite does not compile": 3,
+  "inefficient_storage_slots: an initial value reads another variable": 2
+ },
+ "solc": {
+  "0.4.26": 228,
+  "0.5.17": 2
+ },
+ "patterns": {
+  "non_payable_constructor": {
+   "off": {
+    "transactions": 233,
+    "contracts": 233,
+    "measured": 70656,
+    "estimate": 48756,
+    "fixed": 46600,
+    "estimate_ratio": 0.69,
+    "fixed_ratio": 0.66,
+    "within10": 0.8969957081545065,
+    "fixed_within10": 0.7081545064377682,
+    "largest_error": {
+     "contract": "BlockFollowInitialTokenDistribution",
+     "tx": "deployment",
+     "executions": 1,
+     "estimate": 210,
+     "measured": 5786
+    },
+    "estimate_ratio_without_largest_error": 0.748,
+    "median_error": 4,
+    "fixed_median_error": 14
+   },
+   "on": {
+    "transactions": 233,
+    "contracts": 233,
+    "measured": 122376,
+    "estimate": 46404,
+    "fixed": 46600,
+    "estimate_ratio": 0.379,
+    "fixed_ratio": 0.381,
+    "within10": 0.3562231759656652,
+    "fixed_within10": 0.351931330472103,
+    "largest_error": {
+     "contract": "BlockFollowInitialTokenDistribution",
+     "tx": "deployment",
+     "executions": 1,
+     "estimate": 198,
+     "measured": 5820
+    },
+    "estimate_ratio_without_largest_error": 0.396,
+    "median_error": 46,
+    "fixed_median_error": 44
+   }
+  },
+  "inefficient_memory_usage": {
+   "off": {
+    "transactions": 0,
+    "contracts": 0,
+    "measured": 0,
+    "estimate": 0,
+    "fixed": 0,
+    "estimate_ratio": null,
+    "fixed_ratio": null,
+    "within10": null,
+    "fixed_within10": null,
+    "largest_error": null,
+    "estimate_ratio_without_largest_error": null,
+    "median_error": null,
+    "fixed_median_error": null
+   },
+   "on": {
+    "transactions": 0,
+    "contracts": 0,
+    "measured": 0,
+    "estimate": 0,
+    "fixed": 0,
+    "estimate_ratio": null,
+    "fixed_ratio": null,
+    "within10": null,
+    "fixed_within10": null,
+    "largest_error": null,
+    "estimate_ratio_without_largest_error": null,
+    "median_error": null,
+    "fixed_median_error": null
+   }
+  },
+  "post_increment": {
+   "off": {
+    "transactions": 201,
+    "contracts": 65,
+    "measured": 15132,
+    "estimate": 15157.0,
+    "fixed": 15140,
+    "estimate_ratio": 1.002,
+    "fixed_ratio": 1.001,
+    "within10": 0.945273631840796,
+    "fixed_within10": 0.9203980099502488,
+    "largest_error": {
+     "contract": "PlayerBook",
+     "tx": "addGame(address,string)",
+     "executions": 9,
+     "estimate": 46.0,
+     "measured": 37
+    },
+    "estimate_ratio_without_largest_error": 1.001,
+    "median_error": 0.0,
+    "fixed_median_error": 0
+   },
+   "on": {
+    "transactions": 201,
+    "contracts": 65,
+    "measured": 799,
+    "estimate": 0.0,
+    "fixed": 15140,
+    "estimate_ratio": 0.0,
+    "fixed_ratio": 18.949,
+    "within10": 0.5472636815920398,
+    "fixed_within10": 0.004975124378109453,
+    "largest_error": {
+     "contract": "asset",
+     "tx": "initAsset(uint256,string,string,string)",
+     "executions": 37,
+     "estimate": 0.0,
+     "measured": 184
+    },
+    "estimate_ratio_without_largest_error": 0.0,
+    "median_error": 0.0,
+    "fixed_median_error": 15
+   }
+  },
+  "potential_bitshift_optimization": {
+   "off": {
+    "transactions": 90,
+    "contracts": 32,
+    "measured": -2622357,
+    "estimate": -2622788.0,
+    "fixed": 114016,
+    "estimate_ratio": 1.0,
+    "fixed_ratio": -0.043,
+    "within10": 0.9777777777777777,
+    "fixed_within10": 0.0,
+    "largest_error": {
+     "contract": "God",
+     "tx": "calculateTokensReceived(uint256)",
+     "executions": 106,
+     "estimate": -4936.0,
+     "measured": -4870
+    },
+    "estimate_ratio_without_largest_error": 1.0,
+    "median_error": 0.0,
+    "fixed_median_error": 10848.0
+   },
+   "on": {
+    "transactions": 90,
+    "contracts": 32,
+    "measured": -797525,
+    "estimate": -896090.0,
+    "fixed": 114016,
+    "estimate_ratio": 1.124,
+    "fixed_ratio": -0.143,
+    "within10": 0.022222222222222223,
+    "fixed_within10": 0.0,
+    "largest_error": {
+     "contract": "FoMo3DLightning",
+     "tx": "calcKeysReceived(uint256,uint256)",
+     "executions": 226,
+     "estimate": -11752.0,
+     "measured": -10396
+    },
+    "estimate_ratio_without_largest_error": 1.123,
+    "median_error": 1356.0,
+    "fixed_median_error": 10848.0
+   }
+  },
+  "inefficient_storage_slots": {
+   "off": {
+    "transactions": 82,
+    "contracts": 82,
+    "measured": 851273,
+    "estimate": 764750.0,
+    "fixed": 1940000,
+    "estimate_ratio": 0.898,
+    "fixed_ratio": 2.279,
+    "within10": 0.36585365853658536,
+    "fixed_within10": 0.2682926829268293,
+    "largest_error": {
+     "contract": "NamiCrowdSale",
+     "tx": "deployment",
+     "executions": null,
+     "estimate": 0.0,
+     "measured": 6672
+    },
+    "estimate_ratio_without_largest_error": 0.905,
+    "median_error": 1316.0,
+    "fixed_median_error": 18039.0,
+    "slots": 97,
+    "storage_only_ratio": 0.898,
+    "code_bytes_added": {
+     "median": 0.0,
+     "q1": -1,
+     "q3": 0,
+     "total_gas": -14600,
+     "estimated_gas": 0
+    },
+    "first_write": {
+     "expected": 51,
+     "observed": 42,
+     "unexpected": 1
+    },
+    "recurring": {
+     "expected": 33,
+     "observed": 27
+    }
+   },
+   "on": {
+    "transactions": 82,
+    "contracts": 82,
+    "measured": -678077,
+    "estimate": -578075.0,
+    "fixed": 1940000,
+    "estimate_ratio": 0.853,
+    "fixed_ratio": -2.861,
+    "within10": 0.2926829268292683,
+    "fixed_within10": 0.012195121951219513,
+    "largest_error": {
+     "contract": "TokenLiquidityMarket",
+     "tx": "deployment",
+     "executions": null,
+     "estimate": -23400.0,
+     "measured": -60739
+    },
+    "estimate_ratio_without_largest_error": 0.898,
+    "median_error": 5063.0,
+    "fixed_median_error": 33606.0,
+    "slots": 97,
+    "storage_only_ratio": -1.14,
+    "code_bytes_added": {
+     "median": 74.0,
+     "q1": 48,
+     "q3": 97,
+     "total_gas": 1444800,
+     "estimated_gas": 1351400
+    },
+    "first_write": {
+     "expected": 51,
+     "observed": 42,
+     "unexpected": 1
+    },
+    "recurring": {
+     "expected": 33,
+     "observed": 27
+    }
+   }
+  }
+ },
+ "constructor_parts": {
+  "off": {
+   "measured": 70656,
+   "check": 48756,
+   "deployed_code": 18800,
+   "other": 3100,
+   "contracts": 233,
+   "costs_gas": 0,
+   "min": 188,
+   "more_than_10_below_estimate": 8,
+   "more_than_100_above_estimate": 7
+  },
+  "on": {
+   "measured": 122376,
+   "check": 46404,
+   "deployed_code": 19000,
+   "other": 56972,
+   "contracts": 233,
+   "costs_gas": 0,
+   "min": 150,
+   "more_than_10_below_estimate": 10,
+   "more_than_100_above_estimate": 69
+  }
+ },
+ "deployment_side_effect": {
+  "post_increment": {
+   "off": {
+    "contracts": 110,
+    "median": 1716.0,
+    "q1": 432,
+    "q3": 2160,
+    "min": -12,
+    "max": 6922,
+    "costs_gas": 4,
+    "median_code_bytes": 8.0
+   },
+   "on": {
+    "contracts": 110,
+    "median": 0.0,
+    "q1": 0,
+    "q3": 636,
+    "min": -1032,
+    "max": 912,
+    "costs_gas": 8,
+    "median_code_bytes": 0.0
+   }
+  },
+  "potential_bitshift_optimization": {
+   "off": {
+    "contracts": 52,
+    "median": 1728.0,
+    "q1": 854,
+    "q3": 2604,
+    "min": -1272,
+    "max": 8616,
+    "costs_gas": 4,
+    "median_code_bytes": 8.0
+   },
+   "on": {
+    "contracts": 52,
+    "median": 0.0,
+    "q1": -420,
+    "q3": 1728,
+    "min": -4558,
+    "max": 4340,
+    "costs_gas": 18,
+    "median_code_bytes": 0.0
+   }
+  }
+ },
+ "excluded": {
+  "reads remaining gas": {
+   "transactions": 0,
+   "different": 0,
+   "contracts": []
+  },
+  "reads block randomness": {
+   "transactions": 22,
+   "different": 12,
+   "contracts": [
+    "BREBuy_ERC20",
+    "BlockHashRNGFallback",
+    "EtheremonRankBattle",
+    "Nfties",
+    "TokenMomos"
+   ]
+  }
+ },
+ "behaviour": {
+  "safe": {
+   "same": 16162,
+   "different": 10
+  },
+  "conditional": {
+   "same": 3314
+  }
+ },
+ "behaviour_rewrite_executed": {
+  "safe": 1967,
+  "conditional": 154
+ },
+ "behaviour_differences": [
+  {
+   "contract": "TokenMomos",
+   "pattern": "inefficient_storage_slots",
+   "optimizer": "off",
+   "tx": "currentChallenge()",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "TokenMomos",
+   "pattern": "inefficient_storage_slots",
+   "optimizer": "on",
+   "tx": "currentChallenge()",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "post_increment",
+   "optimizer": "off",
+   "tx": "getUncorrelatedRN(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "post_increment",
+   "optimizer": "off",
+   "tx": "randomNumber(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "post_increment",
+   "optimizer": "on",
+   "tx": "getUncorrelatedRN(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "post_increment",
+   "optimizer": "on",
+   "tx": "randomNumber(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "potential_bitshift_optimization",
+   "optimizer": "off",
+   "tx": "getUncorrelatedRN(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "potential_bitshift_optimization",
+   "optimizer": "off",
+   "tx": "randomNumber(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "potential_bitshift_optimization",
+   "optimizer": "on",
+   "tx": "getUncorrelatedRN(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  },
+  {
+   "contract": "BlockHashRNGFallback",
+   "pattern": "potential_bitshift_optimization",
+   "optimizer": "on",
+   "tx": "randomNumber(uint256)",
+   "status": "behaviour differs",
+   "verdict": "safe"
+  }
+ ]
+}

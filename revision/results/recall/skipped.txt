@@ -1,0 +1,259 @@
+modern_corpus/mainnet-00/0077E71CEEb817cc4c7887723b96AE3ECe29b094_AIWTWB.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/006e20e4d84611df60caa851ac06a441533eb04c_AON.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02d4c5c47C6E779F44709F35f0131C1CdB407fbf_PLPOracle.sol	compile error: Source "IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/017750cA00fFd3e8a96A86d7e70A09D6805C8257_PAmoe.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01Eac83b91158e09EaE57a86eE4538134ff47e26_IRONBANKLevSwap.sol	compile error: Source "GeneralLevSwap.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02C3E015D33237241eD6E78bfa39984FF8caF0f0_Prayers.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/ERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/018c990a25c0af76e4bf34364539c28e7bb74fde_FDKOE.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00372812abcB11c2EA291aeb7F612D9e0524b013_JAYZ.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0284EE65311e40378C73d48aD5820Fe64FeF9e5f_AdorkableReindeerMidAutumnFestival.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e699bb8D011585E6429fC2F2550743a38d7F8F_CryptoPuppets.sol	compile error: Source "@openzeppelin/contracts/utils/structs/EnumerableMap.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02d1a873131095e333eebD9bB6a0aB9974503f63_PlumpApes.sol	compile error: Source "ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01c8550aD29C90d1Dd8c207F29Df3AC41FC2a551_KnightingRound.sol	compile error: Source "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0162d2752020355d9880515544467d04a014811f_PLLT.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/014b735f0Bc53890449e5f9a90033ccf8E85b845_TokenVaultGovernorLogic.sol	compile error: Source "openzeppelin/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01FA3813618eE7453904B21678D16a76E8866566_GPC2.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/029Bfc71A0dAdfa0f9De26e28312F18BA0EA4f1A_AnkrTokenStaking.sol	compile error: Source "IStakingConfig.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0244ece9089f8cb2114ae8b9cdd205c8b0ed03d3_AGENTART.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01fb99a25f92e5F56161eA58042744D9fCb3d1aA_StakingPool.sol	compile error: Source "Upgradable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00c68845a20443dd71bbf39d5a2290b58d07e907_BP.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01f1b661070f87b4e95b32900d17415f2d0e4407_IDOPE.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01d360c54eb27a6a95ea1f8e309e5c8263ed8508_TreasuryVester.sol	compile error: Source "utils/Context.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-02/025caa92129334f8cb72d02eb2f478df51267b52_NFA.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/005d8e06cbc5e1e6040f69268504f2580cd0af40_DisneyXTonyBabel.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00880dEed700869C0419922A9657B425590Fb012_OPK.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0139538b3513782E179ac96c690Bc1e378B42F8F_PToken.sol	compile error: Source "openzeppelin/contracts/IERC20.sol" not found: File not found.
+modern_corpus/mainnet-01/01b513190b9ed9bab80f893c37c566906242917e_APPIA.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01ff66daacaf885379ada584cbd354d4d0282bbc_timecap.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0251f87d5274bd3cfec3650a67ec0612a85f7195_PATEKPHILIPPE.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01B70104Bb1E0C918ABe147659D56C3167897C37_dVestingWallet.sol	compile error: Source "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/52eeebecda140ebaf4ec8752ed119d8288287fac/contracts/token/ERC20/utils/SafeERC20.sol" not found: File not found. Searched the followin
+modern_corpus/mainnet-02/0254294703b01e75e1165f5d763aead76d7d487b_JuraNFT.sol	compile error: Function needs to specify overridden contracts "ERC721" and "IERC721".
+modern_corpus/mainnet-02/0201b91Cc438Dd6b5D594dd5A058256cA0dc1816_NFT.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0184e263bc56b14691cea220d04efda817f2d94e_MMK.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000000000b22d47b8badaff4ccbbee64a6d4f215_GANLocator.sol	compile error: Source "solmate/auth/Owned.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/022454605B1F31d5e122B30b1CF5215d36f8F734_Moondusa.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000005F30F04d21d7b859C900CE4513b565_GasRewardsDistributor.sol	compile error: Source "openzeppelin/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02286F419C30A040d74c4F86D190310fFDFA8b41_MOLFAR.sol	compile error: Source "ERC1155Burnable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00ddf15335a368ebea1735b66b985e501fc7e72a_Optimistic3PoolChainlinkOracle.sol	compile error: Source "@openzeppelin/contracts/interfaces/IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01BC61A388344d48D284eED4F4A1eAd5478c9383_OwnershipFacet.sol	compile error: Source "libraries/LibDiamond.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0145338a80abd267c6928812fe28e22f10506602_Serpenta.sol	compile error: Source "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000025C67715177a627f29C412A61fC4cC618E_SELF.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000008fd4f395ec6f12920bae9cb6c722e4_frxETH.sol	compile error: Source "ERC20/ERC20PermitPermissionedMint.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02268e3b7ac1d374dc769b4ac7f6468520182d7a_NX.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/003ed3a4e2e9a4a91a56dc2adccb9d23cc0e3851_GHGHouse.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000007D1996aE28eAB84C973E5e558Eec4F_IRIDION.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02a7EBb3Fc749feE552bAE21469746f6289943f1_TokenVaultGovernor.sol	compile error: Source "libraries/proxy/SettingStorage.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e845a5712400b8BE463e2f6f5F647559d88AEA_AspenERC721DropFactory.sol	compile error: Source "IAccessControlEnumerableUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/022676efa45a8b0c3621083b68ae44205f6905fa_MetalGlyphs.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0154169d018e3dbef73e57351a3e8364daf1b324_BindController.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0125ec289Ce868A21a3fEEd1c810b336D860a376_MintableERC721.sol	compile error: Source "@openzeppelin/contracts/access/AccessControl.sol" not found: File not found.
+modern_corpus/mainnet-00/00ae5ddeeece2b34c5d8d9cfeffd9fa0c33227dd_GIBNZ.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/008f5a13d37db25d1bf7e7115747450e12e471b9_Memelandby9GAG.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02C3eA4e34C0cBd694D2adFa2c690EECbC1793eE_PoolAddressesProvider.sol	compile error: Source "Context.sol" not found: File not found.
+modern_corpus/mainnet-02/02ac179Cbb5d118769cD561B5e76e12ab6d68132_EthereumPostalService.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02ec1f7071152a9c50720b158d7b833744be6bf7_Withdrawer.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/029D903129A0326e37199e5D80203D64ac3A7f73_SpotlightAversano.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000BE3Af6882A06323fd3f400A9e6A0DC42_SeaportValidator.sol	compile error: Source "lib/ConsiderationEnums.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00E8d71bE1edE7823319dCD8d80A406772D8BB08_H1VE6.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/025C78aebE9D042b8c181DAc56aea9Ab3e66d529_FancyMfers.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/008ae525b00d7377887981176f8e976d8f979317_IMOK.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0208517aa68e7c72769af76f4cfdeea9fa4ef4b9_Apple.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01Ae37A333D842428C668d6cc7130e552ACaB2B1_PriceFeed.sol	compile error: Source "@chainlink/contracts/src/v0.8/interfaces/FeedRegistryInterface.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00d76c85535A03E003bF015d59af2AE56Cb710aB_Sale.sol	compile error: Source "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/020BdE3F79721E2f278f8226BCa2652EE8Da80FA_FoundersNft.sol	compile error: Source "ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00b8a4698970ad1d724360804E2864785A4BB1A5_VegasONE.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-01/0144Fe2b16086614a211F571d1e07f5987F13f64_MAC.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01e5cbae5de236de3a62d3cd356e9c9d9957caa2_RARE0x0.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00C95495173b962BdeF86734b7688aA20AdBf4D5_PoolSettings.sol	compile error: Source "abdk-libraries-solidity/ABDKMath64x64.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00238b3cdbaca181887ba7798412a5ac17c569e2_VaultNonUpgradableProxy.sol	compile error: Source "external/@openzeppelin/proxy/Proxy.sol" not found: File not found.
+modern_corpus/mainnet-02/027eb6f9a5417827acd27df24ba16ad384f4ebc1_TheLoopies.sol	compile error: Source "@openzeppelin/contracts/utils/Counters.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-02/02CE569e5d33EA661c17d827d617513ff8C1D81c_TheDeathSkull.sol	compile error: Source "erc721a/contracts/extensions/ERC721AQueryable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02444BE2f00d08A8b12F19ed7Dd9C3F3E0F6e684_PdexMigrate.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00a31B98c325A8dcb8d1Dd41d65156A5C898F38c_BoosterHelper.sol	compile error: Source "@openzeppelin/contracts-0.8/token/ERC20/IERC20.sol" not found: File not found.
+modern_corpus/mainnet-00/0035a9e5e2d5d9efec32b8b0af4d5d6da94684f2_HinataMarketplace.sol	compile error: Source "@openzeppelin/contracts/access/AccessControl.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01558E130E6A3490d9C018781bB38DB5c6ACb322_RL2.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02a73e222b18e1b85dd6998ddab5d7e02E2374Ac_ProxyAdmin.sol	compile error: Source "TransparentUpgradeableProxy.sol" not found: File not found.
+modern_corpus/mainnet-00/007a66a2a13415db3613c1a4dd1c942a285902d1_BondAggregator.sol	compile error: Source "solmate/tokens/ERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000000000090d2b159528c290616CF919B24e1d9_SeaportAlphaVersion.sol	compile error: Source "lib/Consideration.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/012Aefc06f576239cFc998813ffA597413E91bD0_LilDeadpunks.sol	compile error: Source "ERC721AQueryable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/027183E3D0c150D30107e5344Dbe1b9d4abF4c20_FlowerFamNewGen.sol	compile error: Source "libraries/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02b67fD1bc80BDa265Ba804D98EC0786e5FF321b_AnimeMetaverseReward.sol	compile error: Source "@openzeppelin/contracts/token/ERC1155/ERC1155.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00767367F6ECCC7047eA2695cCd103A5654324f5_JsnyNftClubMinter.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0195B0856c212759bf51E74679227539004601D7_Shares.sol	compile error: Source "IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00f7c5254361B40ae93D470A947247BF1636dA4D_STICKYLAND.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01fE7ff1162D4b4aB41bdaf99296644b7b0eE27D_AlphaBetaEqualDepositMaxSplitter.sol	compile error: Source "AlphaBetaEqualDepositSplitter.sol" not found: File not found.
+modern_corpus/mainnet-01/01e6916CcFe3630364b4538d0f8C1c22E20d0F6b_Factory.sol	compile error: Source "interfaces/IOwnership.sol" not found: File not found.
+modern_corpus/mainnet-00/000e7d8cfcbf11da47b55166c4460c8c6106569d_NarratorFroggy.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01DC04F297150da4740ceb14142438b22475fc7c_ETHrection.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00F5c620bD442E8ADBce6Fbd0d68C7Ecc181701B_MainnetCreateLoanWithNFTFacet.sol	compile error: Source "AggregatorInterface.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/015b8843519a944a623e51ba7d8341d5c1c30c48_Mkhat.sol	compile error: Source "@openzeppelin/contracts/proxy/Proxy.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02c13bc2c681d7589517dd2437edf2573a011439_Change.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/009f92ca71990df098431ce69320d9ec59f7ae12_AM.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/017173eaA6F15215c6456Bd70c7cB3F0AF982b6a_TokenVesting.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00E9303e0fA754751C417E33FdBC031F0cc01360_TokenPool.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00179709200d556c8c281bbcf8a7840d5ec92a17_FVCK.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01BCf03eCfeDe8e38c18C2b5Dc48cd5bd0006237_Punk.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02F24000d787d17F47D80201f6E6364A2173322b_MBOT.sol	compile error: Source "@openzeppelin/contracts/utils/Counters.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01549c93af23b8c5e2bc682f256f30c85245f6ca_S1B.sol	compile error: Source "@openzeppelin/contracts/proxy/Proxy.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00D28c9524ECa07bf65DBAA6F45618f3F804B355_EYEOUT.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/024E36b35cf3563f60c21C4bD53a1FAA5EC6B04e_Gold.sol	compile error: Source "ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0267BFfd91EB1935dd75d6C359bC5F8B0f9C121C_Akairo.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0221b20e1ac07441e20da27f0f8c046046fdd5fe_PEPE.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02eB71d0eb41E8851dA33595d1e9c6f0838C11f6_FRTS.sol	compile error: Source "ERC721Community.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02874867a6D48713D9cf275b7324B790E9C1f7Ee_StarVault.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02aefff5a1101ee520bfad7bdf33f923fcbdc25a_UniqueCollectionInitializableV1.sol	compile error: Source "@openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00DEC280566EC8b79008beEcc8A4cEF7c7B0dBD7_HonoraryNFT.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found.
+modern_corpus/mainnet-01/014BAAD14875A436d6846CC7A37FeF6418807007_BreedingProxy.sol	compile error: Source "Upgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0170355D2404634B02D3529004438EfB3369488D_GoldPunksClubhouse.sol	compile error: Source "https://github.com/chiru-labs/ERC721A/blob/main/contracts/IERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/006fB98FA755f1605A94Ec475a8559B6313Ca4eA_SimplySmokey.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02A63679899dc1f6beFaF803Da3980a31dA215C9_TheyreJUSTBo0bs.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/002ed370642aad1352b543ab0a71721fc5916d07_TRBLNXC.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01BF6470C0538Eab81b04604d4051235368fC66F_ERC721Staking.sol	compile error: Source "IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000ab58cd1cbcba900d12cd559d873b5b6ed0ce2_EtherOrcs.sol	compile error: Source "ERC20.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-02/0268bfaf40f23e5b8804cbd8a757507e0103a569_Nft8008.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00776C1dB6b60641Ce2583a9F27ad975Af81BA10_b0yz.sol	compile error: Source "@openzeppelin/contracts/utils/Base64.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00a7dd53187867e4ccdba29d17f35f19cad9b0de_Coppelia.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0088691558B3dab72b4469862bF726B017BD3ccd_ScavengersWTF.sol	compile error: Source "@divergencetech/ethier/contracts/crypto/SignatureChecker.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e36429c47056B22D4d46F02F77845EF90f01E1_EdenNetwork.sol	compile error: Source "interfaces/IERC20Extended.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/008F603F0f9Aaa2C05db0F4De44cdE91fcFF430a_GH0STINTH3CITY.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01ccd53a4838e94797d0579ab1818a834a6a3855_Lens.sol	compile error: Source "IOracle.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/003117dbbe897e730da502ac5f903414ea275f14_AmberVittoriaXSaveTheDate.sol	compile error: Source "ERC721AQueryable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0017835AF5D43Ef474Fa02Fe21ef14698C8E59e5_CaptainzV2.sol	compile error: Source "Guardian/Erc721LockRegistry.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02cac07fe047658b8b23b29d72f6a8c688c831af_LCA.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/029798aEeD7BE12444453bF42FAB7F2f589Dfe55_QV.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0010bfFc197Aa49b5D0414b5Cb283f4958f54846_GALNEORT.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01a38ada8079fa001ab120a8241d4bd8d9b1b36e_BearlyPanda.sol	compile error: Source "ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0221d7f9341c1dd47828aa149bdd3bcaf14d4faa_Hutaba001.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0013B6033dd999676Dc547CEeCEA29f781D8Db17_BondingShare.sol	compile error: Source "ERC1155Ubiquity.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/005CD4469cAdE43e539367c6103F02C9eB0ea6Ff_MetroBridge.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/004d50E8552f7E811E7DF913A3205ABf48E47b52_JBMigrationOperator.sol	compile error: Source "utils/introspection/IERC165.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/021d0b549d505435d03bd036b2c364b61d1ccf71_MBB.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02011f4a5f11d78d7e9f7a5d8f26411967591df6_ADA.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0156697210E51E4784015785Bac4B39d241267e2_NeonmapsDotExe.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000009726632680fb29d3f7a9734e3010e2_RainbowRouter.sol	compile error: Source "@rari-capital/solmate/src/utils/SafeTransferLib.sol" not found: File not found.
+modern_corpus/mainnet-00/00bDFF4144D0bff0A5A0CC9BC610606d1a319BD4_TropixGenesisStory.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/022c0f9aed31630fa2dab476798bbeb623fcda87_Demigodz.sol	compile error: Source "IERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000c332583cb68510daEBd87dE79BeC579d_ZKAnon.sol	compile error: Source "MerkleTreeWithHistory.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01Ea0a1C4cF5d6D948320fF16B1b6b972626e599_Hikari.sol	compile error: Source "https://github.com/chiru-labs/ERC721A/blob/main/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/015E220901014BAE4f7e168925CD74e725e23692_DoodledBears.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00dD8214ad2d9C9824E9B5fff855Cd06fd22E040_FEWOCiOUS.sol	compile error: Source "@manifoldxyz/libraries-solidity/contracts/access/AdminControl.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/002aa2e4d88f0251bbda221e64139d0bea6c77fc_D23.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02102862EfAC8B6Ec5c7c885a33b1B7Ff85F4c84_REVIVER.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/017E70dD79BE889C99D1bDfDF4D38B3AEF812888_OX3Lander.sol	compile error: Source "@openzeppelin/contracts/utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01d6c3E849dce659DfeEf479D967794aE9948616_CAWFFEE.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01b1a17d5938c11355Aa1037DC91BEb3B2CFF3e8_HoichiNft.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/007317253dE9C8a67dF0D6badc82572023817B6e_STARLIGHT.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01ea25da110c1fc1f2e23cc1c221d44c7fce7e2d_pulso.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/007f7a6012a5e03f6f388dd9f19fd1d754cfc128_BondFixedTermSDA.sol	compile error: Source "bases/BondBaseSDA.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00bca673B32203706D6F5dEb9d3cd676C87C78a9_xObjectsERC721_p1.sol	compile error: Source "@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e169bf40163f6ff539860c4dffd686fd2eb410_synpulseToken.sol	compile error: Source "synERC777.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0000000042DBFe4eca8F719a3693b363Adb44a02_ERC721SeaDropCloneFactory.sol	compile error: Source "utils/introspection/IERC165.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000005228B791a99a61f36A130d50600106_LooksRareAggregator.sol	compile error: Source "@looksrare/contracts-libs/contracts/OwnableTwoSteps.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02c988714f2c6859A1e0FD39738574d9E698731D_Treasures.sol	compile error: Source "@openzeppelin/contracts/token/ERC1155/ERC1155.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/023b5fd2a3a9c972d256b34997626028633186be_DC.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e307e10DB8e50bc5eCcb8BE83b4157Ed046116_RibbonDesk.sol	compile error: Source "@openzeppelin/contracts/utils/math/SafeMath.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-02/0203b8b4cfc60986c45eacff4028a225b8e98e42_Freeema.sol	compile error: Source "hardhat/console.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/014c9598c33bd1ed9c9419bb555d53b937a47b5c_Factory.sol	compile error: Source "Asset.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01a9434cefa82bac667dd17af9d9decb377edc9a_WORLDS.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00cF86689DeAdF01f08AC7B180C2fdc5a6C7D7e8_NPOSTMarketPlace.sol	compile error: Source "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/023F94E3E0B3B5E32828db876E245194480236c3_StampEX.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000006411739da1c40b106f8511de5d1fac_StandardPolicyERC721.sol	compile error: Source "lib/OrderStructs.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02c133b9fbffb8d2e8cb7b7a94c7c880b331c720_GMerkleVestor.sol	compile error: Source "openzeppelin-contracts/contracts/token/ERC20/IERC20.sol" not found: File not found.
+modern_corpus/mainnet-00/00E085EeABE6B6d3995Da00aFd91D31E55491d75_ERC721StakingFixedReward.sol	compile error: Source "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/008d5563a86f7141207F29027ab39894cA09B43e_GoldenLootboxNFTETH.sol	compile error: Source "@openzeppelin/contracts/utils/Strings.sol" not found: File not found.
+modern_corpus/mainnet-00/006CDe9C799C53DD34F6ae306758E17922509aa5_LoungeLoversV1.sol	compile error: Source "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00e84b7061365c7d9765c5294aac02a71c67821f_Unpown.sol	compile error: Source "solmate/tokens/ERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01d9fcde8b3fa04a16cdf8dd3014b0103a8059cf_NOB.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00005ea00ac477b1030ce78506496e8c2de24bf5_SeaDrop.sol	compile error: Source "interfaces/ISeaDrop.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01cb3c2da52801587e6c087729788e40fe83ee1e_OBW.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02c58c8685C1CD98298d62f353a453106e8162a9_LaikaInu.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0027fcb9c3605f30bfadaa32a63d92dc62a94360_EnigmaV4.sol	compile error: Source "ERC721.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0017836e2e0A5445F1816D69380F244CAA41BDEd_LL420Reveal.sol	compile error: Source "@openzeppelin/contracts/security/Pausable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00adFB82CaBb2559b0Af254d6170E9B8aC48E6B3_EIP712PropositionFacet.sol	compile error: Source "Strings.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/023761B40d56bCfB940781640fBF4ab799162d31_Frenz.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/009c5b7ff119972e3437b51c4f94addb8dbb2bcd_MENDEZ.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02919e1cd4da9deb2a476d7449be5365e0665356_tsttt.sol	compile error: Source "@openzeppelin/contracts/proxy/Proxy.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02aB1890EdfB9c7071Ff9BF5F5BDEc0a1ec44b66_ZhouVillage.sol	compile error: Source "erc721a-upgradeable/contracts/ERC721AUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/021948f3AF712E83ef443Bb2a42f99EC1E140d42_NightCard.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000000008375af0BB5546e34C8a39C5987eF3Dee_NFTYToken.sol	compile error: Source "@openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol" not found: File not found.
+modern_corpus/mainnet-02/02e74a886c4b02e9ea0d3f69077d107f2d530109_OGBODS.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00552e35f27A24Bbc796F671D41ab09b2a42f929_CapsuleChests.sol	compile error: Source "ERC721PartnerSeaDropUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0151f9726D0C056B8c29311029cC43BEc291820c_MonsterChampionsGenesis.sol	compile error: Source "MCGenesisBase.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02fe2b66b678e22A47a0d370fe1af1230a23d4b6_MilkersDAO.sol	compile error: Source "@openzeppelin/contracts/utils/Context.sol" not found: File not found.
+modern_corpus/mainnet-00/0000000011E48D382b4F627437A2bBAc3b10F90e_NFPeace.sol	compile error: Source "@openzeppelin/contracts/security/ReentrancyGuard.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0218723d955673C88E4480638d5E178b17a3c263_WrappedERC4626Stargate.sol	compile error: Source "ERC4626.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0184DE5657aC0A2DC97ABB440699668Ef441502f_MODPatch.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00fdddc2bf3ab3a9f36812d58b5d04bcc7884eb2_NIGHTMEN.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00be52e118b273bb33a13c07062f34d9b65a5cf9_JOURNEY.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02155d6817C7F7339287A0Ae3641B2b72c53416B_GovernorBravoAutomator.sol	compile error: Source "interfaces/KeeperCompatibleInterface.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/007a0f3b057945db86408197daa7c04373b5a94a_RolesAuthority.sol	compile error: Source "Auth.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000000EF606C4Ad0E9FDdfD7a4164ca1D93dBA25_Sale.sol	compile error: Source "Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/011641a5219ba63b5b1296fdbcb647c35cf315c9_ART.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00F8e64a8651E3479A0B20F46b1D462Fe29D6aBc_AnkrETHRateProvider.sol	compile error: Source "BaseRateProvider.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00c2638d3e63bbedf204f16d46b866d6fd404364_mmoon.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02f62b1ff67811a20a951dc75d37c45afdb157a2_FragmentMiniGame.sol	compile error: Source "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/027e312b143a8f08bd0dc251d66d49503df1dec8_AA.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01992c47cBB219DB8bC2a62E8b6cA2b8763B69Cb_EthereumPortal.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000AfCbce78c080F96032a5C1cB1b832D7B_Account.sol	compile error: Source "EIP712SignerRecovery.sol" not found: File not found.
+modern_corpus/mainnet-01/01cae62692fe3390e3612bc03a242d1374cc8a62_Flow.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0201cba8ba71f0c32b59eed3565b0f5985691238_Beenzino.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02AE94e4A5Ee00344CC19Fd7b8C1298607A1a67C_STARFKRS.sol	compile error: Source "@openzeppelin/contracts/security/ReentrancyGuard.sol" not found: File not found.
+modern_corpus/mainnet-00/000000000000657bb201dD00a0e4F2Ae643c1533_StockCrocCROC.sol	compile error: Expected string literal (path), "*" or alias list.
+modern_corpus/mainnet-00/0041C57d18AA185bd25E8f323E2eD0F2cF84B02f_MarsGenesisWallet.sol	compile error: Source "@openzeppelin/contracts/access/AccessControlEnumerable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/008EFC5bFe31e3CdC03Ecb4b032F859839Fd6Dbc_SepterSale.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0197a77b67d25d36947f5b384d26171de02c3282_MAYC.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/020675298FbF00E34170cbBC910ED8Ee9fC86120_EW.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/000000000000e01999859eebfe39ecd039f67a54_GSVEToken.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/ERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/019ed88941D44561AB11b9541476C0e86891Cd70_ChainlinkOracleReverse.sol	compile error: Source "interfaces/IPriceOracle.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-00/00564f7fb283f79c81602ce9acebc79031b3bf14_ML40BH.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01c72ac00162bd862b1eba38a1790e979869829f_STORY.sol	compile error: Source "@openzeppelin/contracts/proxy/Proxy.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01356d78c770840166C1654691D19Bd33C52EaAd_PoolInfo.sol	compile error: Source "interfaces/IPoolInfo.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-02/02935E8F0dB2B1b123D0A858e1A4d90f42a36724_Staking.sol	compile error: Source "@openzeppelin/contracts/access/Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00b76657b02e1de5c86c57c7e87f65591552fce1_HuskyWallet.sol	no compiler for pragma
+modern_corpus/mainnet-01/0121097dc22859Fa6a4A92502b4ba077b7575821_Cognist.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0000000003B49017d78475cf112682cb032FF9b1_ConditionalWager.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01f043604f8fe16a719045a2cb130c6b94fe93ba_ACC.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00506f87df62ccd4442b827b2c8d2b719d86565e_JB.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/020aD0Aaa836Ee0E90c131428ccEC090B3AC0576_Gift.sol	compile error: Source "@openzeppelin/contracts/token/ERC1155/ERC1155.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01ee49ed18c1b48e9606f18fac55a9f96e605bba_WRAITH.sol	compile error: Source "Ownable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01e35142802aA3C56a7cFb5eEb0C8b03210ac258_TokenVendor.sol	compile error: Source "AdminControl.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00c2fb6f4f7b7ca30ed1412b08881e638c180d79_NeraPlatformToken.sol	compile error: Expected string literal (path), "*" or alias list.
+modern_corpus/mainnet-02/02242A0A909F97bE3D727ab189f19B1961D76BE2_GovernanceRegistry.sol	compile error: Source "interfaces/IGovernanceRegistry.sol" not found: File not found.
+modern_corpus/mainnet-02/025fe4c36fad64786cf7006045e247cefe71a810_NFT.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0013b796b7f24AC033F10382c64eA3f512a2E32D_TokenERC20.sol	compile error: Source "IBurnable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01b7668f6c261a0f89f8521a4adbb61bbc8026d0_Pool.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/IERC20.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-00/00052e59e5d9f763532e874ec24b63266031f4e4_BLAKKSTAMPS.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/019cf178293f949162cc8dda75224949792d7b8f_GUTTERRATCLONES.sol	compile error: Source "@openzeppelin/contracts/utils/Address.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02b7b246bf9a0dadb6dad074339b889664f946b8_WCLE.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00fB2cBb50fE0c99aeFb2066b78916d948165189_arcticfoxpups.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/004d6e17448088287b0af9cbff963a5a7090ce25_chr5.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/013062189dc3dcc99e9Cee714c513033b8d99e3c_ERC20PresetFixedSupply.sol	compile error: Source "IERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00CCe2Ec610d6613CE6886260CA3cd8AbF971133_TransferManagerERC1155.sol	compile error: Source "@openzeppelin/contracts/token/ERC1155/IERC1155.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02c92aaeacad1cae8f5223f96866b9938c11da6f_TheImmortalPass.sol	compile error: Source "IERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/0091765f57bca49e4ed04c3e2d4216703dd1223d_ARTISTAZX.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01010043eb2f199120d7fc54e4ed367a697d79ae_ParisPets.sol	no compiler for pragma
+modern_corpus/mainnet-00/00e0cc7a1a76e04c66056711b59d9250d426f489_Photo.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/028d623DDF774667A2976945C02d83e20d7297B8_Token.sol	compile error: Source "IAccessControlUpgradeable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02f7dc6050e009f6232a455e6f6e358465ff21ed_SADED.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0142237E9f1Efc97cb3F1241d6777f4dd65ff016_PooPooTown.sol	compile error: Source "ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/012116441fE8a8d71Ae1043735F6d8e52377E7eC_DegenParkNFT.sol	compile error: Source "erc721a/contracts/extensions/ERC721AQueryable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01456b3e7d1f10aa343e73662e2e1871a39663f0_MOS.sol	compile error: Source "@openzeppelin/contracts/proxy/Proxy.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02994a43f7d76263d2fecec4ecd5c60dc2cf3e98_PRCPTN.sol	compile error: Source "ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00a689ced9c50b8058617f96980f79f16dea28df_LemmaMainnet.sol	compile error: Source "interfaces/AMB/IAMB.sol" not found: File outside of allowed directories.
+modern_corpus/mainnet-00/00c84e97618feb1e0165625f8a910a11ed7619e9_julie.sol	compile error: Source "manifold/ERC1155Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/0252ddf6b562ed51bb9de910fa93835eee81b77c_JNPhotography.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00927a615ead122b46deDD6946C6e7135D5B02CE_CoolKitties.sol	compile error: Source "erc721a/contracts/ERC721A.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000004096437c84e1b0927d5ed44f45f6b3_MevWalletV1.sol	compile error: Source "mev-weth/Mevitize.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00cdd2543ff573211be931344e6501bb0bfa2915_P1JKL.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00000000b1bbfe1bf5c5934c4bb9c30fef15e57a_DelegationRegistry.sol	compile error: Source "IDelegationRegistry.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/00fE6d77F9c43d9CEb9FCDf897767E72360899FB_SurprizeParty.sol	compile error: Source "erc721a/contracts/extensions/ERC721AQueryable.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0136f1579aD5baF0154f2Aa1e6C278d27341111a_CBridgeAdapter.sol	compile error: Source "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/026612Ff6652e55273bCE997538e85cd40c944f0_Ticket.sol	compile error: Source "@openzeppelin/contracts/utils/cryptography/ECDSA.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/02aa0a9f1490affd4cc9813b592a36d5d130f2f6_MEM.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/011be943469fc40ad729331add0988d03200efa8_ORIGIN.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01ab65d22d022217835b76ed8c4835b580ffeac1_PMS.sol	compile error: Source "manifold/ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-02/027AcA627F7D13572A54ac2d027A770ca3eF22c8_SismoConnectVerifier.sol	compile error: Source "interfaces/ISismoConnectVerifier.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/0161b706371e0725e96c67cf55b2384540374cf1_FlightTickets.sol	compile error: Source "utils/Context.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-00/007e89206b76a80cc8f6fb3c95853e1377faaf1f_RBG.sol	compile error: Source "ERC721Creator.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/016CB05fE18C0960a605A3a25320439C20824aAc_LineGardens.sol	compile error: Source "@openzeppelin/contracts/security/ReentrancyGuard.sol" not found: File not found. Searched the following locations: "".
+modern_corpus/mainnet-01/01c48862AE9De8306ddE1C29c2c7131E40817B84_CompoundLeverage.sol	compile error: Source "IERC20.sol" not found: File not found.

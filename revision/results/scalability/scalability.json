@@ -1,0 +1,38 @@
+[
+ {
+  "contracts": 50,
+  "seconds": 17.807,
+  "ms_per_contract": 356.14,
+  "peak_rss_mb": 65.35
+ },
+ {
+  "contracts": 100,
+  "seconds": 31.435,
+  "ms_per_contract": 314.35,
+  "peak_rss_mb": 72.34
+ },
+ {
+  "contracts": 250,
+  "seconds": 59.949,
+  "ms_per_contract": 239.8,
+  "peak_rss_mb": 74.9
+ },
+ {
+  "contracts": 500,
+  "seconds": 126.435,
+  "ms_per_contract": 252.87,
+  "peak_rss_mb": 76.46
+ },
+ {
+  "contracts": 1000,
+  "seconds": 245.159,
+  "ms_per_contract": 245.16,
+  "peak_rss_mb": 84.34
+ },
+ {
+  "contracts": 2503,
+  "seconds": 671.656,
+  "ms_per_contract": 268.34,
+  "peak_rss_mb": 107.39
+ }
+]

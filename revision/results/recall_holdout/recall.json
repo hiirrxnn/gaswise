@@ -28,10 +28,10 @@
     "fp": 109,
     "recall": 1.0,
     "agreement_precision": 0.6841,
-    "safe_agree": 194,
-    "safe_n": 194,
-    "conditional_agree": 42,
-    "conditional_n": 151,
+    "safe_agree": 188,
+    "safe_n": 188,
+    "conditional_agree": 48,
+    "conditional_n": 157,
     "recall_ci": [
       0.9839833409152283,
       1.0

@@ -1,0 +1,42 @@
+{
+ "GasWise": {
+  "contracts": 100,
+  "analysed": 100,
+  "failures": {},
+  "mean_seconds": 0.6403161215782166,
+  "median_seconds": 0.3301980495452881,
+  "findings_six_patterns": 680,
+  "other_gas_findings": 0
+ },
+ "Slither": {
+  "contracts": 100,
+  "analysed": 100,
+  "failures": {},
+  "mean_seconds": 0.7197186827659607,
+  "median_seconds": 0.4482142925262451,
+  "findings_six_patterns": 0,
+  "other_gas_findings": 358
+ },
+ "solhint": {
+  "contracts": 100,
+  "analysed": 99,
+  "failures": {
+   "error": 1
+  },
+  "mean_seconds": 0.5481070460695209,
+  "median_seconds": 0.3865039348602295,
+  "findings_six_patterns": 284,
+  "other_gas_findings": 4156
+ },
+ "4naly3er": {
+  "contracts": 100,
+  "analysed": 0,
+  "failures": {
+   "error": 100
+  },
+  "mean_seconds": null,
+  "median_seconds": null,
+  "findings_six_patterns": 0,
+  "other_gas_findings": 0
+ }
+}

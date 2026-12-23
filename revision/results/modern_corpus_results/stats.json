@@ -14,7 +14,7 @@
     "inefficient_memory_usage": {
       "contracts": 1406,
       "instances": 4535,
-      "conditional": 2504,
+      "conditional": 2696,
       "rejected": 27
     },
     "post_increment": {
@@ -38,7 +38,7 @@
     "inefficient_storage_slots": {
       "contracts": 835,
       "instances": 1314,
-      "conditional": 64,
+      "conditional": 118,
       "rejected": 0
     }
   },

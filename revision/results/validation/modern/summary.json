@@ -1,0 +1,409 @@
+{
+ "files": 300,
+ "skipped": {
+  "does not compile": 156,
+  "no finding with a compiling rewrite": 8,
+  "measured": 134,
+  "no installed compiler for pragma": 1,
+  "error": 1
+ },
+ "contracts": {
+  "measured": 134,
+  "no finding in its code": 7,
+  "deployment reverts": 1
+ },
+ "dropped": {
+  "inefficient_storage_slots: an initial value reads another variable": 11,
+  "inefficient_memory_usage: rewrite does not compile": 47
+ },
+ "solc": {
+  "0.8.29": 101,
+  "0.8.19": 4,
+  "0.8.16": 3,
+  "0.8.0": 2,
+  "0.8.18": 1,
+  "0.8.10": 6,
+  "0.8.7": 2,
+  "0.8.2": 1,
+  "0.8.9": 4,
+  "0.8.13": 1,
+  "0.8.15": 1,
+  "0.8.17": 6,
+  "0.8.14": 1
+ },
+ "patterns": {
+  "non_payable_constructor": {
+   "off": {
+    "transactions": 132,
+    "contracts": 132,
+    "measured": 27968,
+    "estimate": 26964,
+    "fixed": 26400,
+    "estimate_ratio": 0.964,
+    "fixed_ratio": 0.944,
+    "within10": 0.8106060606060606,
+    "fixed_within10": 0.7727272727272727,
+    "largest_error": {
+     "contract": "KILROYWASHERE",
+     "tx": "deployment",
+     "executions": 1,
+     "estimate": 206,
+     "measured": 142
+    },
+    "estimate_ratio_without_largest_error": 0.962,
+    "median_error": 12.0,
+    "fixed_median_error": 14.0
+   },
+   "on": {
+    "transactions": 132,
+    "contracts": 132,
+    "measured": 36781,
+    "estimate": 27648,
+    "fixed": 26400,
+    "estimate_ratio": 0.752,
+    "fixed_ratio": 0.718,
+    "within10": 0.4015151515151515,
+    "fixed_within10": 0.3712121212121212,
+    "largest_error": {
+     "contract": "BARC",
+     "tx": "deployment",
+     "executions": 1,
+     "estimate": 212,
+     "measured": 1863
+    },
+    "estimate_ratio_without_largest_error": 0.786,
+    "median_error": 73.0,
+    "fixed_median_error": 79.0
+   }
+  },
+  "inefficient_memory_usage": {
+   "off": {
+    "transactions": 80,
+    "contracts": 56,
+    "measured": 41375,
+    "estimate": 41554.9,
+    "fixed": 29120,
+    "estimate_ratio": 1.004,
+    "fixed_ratio": 0.704,
+    "within10": 0.875,
+    "fixed_within10": 0.4375,
+    "largest_error": {
+     "contract": "BARC",
+     "tx": "setBaseURI(string)",
+     "executions": 1,
+     "estimate": 460.8,
+     "measured": 370
+    },
+    "estimate_ratio_without_largest_error": 1.002,
+    "median_error": 5.100000000000023,
+    "fixed_median_error": 50.5
+   },
+   "on": {
+    "transactions": 80,
+    "contracts": 56,
+    "measured": 19396,
+    "estimate": 17886.9,
+    "fixed": 29120,
+    "estimate_ratio": 0.922,
+    "fixed_ratio": 1.501,
+    "within10": 0.25,
+    "fixed_within10": 0.0625,
+    "largest_error": {
+     "contract": "ERC1155Holder",
+     "tx": "onERC1155BatchReceived(address,address,uint256[],uint256[],bytes)",
+     "executions": 3,
+     "estimate": 701.4,
+     "measured": 814
+    },
+    "estimate_ratio_without_largest_error": 0.925,
+    "median_error": 25.200000000000045,
+    "fixed_median_error": 135.0
+   }
+  },
+  "post_increment": {
+   "off": {
+    "transactions": 154,
+    "contracts": 62,
+    "measured": 22562,
+    "estimate": 22567.0,
+    "fixed": 20530,
+    "estimate_ratio": 1.0,
+    "fixed_ratio": 0.91,
+    "within10": 0.9545454545454546,
+    "fixed_within10": 0.8766233766233766,
+    "largest_error": {
+     "contract": "QR",
+     "tx": "mintQr()",
+     "executions": 218,
+     "estimate": 1091.0,
+     "measured": 1099
+    },
+    "estimate_ratio_without_largest_error": 1.001,
+    "median_error": 0.0,
+    "fixed_median_error": 0.0
+   },
+   "on": {
+    "transactions": 154,
+    "contracts": 62,
+    "measured": 400,
+    "estimate": 10101.0,
+    "fixed": 20530,
+    "estimate_ratio": 25.253,
+    "fixed_ratio": 51.325,
+    "within10": 0.7402597402597403,
+    "fixed_within10": 0.07142857142857142,
+    "largest_error": {
+     "contract": "_8BitMFers",
+     "tx": "batchMint(address,uint256)",
+     "executions": 3000,
+     "estimate": 9000.0,
+     "measured": -1000
+    },
+    "estimate_ratio_without_largest_error": 0.786,
+    "median_error": 0.0,
+    "fixed_median_error": 15.0
+   }
+  },
+  "potential_bitshift_optimization": {
+   "off": {
+    "transactions": 17,
+    "contracts": 7,
+    "measured": 499627,
+    "estimate": 499643.0,
+    "fixed": 4194,
+    "estimate_ratio": 1.0,
+    "fixed_ratio": 0.008,
+    "within10": 0.9411764705882353,
+    "fixed_within10": 0.0,
+    "largest_error": {
+     "contract": "EthPowPos",
+     "tx": "tokenURI(uint256)",
+     "executions": 1,
+     "estimate": 239.0,
+     "measured": 201
+    },
+    "estimate_ratio_without_largest_error": 1.0,
+    "median_error": 0.0,
+    "fixed_median_error": 9717
+   },
+   "on": {
+    "transactions": 17,
+    "contracts": 7,
+    "measured": 172458,
+    "estimate": 177541.0,
+    "fixed": 4194,
+    "estimate_ratio": 1.029,
+    "fixed_ratio": 0.024,
+    "within10": 0.8235294117647058,
+    "fixed_within10": 0.0,
+    "largest_error": {
+     "contract": "QR",
+     "tx": "mintQr()",
+     "executions": 763,
+     "estimate": 64855.0,
+     "measured": 62566
+    },
+    "estimate_ratio_without_largest_error": 1.025,
+    "median_error": 120.0,
+    "fixed_median_error": 3283
+   }
+  },
+  "inefficient_storage_slots": {
+   "off": {
+    "transactions": 39,
+    "contracts": 39,
+    "measured": 823111,
+    "estimate": 830300.0,
+    "fixed": 1120000,
+    "estimate_ratio": 1.009,
+    "fixed_ratio": 1.361,
+    "within10": 0.6666666666666666,
+    "fixed_within10": 0.6410256410256411,
+    "largest_error": {
+     "contract": "Rags2Riches",
+     "tx": "deployment",
+     "executions": null,
+     "estimate": 0.0,
+     "measured": 3870
+    },
+    "estimate_ratio_without_largest_error": 1.013,
+    "median_error": 710.0,
+    "fixed_median_error": 3604,
+    "slots": 56,
+    "storage_only_ratio": 1.009,
+    "code_bytes_added": {
+     "median": 3,
+     "q1": 0,
+     "q3": 4,
+     "total_gas": 18200,
+     "estimated_gas": 0
+    },
+    "first_write": {
+     "expected": 12,
+     "observed": 11,
+     "unexpected": 0
+    },
+    "recurring": {
+     "expected": 18,
+     "observed": 17
+    }
+   },
+   "on": {
+    "transactions": 39,
+    "contracts": 39,
+    "measured": 565871,
+    "estimate": 610348.0,
+    "fixed": 1120000,
+    "estimate_ratio": 1.079,
+    "fixed_ratio": 1.979,
+    "within10": 0.3333333333333333,
+    "fixed_within10": 0.07692307692307693,
+    "largest_error": {
+     "contract": "MEMELAND",
+     "tx": "deployment",
+     "executions": null,
+     "estimate": 9746.0,
+     "measured": 14899
+    },
+    "estimate_ratio_without_largest_error": 1.09,
+    "median_error": 2759.0,
+    "fixed_median_error": 5965,
+    "slots": 56,
+    "storage_only_ratio": 1.487,
+    "code_bytes_added": {
+     "median": 32,
+     "q1": 24,
+     "q3": 39,
+     "total_gas": 262400,
+     "estimated_gas": 231200
+    },
+    "first_write": {
+     "expected": 12,
+     "observed": 11,
+     "unexpected": 0
+    },
+    "recurring": {
+     "expected": 18,
+     "observed": 17
+    }
+   }
+  }
+ },
+ "constructor_parts": {
+  "off": {
+   "measured": 27968,
+   "check": 26964,
+   "deployed_code": 0,
+   "other": 1004,
+   "contracts": 132,
+   "costs_gas": 0,
+   "min": 142,
+   "more_than_10_below_estimate": 12,
+   "more_than_100_above_estimate": 0
+  },
+  "on": {
+   "measured": 36781,
+   "check": 27648,
+   "deployed_code": 0,
+   "other": 9133,
+   "contracts": 132,
+   "costs_gas": 24,
+   "min": -170,
+   "more_than_10_below_estimate": 41,
+   "more_than_100_above_estimate": 38
+  }
+ },
+ "deployment_side_effect": {
+  "inefficient_memory_usage": {
+   "off": {
+    "contracts": 58,
+    "median": 36120.0,
+    "q1": 10800,
+    "q3": 55399,
+    "min": -94073,
+    "max": 84598,
+    "costs_gas": 11,
+    "median_code_bytes": 167.0
+   },
+   "on": {
+    "contracts": 58,
+    "median": 23999.0,
+    "q1": -5184,
+    "q3": 28332,
+    "min": -82557,
+    "max": 60104,
+    "costs_gas": 18,
+    "median_code_bytes": 111.0
+   }
+  },
+  "post_increment": {
+   "off": {
+    "contracts": 81,
+    "median": 888,
+    "q1": 782,
+    "q3": 2230,
+    "min": 47,
+    "max": 7819,
+    "costs_gas": 0,
+    "median_code_bytes": 4
+   },
+   "on": {
+    "contracts": 81,
+    "median": 0,
+    "q1": 0,
+    "q3": 1080,
+    "min": -672,
+    "max": 4101,
+    "costs_gas": 2,
+    "median_code_bytes": 0
+   }
+  },
+  "potential_bitshift_optimization": {
+   "off": {
+    "contracts": 21,
+    "median": 1761,
+    "q1": 1712,
+    "q3": 11856,
+    "min": 734,
+    "max": 34644,
+    "costs_gas": 0,
+    "median_code_bytes": 8
+   },
+   "on": {
+    "contracts": 21,
+    "median": 1728,
+    "q1": 1716,
+    "q3": 6693,
+    "min": -216,
+    "max": 25491,
+    "costs_gas": 1,
+    "median_code_bytes": 8
+   }
+  }
+ },
+ "excluded": {
+  "reads remaining gas": {
+   "transactions": 0,
+   "different": 0,
+   "contracts": []
+  },
+  "reads block randomness": {
+   "transactions": 0,
+   "different": 0,
+   "contracts": []
+  }
+ },
+ "behaviour": {
+  "safe": {
+   "same": 17056
+  },
+  "conditional": {
+   "same": 2046
+  }
+ },
+ "behaviour_rewrite_executed": {
+  "safe": 1316,
+  "conditional": 86
+ },
+ "behaviour_differences": []
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "file": "block number dependency (BN)/2254.sol",
+  "differed_in_exp7": [
+   [
+    "TokenMomos",
+    "currentChallenge()"
+   ]
+  ],
+  "blockhash_calls_replaced": 1,
+  "transactions": 68,
+  "different": 0,
+  "differences": []
+ },
+ {
+  "file": "block number dependency (BN)/415.sol",
+  "differed_in_exp7": [
+   [
+    "BlockHashRNGFallback",
+    "getUncorrelatedRN(uint256)"
+   ],
+   [
+    "BlockHashRNGFallback",
+    "randomNumber(uint256)"
+   ]
+  ],
+  "blockhash_calls_replaced": 5,
+  "transactions": 572,
+  "different": 0,
+  "differences": []
+ }
+]
